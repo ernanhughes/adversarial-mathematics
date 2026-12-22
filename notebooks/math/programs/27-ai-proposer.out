@@ -1,0 +1,11 @@
+Each proposal is accepted only if the exact check agrees:
+  ACCEPT  F5 = 2^32 + 1 is divisible by 641
+  reject  F5 = 2^32 + 1 is divisible by 643
+  ACCEPT  F6 = 2^64 + 1 = 274177 × 67280421310721
+  reject  65537 = 2^16 + 1 is composite
+  ACCEPT  every Fermat number up to F4 is prime
+
+Measuring the wrong thing: three 'distinct proofs' that are one text
+  distinct by raw hash: 3; distinct after collapsing whitespace: 1
+
+The rule: a proposal is evidence only after a check that could have rejected it.

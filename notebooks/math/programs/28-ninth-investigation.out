@@ -1,0 +1,4 @@
+'CubeTutorial.six_dvd_cube_sub' depends on axioms: [propext]
+'CubeTutorial.generalization_false' depends on axioms: [propext]
+[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+[0, 0, 0, 0, 2, 0]

@@ -1,0 +1,19 @@
+The interval t^2 - x^2 before and after boosts at v = 3/5, 5/13, -8/17:
+  (5, 3): 16 -> 16, 16, 16   timelike
+  (1, 2): -3 -> -3, -3, -3   spacelike
+  (2, 2): 0 -> 0, 0, 0   lightlike
+  (-3, 7/2): -13/4 -> -13/4, -13/4, -13/4   spacelike
+
+Light-cone coordinates u = t - x, w = t + x are scaled by k and 1/k:
+  (5, 3): u 2 -> 4, w 8 -> 4, ratios 2 and 1/2
+  (1, 2): u -1 -> -2, w 3 -> 3/2, ratios 2 and 1/2
+
+The order of events can change only for spacelike separation:
+  O then (1, 2), spacelike: order reversed for v in ['3/5', '12/13']
+  O then (5, 3), timelike: order reversed for v in none of the tested speeds
+
+Composing boosts: 3/5 then 5/13 is one boost at (u + w)/(1 + u w)
+  composite speed 4/5; same on every test event: True
+
+A control: the Galilean shear does not preserve the interval
+  (5, 3): 16 -> 25

@@ -1,0 +1,726 @@
+{
+  "schema": "math-proof-result/1",
+  "investigation": "P07-SIMPSON-01",
+  "name": "simpson",
+  "title": "When every group says yes: Simpson's paradox in exact arithmetic",
+  "run_id": "20261113T133253Z-69f10dc2",
+  "started": "2026-11-13T13:32:53Z",
+  "finished": "2026-11-13T13:33:16Z",
+  "contract": {
+    "path": "experiments/investigations/p07-simpson/investigation.json",
+    "sha256": "d6d6d87be16df5448f24bcc91c1454b7c071ea3a9a0b0b2a7e990a9bd7460f7c",
+    "version": 1,
+    "status": "draft_pending_author_review"
+  },
+  "environment": {
+    "image_id": "sha256:740060851014b4781fe54d8b08aaa5a2d36c35400fd0064d1944aebc3d740bda",
+    "mathenv_build_info_sha256": "8cba3e426fccbc72bdd172cf3cf9fb72b4a5c2488119b3b82892913828cf6b7d",
+    "lean_command": [
+      "lake",
+      "env",
+      "lean"
+    ],
+    "rocq_command": [
+      "rocq",
+      "compile"
+    ],
+    "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "rocq_version": "The Rocq Prover, version 9.0.1",
+    "python": "3.13.9",
+    "sympy": "1.14.0",
+    "source_commit": "88e436aaed9e5056ff38dd77a7e0f05290093edd",
+    "source_tracked_files_modified": true,
+    "source_tracked_changes": {
+      "status_count": 5,
+      "status_sample": [
+        " M docs/research/book-proofs/BOOK-PROOF-SPECS.md",
+        " M scripts/generate_math01_case_manifest.py",
+        " M src/math_engine/proofs/notebook.py",
+        " M src/math_engine/proofs/runner.py",
+        " M tests/test_proofs_fermat.py"
+      ],
+      "content_changed_count": 4,
+      "content_changed": [
+        "docs/research/book-proofs/BOOK-PROOF-SPECS.md",
+        "src/math_engine/proofs/notebook.py",
+        "src/math_engine/proofs/runner.py",
+        "tests/test_proofs_fermat.py"
+      ]
+    },
+    "checked_files_vs_commit": {
+      "all_identical": false,
+      "files": {
+        "experiments/investigations/p07-simpson/investigation.json": {
+          "file_sha256": "d6d6d87be16df5448f24bcc91c1454b7c071ea3a9a0b0b2a7e990a9bd7460f7c",
+          "commit_sha256": null,
+          "identical": false
+        },
+        "formal/lean/SimpsonParadox.lean": {
+          "file_sha256": "9acfbac908020ec2002019cdab3220e9598523d271be491c50e0b244df0e561a",
+          "commit_sha256": null,
+          "identical": false
+        },
+        "formal/rocq/SimpsonParadox.v": {
+          "file_sha256": "fb71a7f7249c657c2f4d538d237993dbf47eca57fa66a5d9e2e97f2569283714",
+          "commit_sha256": null,
+          "identical": false
+        }
+      }
+    }
+  },
+  "pinned_toolchain": true,
+  "systems_run": [
+    "lean",
+    "python",
+    "rocq"
+  ],
+  "checks": [
+    {
+      "id": "lean",
+      "kind": "kernel",
+      "system": "lean",
+      "file": "formal/lean/SimpsonParadox.lean",
+      "source_sha256": "9acfbac908020ec2002019cdab3220e9598523d271be491c50e0b244df0e561a",
+      "exit_code": 0,
+      "declarations": [
+        {
+          "system": "lean4",
+          "declaration": "SimpsonParadox.simpson_men",
+          "kernel_version": "4.35.0",
+          "source_file": "formal/lean/SimpsonParadox.lean",
+          "source_sha256": "9acfbac908020ec2002019cdab3220e9598523d271be491c50e0b244df0e561a",
+          "spec_sha256": "ef21506e8b9c819f5d37aa017b31340369eb8095122691f56c8262ad4d452d73",
+          "source_accepted": true,
+          "present": true,
+          "structural_type": "(a (a (a (a (c LT.lt [0]) (c Rat [])) (c Rat.instLT [])) (a (a (a (a (a (a (c HDiv.hDiv [0 0 0]) (c Rat [])) (c Rat [])) (c Rat [])) (a (a (c instHDiv [0]) (c Rat [])) (c Rat.instDiv []))) (a (a (a (c OfNat.ofNat [0]) (c Rat [])) (n 4)) (a (c Rat.instOfNat []) (n 4)))) (a (a (a (c OfNat.ofNat [0]) (c Rat [])) (n 7)) (a (c Rat.instOfNat []) (n 7))))) (a (a (a (a (a (a (c HDiv.hDiv [0 0 0]) (c Rat [])) (c Rat [])) (c Rat [])) (a (a (c instHDiv [0]) (c Rat [])) (c Rat.instDiv []))) (a (a (a (c OfNat.ofNat [0]) (c Rat [])) (n 8)) (a (c Rat.instOfNat []) (n 8)))) (a (a (a (c OfNat.ofNat [0]) (c Rat [])) (n 13)) (a (c Rat.instOfNat []) (n 13)))))",
+          "type_fingerprint": "006354e4d11c14b8a2ffe27fff8e06e2d5fe813d9de1f83e1409e03dd7f38103",
+          "local_type_dependencies": [],
+          "binding_accepted": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "binding_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "diagnostics": [],
+          "proposition": "P07-P01",
+          "accepted": true,
+          "reasons": []
+        },
+        {
+          "system": "lean4",
+          "declaration": "SimpsonParadox.simpson_women",
+          "kernel_version": "4.35.0",
+          "source_file": "formal/lean/SimpsonParadox.lean",
+          "source_sha256": "9acfbac908020ec2002019cdab3220e9598523d271be491c50e0b244df0e561a",
+          "spec_sha256": "70ba98469c8ceb702f5b7210aae7b674d535009cdcd36f9d7fab205d1c92afe3",
+          "source_accepted": true,
+          "present": true,
+          "structural_type": "(a (a (a (a (c LT.lt [0]) (c Rat [])) (c Rat.instLT [])) (a (a (a (a (a (a (c HDiv.hDiv [0 0 0]) (c Rat [])) (c Rat [])) (c Rat [])) (a (a (c instHDiv [0]) (c Rat [])) (c Rat.instDiv []))) (a (a (a (c OfNat.ofNat [0]) (c Rat [])) (n 2)) (a (c Rat.instOfNat []) (n 2)))) (a (a (a (c OfNat.ofNat [0]) (c Rat [])) (n 5)) (a (c Rat.instOfNat []) (n 5))))) (a (a (a (a (a (a (c HDiv.hDiv [0 0 0]) (c Rat [])) (c Rat [])) (c Rat [])) (a (a (c instHDiv [0]) (c Rat [])) (c Rat.instDiv []))) (a (a (a (c OfNat.ofNat [0]) (c Rat [])) (n 12)) (a (c Rat.instOfNat []) (n 12)))) (a (a (a (c OfNat.ofNat [0]) (c Rat [])) (n 27)) (a (c Rat.instOfNat []) (n 27)))))",
+          "type_fingerprint": "42eb62d47ba29463898d508a74e7d80e688a6416ef334ca538b73f0659e64512",
+          "local_type_dependencies": [],
+          "binding_accepted": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "binding_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "diagnostics": [],
+          "proposition": "P07-P02",
+          "accepted": true,
+          "reasons": []
+        },
+        {
+          "system": "lean4",
+          "declaration": "SimpsonParadox.simpson_combined_equal",
+          "kernel_version": "4.35.0",
+          "source_file": "formal/lean/SimpsonParadox.lean",
+          "source_sha256": "9acfbac908020ec2002019cdab3220e9598523d271be491c50e0b244df0e561a",
+          "spec_sha256": "bb66482b6e9bc2782f0b997aa6858da6186cc54d8ef5ea1086ce6a32b80c5961",
+          "source_accepted": true,
+          "present": true,
+          "structural_type": "(a (a (a (c Eq [(s 0)]) (c Rat [])) (a (a (a (a (a (a (c HDiv.hDiv [0 0 0]) (c Rat [])) (c Rat [])) (c Rat [])) (a (a (c instHDiv [0]) (c Rat [])) (c Rat.instDiv []))) (a (a (a (a (a (a (c HAdd.hAdd [0 0 0]) (c Rat [])) (c Rat [])) (c Rat [])) (a (a (c instHAdd [0]) (c Rat [])) (c Rat.instAdd []))) (a (a (a (c OfNat.ofNat [0]) (c Rat [])) (n 4)) (a (c Rat.instOfNat []) (n 4)))) (a (a (a (c OfNat.ofNat [0]) (c Rat [])) (n 2)) (a (c Rat.instOfNat []) (n 2))))) (a (a (a (a (a (a (c HAdd.hAdd [0 0 0]) (c Rat [])) (c Rat [])) (c Rat [])) (a (a (c instHAdd [0]) (c Rat [])) (c Rat.instAdd []))) (a (a (a (c OfNat.ofNat [0]) (c Rat [])) (n 7)) (a (c Rat.instOfNat []) (n 7)))) (a (a (a (c OfNat.ofNat [0]) (c Rat [])) (n 5)) (a (c Rat.instOfNat []) (n 5)))))) (a (a (a (a (a (a (c HDiv.hDiv [0 0 0]) (c Rat [])) (c Rat [])) (c Rat [])) (a (a (c instHDiv [0]) (c Rat [])) (c Rat.instDiv []))) (a (a (a (a (a (a (c HAdd.hAdd [0 0 0]) (c Rat [])) (c Rat [])) (c Rat [])) (a (a (c instHAdd [0]) (c Rat [])) (c Rat.instAdd []))) (a (a (a (c OfNat.ofNat [0]) (c Rat [])) (n 8)) (a (c Rat.instOfNat []) (n 8)))) (a (a (a (c OfNat.ofNat [0]) (c Rat [])) (n 12)) (a (c Rat.instOfNat []) (n 12))))) (a (a (a (a (a (a (c HAdd.hAdd [0 0 0]) (c Rat [])) (c Rat [])) (c Rat [])) (a (a (c instHAdd [0]) (c Rat [])) (c Rat.instAdd []))) (a (a (a (c OfNat.ofNat [0]) (c Rat [])) (n 13)) (a (c Rat.instOfNat []) (n 13)))) (a (a (a (c OfNat.ofNat [0]) (c Rat [])) (n 27)) (a (c Rat.instOfNat []) (n 27))))))",
+          "type_fingerprint": "87ec4d8d65861a6649475c8f34b094cf91ddb22e723ba8b884c30012724823c8",
+          "local_type_dependencies": [],
+          "binding_accepted": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "binding_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "diagnostics": [],
+          "proposition": "P07-P03",
+          "accepted": true,
+          "reasons": []
+        },
+        {
+          "system": "lean4",
+          "declaration": "SimpsonParadox.simpson_not_reversal",
+          "kernel_version": "4.35.0",
+          "source_file": "formal/lean/SimpsonParadox.lean",
+          "source_sha256": "9acfbac908020ec2002019cdab3220e9598523d271be491c50e0b244df0e561a",
+          "spec_sha256": "740d51b1b2bd75d8151b151d6c24f55cf89eed38c6f21b05763e96ea6b6c7ccd",
+          "source_accepted": true,
+          "present": true,
+          "structural_type": "(a (c Not []) (a (a (a (a (c LT.lt [0]) (c Rat [])) (c Rat.instLT [])) (a (a (a (a (a (a (c HDiv.hDiv [0 0 0]) (c Rat [])) (c Rat [])) (c Rat [])) (a (a (c instHDiv [0]) (c Rat [])) (c Rat.instDiv []))) (a (a (a (a (a (a (c HAdd.hAdd [0 0 0]) (c Rat [])) (c Rat [])) (c Rat [])) (a (a (c instHAdd [0]) (c Rat [])) (c Rat.instAdd []))) (a (a (a (c OfNat.ofNat [0]) (c Rat [])) (n 8)) (a (c Rat.instOfNat []) (n 8)))) (a (a (a (c OfNat.ofNat [0]) (c Rat [])) (n 12)) (a (c Rat.instOfNat []) (n 12))))) (a (a (a (a (a (a (c HAdd.hAdd [0 0 0]) (c Rat [])) (c Rat [])) (c Rat [])) (a (a (c instHAdd [0]) (c Rat [])) (c Rat.instAdd []))) (a (a (a (c OfNat.ofNat [0]) (c Rat [])) (n 13)) (a (c Rat.instOfNat []) (n 13)))) (a (a (a (c OfNat.ofNat [0]) (c Rat [])) (n 27)) (a (c Rat.instOfNat []) (n 27)))))) (a (a (a (a (a (a (c HDiv.hDiv [0 0 0]) (c Rat [])) (c Rat [])) (c Rat [])) (a (a (c instHDiv [0]) (c Rat [])) (c Rat.instDiv []))) (a (a (a (a (a (a (c HAdd.hAdd [0 0 0]) (c Rat [])) (c Rat [])) (c Rat [])) (a (a (c instHAdd [0]) (c Rat [])) (c Rat.instAdd []))) (a (a (a (c OfNat.ofNat [0]) (c Rat [])) (n 4)) (a (c Rat.instOfNat []) (n 4)))) (a (a (a (c OfNat.ofNat [0]) (c Rat [])) (n 2)) (a (c Rat.instOfNat []) (n 2))))) (a (a (a (a (a (a (c HAdd.hAdd [0 0 0]) (c Rat [])) (c Rat [])) (c Rat [])) (a (a (c instHAdd [0]) (c Rat [])) (c Rat.instAdd []))) (a (a (a (c OfNat.ofNat [0]) (c Rat [])) (n 7)) (a (c Rat.instOfNat []) (n 7)))) (a (a (a (c OfNat.ofNat [0]) (c Rat [])) (n 5)) (a (c Rat.instOfNat []) (n 5)))))))",
+          "type_fingerprint": "0a407e259fb64b8b23a924a99167e32fc6bcccab69e3ac0d5240f9efef04da26",
+          "local_type_dependencies": [],
+          "binding_accepted": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "binding_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "diagnostics": [],
+          "proposition": "P07-P04",
+          "accepted": true,
+          "reasons": []
+        },
+        {
+          "system": "lean4",
+          "declaration": "SimpsonParadox.stones_small",
+          "kernel_version": "4.35.0",
+          "source_file": "formal/lean/SimpsonParadox.lean",
+          "source_sha256": "9acfbac908020ec2002019cdab3220e9598523d271be491c50e0b244df0e561a",
+          "spec_sha256": "cf4a32fb8c81d0db07336ba18ca0c65f590dfdb7b8f8f87faef0ae65d55b1946",
+          "source_accepted": true,
+          "present": true,
+          "structural_type": "(a (a (a (a (c LT.lt [0]) (c Rat [])) (c Rat.instLT [])) (a (a (a (a (a (a (c HDiv.hDiv [0 0 0]) (c Rat [])) (c Rat [])) (c Rat [])) (a (a (c instHDiv [0]) (c Rat [])) (c Rat.instDiv []))) (a (a (a (c OfNat.ofNat [0]) (c Rat [])) (n 234)) (a (c Rat.instOfNat []) (n 234)))) (a (a (a (c OfNat.ofNat [0]) (c Rat [])) (n 270)) (a (c Rat.instOfNat []) (n 270))))) (a (a (a (a (a (a (c HDiv.hDiv [0 0 0]) (c Rat [])) (c Rat [])) (c Rat [])) (a (a (c instHDiv [0]) (c Rat [])) (c Rat.instDiv []))) (a (a (a (c OfNat.ofNat [0]) (c Rat [])) (n 81)) (a (c Rat.instOfNat []) (n 81)))) (a (a (a (c OfNat.ofNat [0]) (c Rat [])) (n 87)) (a (c Rat.instOfNat []) (n 87)))))",
+          "type_fingerprint": "7800e4b8f1ee0340dac4900fb0fae86ba2c9abc3700307a513fe91f601802e72",
+          "local_type_dependencies": [],
+          "binding_accepted": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "binding_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "diagnostics": [],
+          "proposition": "P07-P05",
+          "accepted": true,
+          "reasons": []
+        },
+        {
+          "system": "lean4",
+          "declaration": "SimpsonParadox.stones_large",
+          "kernel_version": "4.35.0",
+          "source_file": "formal/lean/SimpsonParadox.lean",
+          "source_sha256": "9acfbac908020ec2002019cdab3220e9598523d271be491c50e0b244df0e561a",
+          "spec_sha256": "410666f2efcc947aadd3b42e5ef25270f3d82cc1c4d178af72a10da2166f9e87",
+          "source_accepted": true,
+          "present": true,
+          "structural_type": "(a (a (a (a (c LT.lt [0]) (c Rat [])) (c Rat.instLT [])) (a (a (a (a (a (a (c HDiv.hDiv [0 0 0]) (c Rat [])) (c Rat [])) (c Rat [])) (a (a (c instHDiv [0]) (c Rat [])) (c Rat.instDiv []))) (a (a (a (c OfNat.ofNat [0]) (c Rat [])) (n 55)) (a (c Rat.instOfNat []) (n 55)))) (a (a (a (c OfNat.ofNat [0]) (c Rat [])) (n 80)) (a (c Rat.instOfNat []) (n 80))))) (a (a (a (a (a (a (c HDiv.hDiv [0 0 0]) (c Rat [])) (c Rat [])) (c Rat [])) (a (a (c instHDiv [0]) (c Rat [])) (c Rat.instDiv []))) (a (a (a (c OfNat.ofNat [0]) (c Rat [])) (n 192)) (a (c Rat.instOfNat []) (n 192)))) (a (a (a (c OfNat.ofNat [0]) (c Rat [])) (n 263)) (a (c Rat.instOfNat []) (n 263)))))",
+          "type_fingerprint": "7da25a7ac019fab7c69e405f3e26bb9b5f3d41fb1864cd87ff4f179992769dc4",
+          "local_type_dependencies": [],
+          "binding_accepted": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "binding_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "diagnostics": [],
+          "proposition": "P07-P06",
+          "accepted": true,
+          "reasons": []
+        },
+        {
+          "system": "lean4",
+          "declaration": "SimpsonParadox.stones_combined",
+          "kernel_version": "4.35.0",
+          "source_file": "formal/lean/SimpsonParadox.lean",
+          "source_sha256": "9acfbac908020ec2002019cdab3220e9598523d271be491c50e0b244df0e561a",
+          "spec_sha256": "f78045968dab7c267e9d963171d031427c4d5f3837ea119a6fed35257c85ee33",
+          "source_accepted": true,
+          "present": true,
+          "structural_type": "(a (a (a (a (c LT.lt [0]) (c Rat [])) (c Rat.instLT [])) (a (a (a (a (a (a (c HDiv.hDiv [0 0 0]) (c Rat [])) (c Rat [])) (c Rat [])) (a (a (c instHDiv [0]) (c Rat [])) (c Rat.instDiv []))) (a (a (a (a (a (a (c HAdd.hAdd [0 0 0]) (c Rat [])) (c Rat [])) (c Rat [])) (a (a (c instHAdd [0]) (c Rat [])) (c Rat.instAdd []))) (a (a (a (c OfNat.ofNat [0]) (c Rat [])) (n 81)) (a (c Rat.instOfNat []) (n 81)))) (a (a (a (c OfNat.ofNat [0]) (c Rat [])) (n 192)) (a (c Rat.instOfNat []) (n 192))))) (a (a (a (a (a (a (c HAdd.hAdd [0 0 0]) (c Rat [])) (c Rat [])) (c Rat [])) (a (a (c instHAdd [0]) (c Rat [])) (c Rat.instAdd []))) (a (a (a (c OfNat.ofNat [0]) (c Rat [])) (n 87)) (a (c Rat.instOfNat []) (n 87)))) (a (a (a (c OfNat.ofNat [0]) (c Rat [])) (n 263)) (a (c Rat.instOfNat []) (n 263)))))) (a (a (a (a (a (a (c HDiv.hDiv [0 0 0]) (c Rat [])) (c Rat [])) (c Rat [])) (a (a (c instHDiv [0]) (c Rat [])) (c Rat.instDiv []))) (a (a (a (a (a (a (c HAdd.hAdd [0 0 0]) (c Rat [])) (c Rat [])) (c Rat [])) (a (a (c instHAdd [0]) (c Rat [])) (c Rat.instAdd []))) (a (a (a (c OfNat.ofNat [0]) (c Rat [])) (n 234)) (a (c Rat.instOfNat []) (n 234)))) (a (a (a (c OfNat.ofNat [0]) (c Rat [])) (n 55)) (a (c Rat.instOfNat []) (n 55))))) (a (a (a (a (a (a (c HAdd.hAdd [0 0 0]) (c Rat [])) (c Rat [])) (c Rat [])) (a (a (c instHAdd [0]) (c Rat [])) (c Rat.instAdd []))) (a (a (a (c OfNat.ofNat [0]) (c Rat [])) (n 270)) (a (c Rat.instOfNat []) (n 270)))) (a (a (a (c OfNat.ofNat [0]) (c Rat [])) (n 80)) (a (c Rat.instOfNat []) (n 80))))))",
+          "type_fingerprint": "93b9f7bde6e9c8b58342b5a9ee4e5c24114e20974da330eb5f7c7107a96aaa9a",
+          "local_type_dependencies": [],
+          "binding_accepted": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "binding_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "diagnostics": [],
+          "proposition": "P07-P07",
+          "accepted": true,
+          "reasons": []
+        }
+      ],
+      "status": "passed",
+      "logs": {
+        "lean/accept.log": "31b00c11cdb33f9a695bc4b3c87090d901eb01228284adc12cb91d950611fdb1",
+        "lean/export.log": "c1f7da72ee4ecbaf1bff4d563d13470a7b7ee8f3cc9a14ba437156e479ab0a7b"
+      }
+    },
+    {
+      "id": "rocq",
+      "kind": "kernel",
+      "system": "rocq",
+      "file": "formal/rocq/SimpsonParadox.v",
+      "source_sha256": "fb71a7f7249c657c2f4d538d237993dbf47eca57fa66a5d9e2e97f2569283714",
+      "exit_code": 0,
+      "declarations": [
+        {
+          "system": "rocq",
+          "declaration": "P7.SimpsonParadox.simpson_men",
+          "kernel_version": "The Rocq Prover, version 9.0.1",
+          "source_file": "formal/rocq/SimpsonParadox.v",
+          "source_sha256": "fb71a7f7249c657c2f4d538d237993dbf47eca57fa66a5d9e2e97f2569283714",
+          "spec_sha256": "c6a020b0614e7120c56974a7949e782432fbb909567f2c6cf821337060a188b3",
+          "source_accepted": true,
+          "present": true,
+          "structural_type": "Qlt (Qmake (Zpos (xO (xO xH))) (xI (xI xH))) (Qmake (Zpos (xO (xO (xO xH)))) (xI (xO (xI xH))))",
+          "type_fingerprint": "42733dc68fb61f120f757f9c300c9a78093e19b08046a81007fb0d7d150353f8",
+          "local_type_dependencies": [],
+          "binding_accepted": true,
+          "axioms": [],
+          "binding_axioms": [],
+          "diagnostics": [],
+          "proposition": "P07-P01",
+          "accepted": true,
+          "reasons": []
+        },
+        {
+          "system": "rocq",
+          "declaration": "P7.SimpsonParadox.simpson_women",
+          "kernel_version": "The Rocq Prover, version 9.0.1",
+          "source_file": "formal/rocq/SimpsonParadox.v",
+          "source_sha256": "fb71a7f7249c657c2f4d538d237993dbf47eca57fa66a5d9e2e97f2569283714",
+          "spec_sha256": "2ac00286400a1c0d01cf896cba7048d80fba19737234e94b511bb299edd6e500",
+          "source_accepted": true,
+          "present": true,
+          "structural_type": "Qlt (Qmake (Zpos (xO xH)) (xI (xO xH))) (Qmake (Zpos (xO (xO (xI xH)))) (xI (xI (xO (xI xH)))))",
+          "type_fingerprint": "307b5a90e0a6c9cfb471b3f2dab15f1b03d00672351fc98662cc1cdd976b5d3e",
+          "local_type_dependencies": [],
+          "binding_accepted": true,
+          "axioms": [],
+          "binding_axioms": [],
+          "diagnostics": [],
+          "proposition": "P07-P02",
+          "accepted": true,
+          "reasons": []
+        },
+        {
+          "system": "rocq",
+          "declaration": "P7.SimpsonParadox.simpson_combined_equal",
+          "kernel_version": "The Rocq Prover, version 9.0.1",
+          "source_file": "formal/rocq/SimpsonParadox.v",
+          "source_sha256": "fb71a7f7249c657c2f4d538d237993dbf47eca57fa66a5d9e2e97f2569283714",
+          "spec_sha256": "c9a0d971501fcf61f13d1dde8c4251e9d43f0a7eec33494835396d1b154ded26",
+          "source_accepted": true,
+          "present": true,
+          "structural_type": "Qeq (Qmake (Z.add (Zpos (xO (xO xH))) (Zpos (xO xH))) (Pos.add (xI (xI xH)) (xI (xO xH)))) (Qmake (Z.add (Zpos (xO (xO (xO xH)))) (Zpos (xO (xO (xI xH))))) (Pos.add (xI (xO (xI xH))) (xI (xI (xO (xI xH))))))",
+          "type_fingerprint": "80be3284dc8a316cfd1d7e18ebf7efb1d41782713cb65c42fe3916e53451f772",
+          "local_type_dependencies": [],
+          "binding_accepted": true,
+          "axioms": [],
+          "binding_axioms": [],
+          "diagnostics": [],
+          "proposition": "P07-P03",
+          "accepted": true,
+          "reasons": []
+        },
+        {
+          "system": "rocq",
+          "declaration": "P7.SimpsonParadox.simpson_not_reversal",
+          "kernel_version": "The Rocq Prover, version 9.0.1",
+          "source_file": "formal/rocq/SimpsonParadox.v",
+          "source_sha256": "fb71a7f7249c657c2f4d538d237993dbf47eca57fa66a5d9e2e97f2569283714",
+          "spec_sha256": "b4be7a02bfb0af51c8e746501526bf3876bb3d6c5ed88b35520771a891f46389",
+          "source_accepted": true,
+          "present": true,
+          "structural_type": "not (Qlt (Qmake (Z.add (Zpos (xO (xO (xO xH)))) (Zpos (xO (xO (xI xH))))) (Pos.add (xI (xO (xI xH))) (xI (xI (xO (xI xH)))))) (Qmake (Z.add (Zpos (xO (xO xH))) (Zpos (xO xH))) (Pos.add (xI (xI xH)) (xI (xO xH)))))",
+          "type_fingerprint": "dc61a22fbc83db53a2d7b4a9e31d008de38474eb86b8f565611203916d7db58e",
+          "local_type_dependencies": [],
+          "binding_accepted": true,
+          "axioms": [],
+          "binding_axioms": [],
+          "diagnostics": [],
+          "proposition": "P07-P04",
+          "accepted": true,
+          "reasons": []
+        },
+        {
+          "system": "rocq",
+          "declaration": "P7.SimpsonParadox.stones_small",
+          "kernel_version": "The Rocq Prover, version 9.0.1",
+          "source_file": "formal/rocq/SimpsonParadox.v",
+          "source_sha256": "fb71a7f7249c657c2f4d538d237993dbf47eca57fa66a5d9e2e97f2569283714",
+          "spec_sha256": "762cbb3a7ca1248da18be66cdb54dcda47060435bb1f8cbc074640e4dd2fff25",
+          "source_accepted": true,
+          "present": true,
+          "structural_type": "Qlt (Qmake (Zpos (xO (xI (xO (xI (xO (xI (xI xH)))))))) (xO (xI (xI (xI (xO (xO (xO (xO xH))))))))) (Qmake (Zpos (xI (xO (xO (xO (xI (xO xH))))))) (xI (xI (xI (xO (xI (xO xH)))))))",
+          "type_fingerprint": "5dcfaca065979f6e2b3721cfe00d78bc5d360f97614e069fbeb82b139243c17d",
+          "local_type_dependencies": [],
+          "binding_accepted": true,
+          "axioms": [],
+          "binding_axioms": [],
+          "diagnostics": [],
+          "proposition": "P07-P05",
+          "accepted": true,
+          "reasons": []
+        },
+        {
+          "system": "rocq",
+          "declaration": "P7.SimpsonParadox.stones_large",
+          "kernel_version": "The Rocq Prover, version 9.0.1",
+          "source_file": "formal/rocq/SimpsonParadox.v",
+          "source_sha256": "fb71a7f7249c657c2f4d538d237993dbf47eca57fa66a5d9e2e97f2569283714",
+          "spec_sha256": "7d71cfbb5b881378ec92f6ddd186414b9caf6e4d6b530322b7590ac981b3875c",
+          "source_accepted": true,
+          "present": true,
+          "structural_type": "Qlt (Qmake (Zpos (xI (xI (xI (xO (xI xH)))))) (xO (xO (xO (xO (xI (xO xH))))))) (Qmake (Zpos (xO (xO (xO (xO (xO (xO (xI xH)))))))) (xI (xI (xI (xO (xO (xO (xO (xO xH)))))))))",
+          "type_fingerprint": "226100e260389019014a5e7202fb41d31ad27b3052dec30b0b90a9fd48ee9165",
+          "local_type_dependencies": [],
+          "binding_accepted": true,
+          "axioms": [],
+          "binding_axioms": [],
+          "diagnostics": [],
+          "proposition": "P07-P06",
+          "accepted": true,
+          "reasons": []
+        },
+        {
+          "system": "rocq",
+          "declaration": "P7.SimpsonParadox.stones_combined",
+          "kernel_version": "The Rocq Prover, version 9.0.1",
+          "source_file": "formal/rocq/SimpsonParadox.v",
+          "source_sha256": "fb71a7f7249c657c2f4d538d237993dbf47eca57fa66a5d9e2e97f2569283714",
+          "spec_sha256": "05ac14c519b6889879db87e98cf68f83c6e757c5f388fa44c63b9ae8c6bf82c6",
+          "source_accepted": true,
+          "present": true,
+          "structural_type": "Qlt (Qmake (Z.add (Zpos (xI (xO (xO (xO (xI (xO xH))))))) (Zpos (xO (xO (xO (xO (xO (xO (xI xH))))))))) (Pos.add (xI (xI (xI (xO (xI (xO xH)))))) (xI (xI (xI (xO (xO (xO (xO (xO xH)))))))))) (Qmake (Z.add (Zpos (xO (xI (xO (xI (xO (xI (xI xH)))))))) (Zpos (xI (xI (xI (xO (xI xH))))))) (Pos.add (xO (xI (xI (xI (xO (xO (xO (xO xH)))))))) (xO (xO (xO (xO (xI (xO xH))))))))",
+          "type_fingerprint": "1e45e498bf06df88cc2ea3264c6f98bee7ae4959ff741517dc74791a41ee7e39",
+          "local_type_dependencies": [],
+          "binding_accepted": true,
+          "axioms": [],
+          "binding_axioms": [],
+          "diagnostics": [],
+          "proposition": "P07-P07",
+          "accepted": true,
+          "reasons": []
+        }
+      ],
+      "status": "passed",
+      "logs": {
+        "rocq/Bind_simpson_combined_equal.log": "8b0904eb006e82ae11e7202e39976aeb24c9f2dd1b28adeaa7488674af501566",
+        "rocq/Bind_simpson_men.log": "548ea8f827ef6e842b52b0e65bce937b6347cfa77fce290d12566d518feca2e1",
+        "rocq/Bind_simpson_not_reversal.log": "f98b1164ad95a779c28134c82214ce4a5ce1ec5beaf098493a3b352448f1bce5",
+        "rocq/Bind_simpson_women.log": "b1d3bb1e585eedf8821d917d27a895a8c08a1b55abc9495637789662a0b7084a",
+        "rocq/Bind_stones_combined.log": "abc9f868e774b57b4a0693328a278696c2a36ee41f596c45028c6d9beb495a39",
+        "rocq/Bind_stones_large.log": "45b78be9573de3d3e0b7e819661e0e1de226df82046d25250651abb4006d58d4",
+        "rocq/Bind_stones_small.log": "d629bdc5ded3de30a458376e7a4290352493b60bbc387bef8e231472c2bf5333",
+        "rocq/simpson_combined_equal.binding-assumptions.out": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+        "rocq/simpson_combined_equal.check.out": "c6e8026bb165ed04c875ba9ba49be26eb9cdaeb83982a6b8b9700f65495282d2",
+        "rocq/simpson_combined_equal.source-assumptions.out": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+        "rocq/simpson_men.binding-assumptions.out": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+        "rocq/simpson_men.check.out": "24ed792f689b3ef74273e1e6221c598604c49d3955dac662f3d6e47bbc915362",
+        "rocq/simpson_men.source-assumptions.out": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+        "rocq/simpson_not_reversal.binding-assumptions.out": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+        "rocq/simpson_not_reversal.check.out": "8ca37a8d97814bb5d2ee886b6135b51d2e3e47e264376ba3b8c63d2117f69c72",
+        "rocq/simpson_not_reversal.source-assumptions.out": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+        "rocq/simpson_women.binding-assumptions.out": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+        "rocq/simpson_women.check.out": "1863d9b26b122652be7a544df75ac6c058b4208701eb152cf69f654060b11041",
+        "rocq/simpson_women.source-assumptions.out": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+        "rocq/source.log": "ec90d6e9bfffb2726f1439a7f8580a6ddf0fdc03bf4059eab28c2d6032c8589c",
+        "rocq/stones_combined.binding-assumptions.out": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+        "rocq/stones_combined.check.out": "f31b11f18e8a38ba77322f25a8848005d076a80a0541a2e4aff55907588e58b4",
+        "rocq/stones_combined.source-assumptions.out": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+        "rocq/stones_large.binding-assumptions.out": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+        "rocq/stones_large.check.out": "51423754743aba421c28bde99c6b6661c78dee4216ce30ecd341301f42395bc8",
+        "rocq/stones_large.source-assumptions.out": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+        "rocq/stones_small.binding-assumptions.out": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+        "rocq/stones_small.check.out": "eaf9e12840cb95a5eca7db14aacff29bd61c3431be7e9f3f87c3b4279ba08ae9",
+        "rocq/stones_small.source-assumptions.out": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf"
+      }
+    },
+    {
+      "id": "compute",
+      "kind": "computation",
+      "observed": "exit 0, verdict patterns_as_published",
+      "system": "python",
+      "command": [
+        "math_engine.proofs.simpson_compute"
+      ],
+      "exit_code": 0,
+      "expect_exit": 0,
+      "missing_stdout": [],
+      "record": {
+        "schema": "p07-simpson-compute/1",
+        "overrides": [],
+        "simpson": {
+          "within": {
+            "men": {
+              "low_arm": "4/7",
+              "high_arm": "8/13",
+              "high_arm_better": true
+            },
+            "women": {
+              "low_arm": "2/5",
+              "high_arm": "4/9",
+              "high_arm_better": true
+            }
+          },
+          "aggregate": {
+            "untreated": "1/2",
+            "treated": "1/2"
+          },
+          "aggregate_pattern": "equal"
+        },
+        "stones": {
+          "within": {
+            "small": {
+              "low_arm": "13/15",
+              "high_arm": "27/29",
+              "high_arm_better": true
+            },
+            "large": {
+              "low_arm": "11/16",
+              "high_arm": "192/263",
+              "high_arm_better": true
+            }
+          },
+          "aggregate": {
+            "B": "289/350",
+            "A": "39/50"
+          },
+          "aggregate_pattern": "reversed"
+        },
+        "verdict": "patterns_as_published"
+      },
+      "status": "passed",
+      "logs": {
+        "compute/record.json": "804058bc63c7f78c6c1c412fa47a158729ead9dd487fb08ba253d586b1f9fe6b",
+        "compute/run.log": "8a99b1e7deabe44e50e635b6200b27de5fe85df8fee052458325fe76717113f4"
+      }
+    }
+  ],
+  "controls": [
+    {
+      "id": "lean-wrong-cell",
+      "kind": "mutation",
+      "system": "lean",
+      "why": "With 7 treated survivors instead of 8 the within-group advantage disappears (7/13 < 4/7).",
+      "change": {
+        "find": "theorem simpson_men : (4 : ℚ) / 7 < 8 / 13",
+        "replace": "theorem simpson_men : (4 : ℚ) / 7 < 7 / 13",
+        "line": 21
+      },
+      "exit_code": 1,
+      "first_error_line": 21,
+      "observed": "rejected at the mutation",
+      "status": "passed",
+      "logs": {
+        "lean-wrong-cell/run.log": "f6314a7c69616c88e6636b512256f79f2e3bf56a6a56f72c72094cac75e88fc1"
+      }
+    },
+    {
+      "id": "lean-claim-reversal",
+      "kind": "mutation",
+      "system": "lean",
+      "why": "Claiming that Simpson's own table reverses must be refused: its combined rates are equal.",
+      "change": {
+        "find": "theorem simpson_not_reversal : ¬ (",
+        "replace": "theorem simpson_not_reversal : (",
+        "line": 31
+      },
+      "exit_code": 1,
+      "first_error_line": 31,
+      "observed": "rejected at the mutation",
+      "status": "passed",
+      "logs": {
+        "lean-claim-reversal/run.log": "4ff7391a572b2ad111eea40bf4e4391a92b903fcf0c49434d51a05846d1e33d7"
+      }
+    },
+    {
+      "id": "lean-stones-no-reversal",
+      "kind": "mutation",
+      "system": "lean",
+      "why": "Denying the kidney-stone reversal must be refused.",
+      "change": {
+        "find": "< (234 + 55) / (270 + 80)",
+        "replace": "> (234 + 55) / (270 + 80)",
+        "line": 41
+      },
+      "exit_code": 1,
+      "first_error_line": 41,
+      "observed": "rejected at the mutation",
+      "status": "passed",
+      "logs": {
+        "lean-stones-no-reversal/run.log": "5a4d06dfa9bd1726bfb5f5b927bd4700b0f0753bdae2005e6d2c09fd76b50ad7"
+      }
+    },
+    {
+      "id": "rocq-wrong-cell",
+      "kind": "mutation",
+      "system": "rocq",
+      "why": "With 7 treated survivors instead of 8 the within-group advantage disappears.",
+      "change": {
+        "find": "Theorem simpson_men : 4 # 7 < 8 # 13.",
+        "replace": "Theorem simpson_men : 4 # 7 < 7 # 13.",
+        "line": 11
+      },
+      "exit_code": 1,
+      "first_error_line": 12,
+      "observed": "rejected at the mutation",
+      "status": "passed",
+      "logs": {
+        "rocq-wrong-cell/run.log": "bfc49732ad4d783e3095d54e6a8c0cb417dd9dcd804e2162dd7e04d81e4028af"
+      }
+    },
+    {
+      "id": "rocq-claim-reversal",
+      "kind": "mutation",
+      "system": "rocq",
+      "why": "Claiming that Simpson's own table reverses must be refused.",
+      "change": {
+        "find": "Theorem simpson_not_reversal : ~ (",
+        "replace": "Theorem simpson_not_reversal : (",
+        "line": 23
+      },
+      "exit_code": 1,
+      "first_error_line": 24,
+      "observed": "rejected at the mutation",
+      "status": "passed",
+      "logs": {
+        "rocq-claim-reversal/run.log": "f8c9fb11089a5e6ca7bc04bd33bcd4f3b3acd760485def7d41458ddc8e7780a9"
+      }
+    },
+    {
+      "id": "lean-binding-wrong-statement",
+      "kind": "binding",
+      "system": "lean",
+      "why": "The identity check must refuse to attach the equality to an inequality.",
+      "decl": "simpson_combined_equal",
+      "statement": "((4 : ℚ) + 2) / (7 + 5) < (8 + 12) / (13 + 27)",
+      "observed": "binding refused",
+      "status": "passed",
+      "logs": {
+        "lean-binding-wrong-statement/export.log": "d9768c1908c43143e53d69f85a7eb5550e3541ba3ce78416b704d2bc59aa3887"
+      }
+    },
+    {
+      "id": "rocq-binding-wrong-statement",
+      "kind": "binding",
+      "system": "rocq",
+      "why": "The identity check must refuse to attach the equality to an inequality.",
+      "decl": "simpson_combined_equal",
+      "statement": "(4 + 2) # (7 + 5) < (8 + 12) # (13 + 27)",
+      "observed": "binding refused",
+      "status": "passed",
+      "logs": {
+        "rocq-binding-wrong-statement/Bind_simpson_combined_equal.log": "fffe192927acd5fb035287242249fac3327c8a67ec5cd419a09cbd288db104a6",
+        "rocq-binding-wrong-statement/simpson_combined_equal.check.out": "c6e8026bb165ed04c875ba9ba49be26eb9cdaeb83982a6b8b9700f65495282d2",
+        "rocq-binding-wrong-statement/simpson_combined_equal.source-assumptions.out": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+        "rocq-binding-wrong-statement/source.log": "ec90d6e9bfffb2726f1439a7f8580a6ddf0fdc03bf4059eab28c2d6032c8589c"
+      }
+    },
+    {
+      "id": "compute-wrong-cell",
+      "kind": "computation",
+      "observed": "exit 1, verdict pattern_broken",
+      "system": "python",
+      "command": [
+        "math_engine.proofs.simpson_compute",
+        "--cell",
+        "simpson.men.treated=7/13"
+      ],
+      "exit_code": 1,
+      "expect_exit": 1,
+      "missing_stdout": [],
+      "record": {
+        "schema": "p07-simpson-compute/1",
+        "overrides": [
+          "simpson.men.treated=7/13"
+        ],
+        "simpson": {
+          "within": {
+            "men": {
+              "low_arm": "4/7",
+              "high_arm": "7/13",
+              "high_arm_better": false
+            },
+            "women": {
+              "low_arm": "2/5",
+              "high_arm": "4/9",
+              "high_arm_better": true
+            }
+          },
+          "aggregate": {
+            "untreated": "1/2",
+            "treated": "19/40"
+          },
+          "aggregate_pattern": "reversed"
+        },
+        "stones": {
+          "within": {
+            "small": {
+              "low_arm": "13/15",
+              "high_arm": "27/29",
+              "high_arm_better": true
+            },
+            "large": {
+              "low_arm": "11/16",
+              "high_arm": "192/263",
+              "high_arm_better": true
+            }
+          },
+          "aggregate": {
+            "B": "289/350",
+            "A": "39/50"
+          },
+          "aggregate_pattern": "reversed"
+        },
+        "verdict": "pattern_broken",
+        "message": "published pattern does not hold for the given cells"
+      },
+      "status": "passed",
+      "logs": {
+        "compute-wrong-cell/record.json": "e77b04edcf8cb4585a4d0eb622c5ebc2c9c62ddc05fa97ec2bf05c218b58c4a5",
+        "compute-wrong-cell/run.log": "c6bb8e3924e6d13509cee715cafeb208db12dd9f88d83c374a11a6ecd042b41d"
+      },
+      "why": "The exact computation must detect the changed cell."
+    }
+  ],
+  "approvals": {
+    "correspondence": "P07-CORR-01",
+    "valid": 0,
+    "records": []
+  },
+  "status": "kernel_checked_correspondence_pending",
+  "status_text": "Kernel-checked on the pinned toolchain. The Lean/Rocq correspondence awaits the author's approval, so no formal finding is attached yet."
+}

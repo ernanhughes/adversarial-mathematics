@@ -1,0 +1,17 @@
+x^n: the two orders of limit
+  limit over n first, then x -> 1:  x^1000 at x = 0.999 is 3.68e-01, and -> 0 as n grows
+  limit over x first, then n:       x^n at x = 1 is 1.0 for every n
+
+Pointwise, not uniform: the n needed for x^n < 1/2 at x = 1 - 1/k
+  k =    10: n =     7   (k ln 2 =      6.9)
+  k =   100: n =    69   (k ln 2 =     69.3)
+  k =  1000: n =   693   (k ln 2 =    693.1)
+  k = 10000: n =  6932   (k ln 2 =   6931.5)
+  sup over [0,1) of |x^n - 0| is 1 for every n: no single n serves every x.
+
+Abel's series: each term continuous, the sum x/2 on (-pi, pi), but 0 at x = pi
+  x = 3.00000: partial sum (100000 terms)  1.50007   x/2 = 1.50000
+  x = 3.10000: partial sum (100000 terms)  1.54976   x/2 = 1.55000
+  x = 3.14000: partial sum (100000 terms)  1.57359   x/2 = 1.57000
+  x = 3.14159: partial sum (100000 terms)  0.00000   x/2 = 1.57080
+  The limit jumps from pi/2 to 0 at x = pi: a convergent sum of continuous functions, discontinuous.

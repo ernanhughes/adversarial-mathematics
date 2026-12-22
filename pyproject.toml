@@ -1,0 +1,60 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "adversarial-math"
+version = "0.1.0"
+description = "Evidence-first mathematical investigation and cross-system verification"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "pydantic>=2.10,<3",
+  "sympy>=1.13,<2",
+  "z3-solver>=4.13,<6",
+]
+
+[project.scripts]
+math-engine = "math_engine.cli:main"
+
+[dependency-groups]
+dev = [
+  "pytest>=8.3,<10",
+  "pytest-cov>=6,<8",
+  "ruff>=0.9,<1",
+]
+notebook = [
+  "ipykernel>=6.29,<8",
+  "nbclient>=0.10,<1",
+  "nbformat>=5.10,<6",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/math_engine"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-markers"
+testpaths = ["tests"]
+markers = [
+  "integration: executes a real installed external tool",
+  "acceptance: end-to-end qualification behavior",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+# Diagram generator: long literal SVG strings and deliberate typographic maths
+# characters (×, −, γ, ′) in drawn labels.
+"scripts/build_math_diagrams.py" = ["E501", "RUF001"]
+# Personal manuscript-editing tool; its docstring carries long prompt text.
+"scripts/apply_edits.py" = ["E501", "RUF002", "UP035", "SIM102"]
+# Lean source text in test fixtures uses the divides sign (∣) on purpose.
+"tests/test_proofs_fermat.py" = ["RUF001"]
+"tests/test_n3_grasshopper_audit.py" = ["RUF001"]
+# Lean statement text (ℕ, σ) and sha256 constants in the N3 audit driver.
+"experiments/investigations/n3-grasshopper/audit.py" = ["RUF001", "E501"]

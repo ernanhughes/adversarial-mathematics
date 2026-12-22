@@ -1,0 +1,24 @@
+{
+  "schema": "p03-haraux-compute/1",
+  "v_over_c": "9/10",
+  "T1": {
+    "value": "10/19",
+    "from": "E (S-time 0)",
+    "to": "B"
+  },
+  "T2": {
+    "value": "1",
+    "from": "M's event on slice s* (S-time -9/19)",
+    "to": "B"
+  },
+  "T2_equals_D_over_c": true,
+  "start_events_differ_by": "9/19",
+  "E_and_A_simultaneous_in_M_frame": false,
+  "separation_on_slice": {
+    "t' = 0 (emission)": "10*sqrt(19)/19",
+    "t' = t'_A (M's clock reset at A)": "sqrt(19)/19",
+    "t' = s* (the one slice giving alpha*D)": "sqrt(19)/10"
+  },
+  "alpha_D": "sqrt(19)/10",
+  "verdict": "different_start_events"
+}

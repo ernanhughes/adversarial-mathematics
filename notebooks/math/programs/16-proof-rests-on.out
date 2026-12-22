@@ -1,0 +1,8 @@
+proof_rests_on.lean:3:8: warning: declaration uses `sorry`
+'stepA' depends on axioms: [sorryAx]
+'stepB' depends on axioms: [sorryAx]
+'stepC' does not depend on any axioms
+'em_used' depends on axioms: [propext, Classical.choice, Quot.sound]
+proof_rests_on.lean:16:37: error: Tactic `decide` proved that the proposition
+  2 ^ 5 + 1 = 34
+is false

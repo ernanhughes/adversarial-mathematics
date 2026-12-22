@@ -1,0 +1,14 @@
+Simpson 1951
+  men    untreated:     4/7  treated:    8/13  treated better? True
+  women  untreated:     2/5  treated:     4/9  treated better? True
+  all    untreated:     1/2  treated:     1/2  combined: equal
+
+kidney stones
+  small  B:   13/15  A:   27/29  A better? True
+  large  B:   11/16  A: 192/263  A better? True
+  all    B: 289/350  A:   39/50  combined: reversed
+
+control: Simpson's table with 7/13 instead of 8/13
+  men    untreated:     4/7  treated:    7/13  treated better? False
+  women  untreated:     2/5  treated:     4/9  treated better? True
+  all    untreated:     1/2  treated:   19/40  combined: reversed

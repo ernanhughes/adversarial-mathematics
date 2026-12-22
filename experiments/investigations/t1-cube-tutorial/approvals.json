@@ -1,0 +1,6 @@
+{
+  "schema": "math-proof-approvals/1",
+  "investigation": "T1-CUBE-TUTORIAL",
+  "rule": "Only records with reviewer_role 'user' or 'human' count. Each record names the correspondence id and the investigation.json sha256 it approves; a changed contract voids it. No machine-generated record is valid.",
+  "approvals": []
+}

@@ -1,0 +1,169 @@
+{
+  "schema": "math-proof-investigation/1",
+  "id": "P03-HARAUX",
+  "name": "haraux",
+  "title": "Haraux's contradiction: two clocks, two questions",
+  "contract_version": 1,
+  "contract_status": "draft_pending_author_review",
+  "evidence_kind": "historical",
+  "claim": {
+    "id": "P03-C01",
+    "attribution": "A. Haraux, 'A Mathematical Contradiction in the Special Theory of Relativity', Qeios, version 2 (2 April 2024), DOI 10.32388/MFHAG1.2",
+    "source_wording": {
+      "status": "paper_pinned_reading_ours",
+      "note": "The paper is pinned by hash and its signs were read from the rendered page. The reconstruction of its argument (MATH-INV-02) is ours and awaits human review. The author's public reply to a review is an informal concession, not a retraction; version 2 still claims a contradiction."
+    },
+    "mathematical_statement": "In the Lorentz model of the paper's scenario, the paper's two collision times T1 = D/(c + v) and T2 = D/c both end at the meeting event but start from different events, so their difference is not a contradiction; the three properties the paper names hold together in one Lorentz model.",
+    "reading": [
+      "The question is whether the derivation shows that the mathematics of special relativity contradicts itself. Whether special relativity describes the world is not the question.",
+      "The kernel-checked part is MATH-INV-02's: 84 authorized declarations (42 in Lean, 42 in Rocq) accepted under the identity contract in the 02F run, with 168 pre-registered mutation decisions. That run is imported here as historical evidence; it is not re-executed.",
+      "The fresh part is an exact computation of the event ledger at one speed, which re-derives T1, T2 and the gap between their start events."
+    ],
+    "verdict_under_test": "established"
+  },
+  "propositions": [
+    {
+      "id": "P03-P01",
+      "role": "historical_kernel",
+      "text": "MATH-INV-02's event ledger, separations, proper time and the claim-exact theorems: kernel-checked in Lean and Rocq on the pinned image, with failure controls and mutation decisions as registered (02F run 2).",
+      "archive": "inv02f-run2"
+    },
+    {
+      "id": "P03-P02",
+      "role": "fresh_computation",
+      "text": "At v = 3/5 (c = D = 1): T1 = 5/8 from the emission E, T2 = 1 from M's event on slice s*, and the start events are 3/8 apart in S-time.",
+      "computation": "compute"
+    },
+    {
+      "id": "P03-P03",
+      "role": "fresh_computation",
+      "text": "T2 = D/c whatever the speed, and the emission and M's position at S-time 0 are not simultaneous in M's frame.",
+      "computation": "compute-9-10"
+    }
+  ],
+  "correspondence": {
+    "id": "P03-CORR-01",
+    "claim_to_formal": "MATH-INV-02's formal statements and computations encode our reconstruction of the paper's scenario and derivation (MATH-INV-02-ARGUMENT-RECONSTRUCTION). The correspondence to approve is that the reconstruction reads the paper correctly.",
+    "summary": "The 02F approval packet (APPROVAL-PACKET.md in the imported run) is the detailed correspondence record; its status is PENDING AUTHOR APPROVAL.",
+    "status": "pending_author_approval",
+    "note": "Approval is recorded only in approvals.json, only by a 'user' or 'human' reviewer. A machine run never approves."
+  },
+  "bridges": [],
+  "checks": [
+    {
+      "id": "inputs",
+      "kind": "pinned_files",
+      "system": "files",
+      "why": "The paper, our reconstruction and the reader ledger are frozen.",
+      "files": [
+        {
+          "path": "docs/research/math-inv-02/sources/files/haraux-2024-MFHAG1.2-v2.pdf",
+          "sha256": "6c9d14ced12bb9d228e0676c37f2354073753348d5b35dbdd206a6a6c04b9ae0"
+        },
+        {
+          "path": "docs/research/math-inv-02/MATH-INV-02-ARGUMENT-RECONSTRUCTION.md",
+          "sha256": "7c6b9f402a99d1f62795b518848172b402448e2773346262b01793807a5e5a6f"
+        },
+        {
+          "path": "experiments/investigations/math-inv-02/reader_events.py",
+          "sha256": "11f2214c72e9b322be821632a24deed4c3354d8d408a0ff5e35cd3937bc24339"
+        }
+      ]
+    },
+    {
+      "id": "inv02f-run2",
+      "kind": "historical",
+      "system": "archive",
+      "why": "MATH-INV-02F, run 2 on the pinned image: the repaired identity check over all 84 authorized declarations.",
+      "directory": "experiments/investigations/math-inv-02/kernel-runs/2026-11-13-02f-run2",
+      "manifest": "SHA256SUMS",
+      "manifest_sha256": "6fb025d5423238627552a6cd0c8c0db1c916ae171a7cb5fd2913728ff7442f62",
+      "summary_file": "stage-status.json",
+      "summary_fields": [
+        "image_id",
+        "run_ids.run1",
+        "run_ids.run2",
+        "registry_sha256",
+        "gates.investigation",
+        "gates.repository",
+        "full_suite.unexpected_failures",
+        "source_commit"
+      ],
+      "recorded": {
+        "run": "2026-11-13, MATH-INV-02F, pinned math-env image",
+        "investigation gate": "passed: 84 declarations accepted under the identity contract, both negative controls rejected mathematically, 168 mutation decisions as pre-registered, no unsafe acceptance",
+        "repository gate": "failed only on 14 known failures in tests/test_math_val01_p10a.py, an unrelated legacy validation suite; no unexpected failures"
+      }
+    },
+    {
+      "id": "compute",
+      "kind": "computation",
+      "system": "python",
+      "module": "math_engine.proofs.haraux_compute",
+      "args": [
+        "--v",
+        "3/5"
+      ],
+      "expect_exit": 0,
+      "expect_stdout": [
+        "\"verdict\": \"different_start_events\"",
+        "\"start_events_differ_by\": \"3/8\""
+      ]
+    },
+    {
+      "id": "compute-9-10",
+      "kind": "computation",
+      "system": "python",
+      "module": "math_engine.proofs.haraux_compute",
+      "args": [
+        "--v",
+        "9/10"
+      ],
+      "expect_exit": 0,
+      "expect_stdout": [
+        "\"verdict\": \"different_start_events\"",
+        "\"T2_equals_D_over_c\": true",
+        "\"E_and_A_simultaneous_in_M_frame\": false"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "id": "claim-same-start",
+      "kind": "computation",
+      "system": "python",
+      "module": "math_engine.proofs.haraux_compute",
+      "args": [
+        "--v",
+        "3/5",
+        "--claim-same-start"
+      ],
+      "expect_exit": 1,
+      "expect_stdout": [
+        "claim fails: T1 and T2 start from different events"
+      ],
+      "why": "Assert the paper's final step, that T1 and T2 time the same interval: the computation must refuse it."
+    }
+  ],
+  "toolchain_expected": {},
+  "establishes": [
+    "MATH-INV-02F's recorded kernel evidence is present and unaltered, and a fresh exact computation reproduces the chapter's central numbers: the two times start from different events."
+  ],
+  "does_not_establish": [
+    "Anything about whether special relativity describes the physical world.",
+    "That our reconstruction reads the paper correctly: that is the correspondence, pending.",
+    "A fresh kernel execution: the kernel evidence is imported, verified byte for byte, not re-run. Re-running it means the full MATH-INV-02F procedure (run_02f.sh), which is outside the reader workflow.",
+    "A refutation of the author, who has informally conceded in a public comment but not retracted the paper."
+  ],
+  "sources": [
+    {
+      "text": "A. Haraux, Qeios (2024), DOI 10.32388/MFHAG1.2, version 2",
+      "status": "pinned by hash"
+    },
+    {
+      "text": "MATH-INV-02 records 02A to 02F, experiments/investigations/math-inv-02/",
+      "status": "project records"
+    }
+  ],
+  "revision": "v1 (2026-11-13): first proof-runner contract for Part I chapter 3; imports 02F run 2 read-only."
+}

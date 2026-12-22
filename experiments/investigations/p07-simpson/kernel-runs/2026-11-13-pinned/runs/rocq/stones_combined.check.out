@@ -1,0 +1,2 @@
+SimpsonParadox.stones_combined
+     : Qlt (Qmake (Z.add (Zpos (xI (xO (xO (xO (xI (xO xH))))))) (Zpos (xO (xO (xO (xO (xO (xO (xI xH))))))))) (Pos.add (xI (xI (xI (xO (xI (xO xH)))))) (xI (xI (xI (xO (xO (xO (xO (xO xH)))))))))) (Qmake (Z.add (Zpos (xO (xI (xO (xI (xO (xI (xI xH)))))))) (Zpos (xI (xI (xI (xO (xI xH))))))) (Pos.add (xO (xI (xI (xI (xO (xO (xO (xO xH)))))))) (xO (xO (xO (xO (xI (xO xH))))))))

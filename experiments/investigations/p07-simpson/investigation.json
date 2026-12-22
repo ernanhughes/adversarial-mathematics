@@ -1,0 +1,366 @@
+{
+  "schema": "math-proof-investigation/1",
+  "id": "P07-SIMPSON-01",
+  "name": "simpson",
+  "title": "When every group says yes: Simpson's paradox in exact arithmetic",
+  "contract_version": 2,
+  "contract_status": "draft_pending_author_review",
+  "claim": {
+    "id": "P07-C01",
+    "attribution": "E. H. Simpson, JRSS B 13 (1951), 238–241, Table 4; and Charig et al., BMJ 292 (1986), 879–882, Tables I and II (open surgery versus percutaneous nephrolithotomy)",
+    "source_wording": {
+      "status": "numbers_checked_against_primary_sources",
+      "note": "Simpson's Table 4 counts were read from a scan of the 1951 paper and agree with the Stanford Encyclopedia of Philosophy's table. The kidney-stone counts were checked against the scan of Charig et al. (1986), Tables I and II, p. 880 (P07-SOURCE-CHECK-01): open-surgery denominators 87 and 263 are the sums of Table I's three open procedures, and all seven counts agree. Julious and Mullee (1994) reproduce the same numbers but are no longer the source relied on. The source readings were made by an AI and await an independent human check."
+    },
+    "mathematical_statement": "There are published 2×2×2 tables in which one arm has the higher success rate within every group, yet in the combined table the rates are equal (Simpson 1951) or reversed (kidney stones).",
+    "reading": [
+      "A rate is successes divided by total, compared exactly as rational numbers; nothing is rounded or sampled.",
+      "Simpson's own example shows the association vanishing (both combined rates are 1/2), not reversing. The common description of it as a reversal is refuted here (P07-P04).",
+      "Kidney stones: arm A is Charig's 'all open procedures', which pools nephrolithotomy/pyelolithotomy, pyelolithotomy and ureterolithotomy; arm B is percutaneous nephrolithotomy. Charig's ESWL arm and combined arm are not part of this comparison.",
+      "Kidney stones: group 1 is stones of mean diameter under 2 cm; group 2 is mean diameter 2 cm or more, or multiple stones. 'Small' and 'large' below are shorthand for these groups. Success means no stones at three months or fragments under 2 mm.",
+      "These are arithmetic facts about the published counts. Nothing here makes a causal claim or says which table a decision should use."
+    ],
+    "verdict_under_test": "established"
+  },
+  "propositions": [
+    {
+      "id": "P07-P01",
+      "role": "simpson",
+      "text": "Simpson (1951), men: treated survive at a higher rate (8/13 > 4/7).",
+      "lean": {
+        "decl": "simpson_men",
+        "statement": "(4 : ℚ) / 7 < 8 / 13"
+      },
+      "rocq": {
+        "decl": "simpson_men",
+        "statement": "4 # 7 < 8 # 13"
+      },
+      "computation": "compute"
+    },
+    {
+      "id": "P07-P02",
+      "role": "simpson",
+      "text": "Simpson (1951), women: treated survive at a higher rate (12/27 > 2/5).",
+      "lean": {
+        "decl": "simpson_women",
+        "statement": "(2 : ℚ) / 5 < 12 / 27"
+      },
+      "rocq": {
+        "decl": "simpson_women",
+        "statement": "2 # 5 < 12 # 27"
+      },
+      "computation": "compute"
+    },
+    {
+      "id": "P07-P03",
+      "role": "simpson",
+      "text": "Simpson (1951), combined: the rates are equal (20/40 = 6/12).",
+      "lean": {
+        "decl": "simpson_combined_equal",
+        "statement": "((4 : ℚ) + 2) / (7 + 5) = (8 + 12) / (13 + 27)"
+      },
+      "rocq": {
+        "decl": "simpson_combined_equal",
+        "statement": "(4 + 2) # (7 + 5) == (8 + 12) # (13 + 27)"
+      },
+      "computation": "compute"
+    },
+    {
+      "id": "P07-P04",
+      "role": "simpson",
+      "text": "Simpson's own table is not a reversal: the treated combined rate is not below the untreated one.",
+      "lean": {
+        "decl": "simpson_not_reversal",
+        "statement": "¬ (((8 : ℚ) + 12) / (13 + 27) < (4 + 2) / (7 + 5))"
+      },
+      "rocq": {
+        "decl": "simpson_not_reversal",
+        "statement": "~ ((8 + 12) # (13 + 27) < (4 + 2) # (7 + 5))"
+      },
+      "computation": "compute"
+    },
+    {
+      "id": "P07-P05",
+      "role": "stones",
+      "text": "Kidney stones, group 1 (under 2 cm): open surgery (A) succeeds more often than percutaneous nephrolithotomy (B) (81/87 > 234/270).",
+      "lean": {
+        "decl": "stones_small",
+        "statement": "(234 : ℚ) / 270 < 81 / 87"
+      },
+      "rocq": {
+        "decl": "stones_small",
+        "statement": "234 # 270 < 81 # 87"
+      },
+      "computation": "compute"
+    },
+    {
+      "id": "P07-P06",
+      "role": "stones",
+      "text": "Kidney stones, group 2 (2 cm or more, or multiple stones): open surgery (A) succeeds more often (192/263 > 55/80).",
+      "lean": {
+        "decl": "stones_large",
+        "statement": "(55 : ℚ) / 80 < 192 / 263"
+      },
+      "rocq": {
+        "decl": "stones_large",
+        "statement": "55 # 80 < 192 # 263"
+      },
+      "computation": "compute"
+    },
+    {
+      "id": "P07-P07",
+      "role": "stones",
+      "text": "Kidney stones, both groups combined: open surgery (A) succeeds less often (273/350 < 289/350): the reversal.",
+      "lean": {
+        "decl": "stones_combined",
+        "statement": "((81 : ℚ) + 192) / (87 + 263) < (234 + 55) / (270 + 80)"
+      },
+      "rocq": {
+        "decl": "stones_combined",
+        "statement": "(81 + 192) # (87 + 263) < (234 + 55) # (270 + 80)"
+      },
+      "computation": "compute"
+    }
+  ],
+  "correspondence": {
+    "id": "P07-CORR-01",
+    "claim_to_formal": "Each rate a/b in the tables is the rational number a/b; a comparison of two rates is the corresponding order or equality of rationals.",
+    "summary": "Lean states the rates in Mathlib's ℚ with = and <. Rocq states them as Q values a # b with == (Qeq) and < (Qlt). They agree through these bridges:",
+    "lean_rocq": [
+      {
+        "proposition": "P07-P01",
+        "relation": "same_under_bridges",
+        "bridges": [
+          "P07-B01",
+          "P07-B02"
+        ]
+      },
+      {
+        "proposition": "P07-P02",
+        "relation": "same_under_bridges",
+        "bridges": [
+          "P07-B01",
+          "P07-B02"
+        ]
+      },
+      {
+        "proposition": "P07-P03",
+        "relation": "same_under_bridges",
+        "bridges": [
+          "P07-B01",
+          "P07-B02"
+        ]
+      },
+      {
+        "proposition": "P07-P04",
+        "relation": "same_under_bridges",
+        "bridges": [
+          "P07-B01",
+          "P07-B02"
+        ]
+      },
+      {
+        "proposition": "P07-P05",
+        "relation": "same_under_bridges",
+        "bridges": [
+          "P07-B01",
+          "P07-B02"
+        ]
+      },
+      {
+        "proposition": "P07-P06",
+        "relation": "same_under_bridges",
+        "bridges": [
+          "P07-B01",
+          "P07-B02"
+        ]
+      },
+      {
+        "proposition": "P07-P07",
+        "relation": "same_under_bridges",
+        "bridges": [
+          "P07-B01",
+          "P07-B02"
+        ]
+      }
+    ],
+    "single_kernel": [],
+    "status": "pending_author_approval",
+    "note": "Approval is recorded only in approvals.json, only by a 'user' or 'human' reviewer. A machine run never approves."
+  },
+  "bridges": [
+    {
+      "id": "P07-B01",
+      "text": "For integers a and positive b, Lean's (a : ℚ) / b and Rocq's a # b denote the same rational number; sums of literals are evaluated the same way in both.",
+      "status": "stated_not_kernel_checked"
+    },
+    {
+      "id": "P07-B02",
+      "text": "Rocq's Qeq (==) and Qlt (<) compare a # b and c # d by cross-multiplication (a·d versus c·b), which is equality and order of rationals for positive denominators, the same relations as Lean's = and < on ℚ.",
+      "status": "stated_not_kernel_checked"
+    }
+  ],
+  "checks": [
+    {
+      "id": "lean",
+      "kind": "kernel",
+      "system": "lean",
+      "file": "formal/lean/SimpsonParadox.lean",
+      "namespace": "SimpsonParadox",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "id": "rocq",
+      "kind": "kernel",
+      "system": "rocq",
+      "file": "formal/rocq/SimpsonParadox.v",
+      "logical": "P7",
+      "module": "SimpsonParadox",
+      "allowed_axioms": []
+    },
+    {
+      "id": "compute",
+      "kind": "computation",
+      "system": "python",
+      "module": "math_engine.proofs.simpson_compute",
+      "args": [],
+      "expect_exit": 0,
+      "expect_stdout": [
+        "\"verdict\": \"patterns_as_published\""
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "id": "lean-wrong-cell",
+      "kind": "mutation",
+      "system": "lean",
+      "file": "formal/lean/SimpsonParadox.lean",
+      "find": "theorem simpson_men : (4 : ℚ) / 7 < 8 / 13",
+      "replace": "theorem simpson_men : (4 : ℚ) / 7 < 7 / 13",
+      "why": "With 7 treated survivors instead of 8 the within-group advantage disappears (7/13 < 4/7)."
+    },
+    {
+      "id": "lean-claim-reversal",
+      "kind": "mutation",
+      "system": "lean",
+      "file": "formal/lean/SimpsonParadox.lean",
+      "find": "theorem simpson_not_reversal : ¬ (",
+      "replace": "theorem simpson_not_reversal : (",
+      "why": "Claiming that Simpson's own table reverses must be refused: its combined rates are equal."
+    },
+    {
+      "id": "lean-stones-no-reversal",
+      "kind": "mutation",
+      "system": "lean",
+      "file": "formal/lean/SimpsonParadox.lean",
+      "find": "< (234 + 55) / (270 + 80)",
+      "replace": "> (234 + 55) / (270 + 80)",
+      "why": "Denying the kidney-stone reversal must be refused."
+    },
+    {
+      "id": "rocq-wrong-cell",
+      "kind": "mutation",
+      "system": "rocq",
+      "file": "formal/rocq/SimpsonParadox.v",
+      "logical": "P7",
+      "module": "SimpsonParadox",
+      "find": "Theorem simpson_men : 4 # 7 < 8 # 13.",
+      "replace": "Theorem simpson_men : 4 # 7 < 7 # 13.",
+      "why": "With 7 treated survivors instead of 8 the within-group advantage disappears."
+    },
+    {
+      "id": "rocq-claim-reversal",
+      "kind": "mutation",
+      "system": "rocq",
+      "file": "formal/rocq/SimpsonParadox.v",
+      "logical": "P7",
+      "module": "SimpsonParadox",
+      "find": "Theorem simpson_not_reversal : ~ (",
+      "replace": "Theorem simpson_not_reversal : (",
+      "why": "Claiming that Simpson's own table reverses must be refused."
+    },
+    {
+      "id": "lean-binding-wrong-statement",
+      "kind": "binding",
+      "system": "lean",
+      "file": "formal/lean/SimpsonParadox.lean",
+      "namespace": "SimpsonParadox",
+      "decl": "simpson_combined_equal",
+      "statement": "((4 : ℚ) + 2) / (7 + 5) < (8 + 12) / (13 + 27)",
+      "why": "The identity check must refuse to attach the equality to an inequality."
+    },
+    {
+      "id": "rocq-binding-wrong-statement",
+      "kind": "binding",
+      "system": "rocq",
+      "file": "formal/rocq/SimpsonParadox.v",
+      "logical": "P7",
+      "module": "SimpsonParadox",
+      "decl": "simpson_combined_equal",
+      "statement": "(4 + 2) # (7 + 5) < (8 + 12) # (13 + 27)",
+      "why": "The identity check must refuse to attach the equality to an inequality."
+    },
+    {
+      "id": "compute-wrong-cell",
+      "kind": "computation",
+      "system": "python",
+      "module": "math_engine.proofs.simpson_compute",
+      "args": [
+        "--cell",
+        "simpson.men.treated=7/13"
+      ],
+      "expect_exit": 1,
+      "expect_stdout": [
+        "published pattern does not hold"
+      ],
+      "why": "The exact computation must detect the changed cell."
+    }
+  ],
+  "toolchain_expected": {
+    "lean": "4.35.0",
+    "rocq": "9.0.1"
+  },
+  "establishes": [
+    "For the published counts, the within-group comparisons and the combined comparisons are exactly as stated: Simpson's 1951 table shows a vanishing association, and the kidney-stone table shows a reversal. Two kernels and exact rational arithmetic agree."
+  ],
+  "does_not_establish": [
+    "Any causal conclusion, or which table a decision should rely on: that needs assumptions about how the groups were formed, which arithmetic cannot supply.",
+    "Anything about statistical significance.",
+    "That the source readings are correct beyond the AI transcription in P07-SOURCE-CHECK-01: an independent human check against the scans is still outstanding.",
+    "Anything about the treatments' clinical merits: the study was not randomised, and arm A pools three different operations."
+  ],
+  "sources": [
+    {
+      "key": "simpson1951",
+      "text": "E. H. Simpson, 'The Interpretation of Interaction in Contingency Tables', Journal of the Royal Statistical Society B 13 (1951), 238–241; Table 4, p. 241.",
+      "status": "counts read from a scan of the paper"
+    },
+    {
+      "key": "charig1986",
+      "text": "C. R. Charig, D. R. Webb, S. R. Payne, J. E. A. Wickham, 'Comparison of treatment of renal calculi by open surgery, percutaneous nephrolithotomy, and extracorporeal shockwave lithotripsy', BMJ 292 (1986), 879–882.",
+      "status": "checked: Tables I and II, p. 880, read from the PubMed Central scan (PMC1339981); see P07-SOURCE-CHECK-01"
+    },
+    {
+      "key": "julious1994",
+      "text": "S. A. Julious, M. A. Mullee, 'Confounding and Simpson's paradox', BMJ 309 (1994), 1480–1481.",
+      "status": "consulted; reproduces Charig's counts; not relied on"
+    },
+    {
+      "key": "sep2021",
+      "text": "J. Sprenger, N. Weinberger, 'Simpson's Paradox', Stanford Encyclopedia of Philosophy (2021), Table 1.",
+      "status": "consulted; agrees with Simpson's counts"
+    }
+  ],
+  "revision": {
+    "from_version": 1,
+    "from_sha256": "d6d6d87be16df5448f24bcc91c1454b7c071ea3a9a0b0b2a7e990a9bd7460f7c",
+    "date": "2026-11-13",
+    "reason": "Source check P07-SOURCE-CHECK-01 against Charig et al. (1986) Tables I and II: all seven kidney-stone counts agree. v2 records that check, names the two arms, and uses Charig's own group definitions. No formal statement, check or control changes.",
+    "formal_statements_changed": false
+  }
+}

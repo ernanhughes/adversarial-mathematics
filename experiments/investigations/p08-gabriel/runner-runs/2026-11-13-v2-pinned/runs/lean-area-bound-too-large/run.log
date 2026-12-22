@@ -1,0 +1,78 @@
+$ lake env lean /out/proof-gabriel-v2/runs/lean-area-bound-too-large/GabrielHorn.lean
+/out/proof-gabriel-v2/runs/lean-area-bound-too-large/GabrielHorn.lean:33:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/out/proof-gabriel-v2/runs/lean-area-bound-too-large/GabrielHorn.lean:36:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/out/proof-gabriel-v2/runs/lean-area-bound-too-large/GabrielHorn.lean:33:6: warning: Unused tactic linter: `(
+  rw [show (-2 : ℝ) = ((-2 : ℤ) : ℝ) by norm_num, Real.rpow_intCast]
+  rw [zpow_neg, inv_pow]
+  norm_num)` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/out/proof-gabriel-v2/runs/lean-area-bound-too-large/GabrielHorn.lean:36:6: warning: Unused tactic linter: `simp [Real.rpow_neg_ofNat, inv_pow]` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/out/proof-gabriel-v2/runs/lean-area-bound-too-large/GabrielHorn.lean:51:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/out/proof-gabriel-v2/runs/lean-area-bound-too-large/GabrielHorn.lean:51:6: warning: Unused tactic linter: `exact Integrable.const_mul h Real.pi` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/out/proof-gabriel-v2/runs/lean-area-bound-too-large/GabrielHorn.lean:60:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/out/proof-gabriel-v2/runs/lean-area-bound-too-large/GabrielHorn.lean:61:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/out/proof-gabriel-v2/runs/lean-area-bound-too-large/GabrielHorn.lean:60:6: warning: Unused tactic linter: `rw [integral_mul_left, h]` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/out/proof-gabriel-v2/runs/lean-area-bound-too-large/GabrielHorn.lean:61:6: warning: Unused tactic linter: `rw [MeasureTheory.integral_const_mul, h]` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/out/proof-gabriel-v2/runs/lean-area-bound-too-large/GabrielHorn.lean:72:29: warning: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/out/proof-gabriel-v2/runs/lean-area-bound-too-large/GabrielHorn.lean:89:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/out/proof-gabriel-v2/runs/lean-area-bound-too-large/GabrielHorn.lean:90:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/out/proof-gabriel-v2/runs/lean-area-bound-too-large/GabrielHorn.lean:89:6: warning: Unused tactic linter: `(beta_reduce; ring)` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/out/proof-gabriel-v2/runs/lean-area-bound-too-large/GabrielHorn.lean:90:6: warning: Unused tactic linter: `(simp only [inv_one]; ring)` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/out/proof-gabriel-v2/runs/lean-area-bound-too-large/GabrielHorn.lean:96:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/out/proof-gabriel-v2/runs/lean-area-bound-too-large/GabrielHorn.lean:96:6: warning: Unused tactic linter: `(rw [deriv_inv]; ring)` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/out/proof-gabriel-v2/runs/lean-area-bound-too-large/GabrielHorn.lean:112:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  2 * Real.pi * Real.log b
+in the target expression
+  3 * Real.pi * Real.log b ≤ ∫ (x : ℝ) in 1..b, 2 * Real.pi * x⁻¹ * √(1 + (x⁻¹ ^ 2) ^ 2)
+
+b : ℝ
+hb : 1 ≤ b
+hb0 : 0 < b
+hlog : ∫ (x : ℝ) in 1..b, 2 * Real.pi * x⁻¹ = 2 * Real.pi * Real.log b
+hf : IntervalIntegrable (fun x => 2 * Real.pi * x⁻¹) volume 1 b
+hg : IntervalIntegrable (fun x => 2 * Real.pi * x⁻¹ * √(1 + (x⁻¹ ^ 2) ^ 2)) volume 1 b
+⊢ 3 * Real.pi * Real.log b ≤ ∫ (x : ℝ) in 1..b, 2 * Real.pi * x⁻¹ * √(1 + (x⁻¹ ^ 2) ^ 2)
+/out/proof-gabriel-v2/runs/lean-area-bound-too-large/GabrielHorn.lean:138:75: error: Application type mismatch: The argument
+  hlog
+has type
+  Tendsto (fun b => 2 * Real.pi * Real.log b) atTop atTop
+but is expected to have type
+  Tendsto (fun b => 3 * Real.pi * Real.log b) atTop atTop
+in the application
+  tendsto_atTop_mono' atTop (Eventually.mono (eventually_ge_atTop 1) fun b hb => area_lower_bound b hb) hlog

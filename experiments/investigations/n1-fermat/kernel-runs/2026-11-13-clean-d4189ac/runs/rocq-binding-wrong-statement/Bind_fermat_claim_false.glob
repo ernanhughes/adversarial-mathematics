@@ -1,0 +1,23 @@
+DIGEST 64cf471d64a856c18111a7a5cd002cd9
+FN1.Bind_fermat_claim_false
+R84:89 Stdlib.ZArith.ZArith <> <> lib
+R91:100 Stdlib.ZArith.Znumtheory <> <> lib
+R131:144 N1.FermatEuler <> <> lib
+R233:265 N1.FermatEuler <> fermat_claim_false thm
+R355:387 N1.FermatEuler <> fermat_claim_false thm
+def 401:410 <> proof_spec
+R422:424 Corelib.Init.Logic <> ::type_scope:'~'_x not
+R473:473 Corelib.Init.Logic <> ::type_scope:'~'_x not
+R436:438 Corelib.Init.Datatypes <> nat ind
+binder 432:432 <> n:1
+R441:445 Stdlib.ZArith.Znumtheory <> prime ind
+R468:470 Stdlib.ZArith.BinInt <> ::Z_scope:x_'+'_x not
+R449:452 Stdlib.ZArith.BinInt <> ::Z_scope:x_'^'_x not
+R467:467 Stdlib.ZArith.BinInt <> ::Z_scope:x_'^'_x not
+R454:456 Stdlib.ZArith.BinInt <> ::Z_scope:x_'^'_x not
+R457:464 Stdlib.ZArith.BinInt Z of_nat def
+R466:466 N1.Bind_fermat_claim_false <> n:1 var
+prf 484:493 <> proof_bind
+R497:506 N1.Bind_fermat_claim_false <> proof_spec def
+R523:555 N1.FermatEuler <> fermat_claim_false thm
+R523:555 N1.FermatEuler <> fermat_claim_false thm

@@ -1,0 +1,19 @@
+Floating point:
+  0.1 + 0.2 == 0.3 -> False  (stored as 0.30000000000000004)
+  as fractions     -> True
+  F6 = 2^64 + 1 = 18446744073709551617
+  float(F6) % 2 = 0.0   (the float is exactly 2^64: 'even')
+  F6 % 2        = 1     (exact: odd)
+  F6 == 274177 * 67280421310721: True
+  (10**16 + 1) - 10**16 as floats: 0.0, as integers: 1
+
+High precision is still not exact: exp(pi * sqrt(163))
+  15 digits: 2.62537412640769E+17
+  30 digits: 262537412640768743.999999999999
+  40 digits: 262537412640768743.9999999999992500725972
+  At 15 or 30 digits it looks like an integer; at 40 it is ...743.99999999999925: not an integer.
+
+A combined rate is the mediant, a weighted average of the group rates (open surgery, kidney stones):
+  small 81/87 = 0.931, large 192/263 = 0.730, combined 273/350 = 0.780
+  combined == 87/350 * small + 263/350 * large: True
+  lies between the group rates: True

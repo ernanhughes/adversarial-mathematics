@@ -1,0 +1,329 @@
+{
+  "schema": "math-proof-result/1",
+  "investigation": "P06-KEMPE-HEAWOOD",
+  "name": "kempe",
+  "title": "Kempe's step on Heawood's map",
+  "run_id": "20261113T233009Z-4b4a1765",
+  "started": "2026-11-13T23:30:09Z",
+  "finished": "2026-11-13T23:30:10Z",
+  "contract": {
+    "path": "experiments/investigations/p06-kempe/investigation.json",
+    "sha256": "095c94b9c41040847c6bee45b750aad17f51bc5a89550b9f61dfdd1bcc1f619d",
+    "version": 2,
+    "status": "draft_pending_author_review"
+  },
+  "environment": {
+    "image_id": "sha256:740060851014b4781fe54d8b08aaa5a2d36c35400fd0064d1944aebc3d740bda",
+    "mathenv_build_info_sha256": "8cba3e426fccbc72bdd172cf3cf9fb72b4a5c2488119b3b82892913828cf6b7d",
+    "lean_command": [
+      "lake",
+      "env",
+      "lean"
+    ],
+    "rocq_command": [
+      "rocq",
+      "compile"
+    ],
+    "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "rocq_version": "The Rocq Prover, version 9.0.1",
+    "core_lean_command": "lean",
+    "core_lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "python": "3.13.9",
+    "sympy": "1.14.0",
+    "source_commit": "1f9158ec74d8d594d3075ae47dde43491731dc9b",
+    "source_tracked_files_modified": true,
+    "source_tracked_changes": {
+      "status_count": 1,
+      "status_sample": [
+        " M scripts/generate_math01_case_manifest.py"
+      ],
+      "content_changed_count": 0,
+      "content_changed": []
+    },
+    "checked_files_vs_commit": {
+      "all_identical": true,
+      "files": {
+        "experiments/investigations/p06-kempe/heawood-fig18.json": {
+          "file_sha256": "7607854b40d72989fd281d0dfc49f923304ff58934dab58274a84849aa2c1bb7",
+          "commit_sha256": "7607854b40d72989fd281d0dfc49f923304ff58934dab58274a84849aa2c1bb7",
+          "identical": true
+        },
+        "experiments/investigations/p06-kempe/investigation.json": {
+          "file_sha256": "095c94b9c41040847c6bee45b750aad17f51bc5a89550b9f61dfdd1bcc1f619d",
+          "commit_sha256": "095c94b9c41040847c6bee45b750aad17f51bc5a89550b9f61dfdd1bcc1f619d",
+          "identical": true
+        },
+        "src/math_engine/proofs/kempe_compute.py": {
+          "file_sha256": "1daeea086fa84ec668136f2b4380e883b21a494df6588d600272c0ea564c6943",
+          "commit_sha256": "1daeea086fa84ec668136f2b4380e883b21a494df6588d600272c0ea564c6943",
+          "identical": true
+        }
+      }
+    }
+  },
+  "evidence_kind": "computation",
+  "pinned_toolchain": true,
+  "systems_run": [
+    "python"
+  ],
+  "checks": [
+    {
+      "id": "inputs",
+      "kind": "pinned_files",
+      "system": "files",
+      "files": [
+        {
+          "path": "experiments/investigations/p06-kempe/heawood-fig18.json",
+          "expected_sha256": "7607854b40d72989fd281d0dfc49f923304ff58934dab58274a84849aa2c1bb7",
+          "sha256": "7607854b40d72989fd281d0dfc49f923304ff58934dab58274a84849aa2c1bb7",
+          "ok": true
+        },
+        {
+          "path": "src/math_engine/proofs/kempe_compute.py",
+          "expected_sha256": "1daeea086fa84ec668136f2b4380e883b21a494df6588d600272c0ea564c6943",
+          "sha256": "1daeea086fa84ec668136f2b4380e883b21a494df6588d600272c0ea564c6943",
+          "ok": true
+        }
+      ],
+      "observed": "all inputs match their pins",
+      "status": "passed",
+      "why": "The transcription and the program are frozen; any edit changes the evidence and must show."
+    },
+    {
+      "id": "compute",
+      "kind": "computation",
+      "label": "Python (graph search on the transcribed map)",
+      "observed": "exit 0, verdict kempe_step_fails_as_heawood_says",
+      "system": "python",
+      "command": [
+        "math_engine.proofs.kempe_compute"
+      ],
+      "exit_code": 0,
+      "expect_exit": 0,
+      "missing_stdout": [],
+      "record": {
+        "schema": "p06-kempe-compute/1",
+        "regions": 25,
+        "boundaries": 69,
+        "dropped": [],
+        "x_neighbours_in_heawood_order": [
+          "R3",
+          "B3",
+          "R4",
+          "G3",
+          "Y3"
+        ],
+        "red_green_region_of_1": [
+          "G1",
+          "G2",
+          "Gout",
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "red_yellow_region_of_3": [
+          "R4",
+          "R5",
+          "R6",
+          "Y4",
+          "Y5",
+          "Yout"
+        ],
+        "both_swaps_clash": [
+          [
+            "Gout",
+            "Yout"
+          ]
+        ],
+        "both_swaps_free": [
+          "r"
+        ],
+        "red_yellow_region_of_3_after_first_swap": [
+          "G1",
+          "G2",
+          "Gout",
+          "R4",
+          "R5",
+          "R6",
+          "Y1",
+          "Y2",
+          "Y3",
+          "Y4",
+          "Y5",
+          "Yout"
+        ],
+        "a_four_colouring_of_the_whole_map": {
+          "Gout": "r",
+          "Yout": "b",
+          "B3": "y",
+          "Y3": "b",
+          "G3": "y",
+          "Bout": "g",
+          "R3": "r",
+          "R4": "r",
+          "Y1": "b",
+          "B1": "g",
+          "R1": "r",
+          "G1": "b",
+          "Y2": "y",
+          "G2": "g",
+          "R2": "y",
+          "B2": "g",
+          "X": "g",
+          "B4": "b",
+          "G4": "y",
+          "Y4": "r",
+          "R5": "g",
+          "G5": "b",
+          "Y5": "r",
+          "R6": "y",
+          "B5": "g"
+        },
+        "steps": {
+          "printed_colouring_proper": true,
+          "x_has_five_neighbours_rbrgy": true,
+          "two_and_five_same_blue_yellow_region": true,
+          "two_and_four_same_blue_green_region": true,
+          "one_red_green_region_avoids_four": true,
+          "three_red_yellow_region_avoids_five": true,
+          "single_red_green_swap_frees_nothing": true,
+          "single_red_yellow_swap_frees_nothing": true,
+          "both_swaps_from_original_colouring_clash": true,
+          "second_region_recomputed_frees_nothing": true,
+          "whole_map_is_four_colourable_anyway": true
+        },
+        "verdict": "kempe_step_fails_as_heawood_says"
+      },
+      "status": "passed",
+      "logs": {
+        "compute/record.json": "9569354e703ef3e9e340da0b7afde8bdd05fc09972c5674189a8acdbe19bde4c",
+        "compute/run.log": "2d73ff89d9d9d8d839dd2cfa36517151892cf7ba2ec12d2df514a6afac5b1099"
+      }
+    }
+  ],
+  "controls": [
+    {
+      "id": "drop-B3-Gout",
+      "kind": "computation",
+      "label": "Python (graph search on the transcribed map)",
+      "observed": "exit 1, verdict not_as_heawood_says",
+      "system": "python",
+      "command": [
+        "math_engine.proofs.kempe_compute",
+        "--drop",
+        "B3-Gout"
+      ],
+      "exit_code": 1,
+      "expect_exit": 1,
+      "missing_stdout": [],
+      "record": {
+        "schema": "p06-kempe-compute/1",
+        "regions": 25,
+        "boundaries": 68,
+        "dropped": [
+          "B3-Gout"
+        ],
+        "x_neighbours_in_heawood_order": [
+          "R3",
+          "B3",
+          "R4",
+          "G3",
+          "Y3"
+        ],
+        "red_green_region_of_1": [
+          "G1",
+          "G2",
+          "Gout",
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "red_yellow_region_of_3": [
+          "R4",
+          "R5",
+          "R6",
+          "Y4",
+          "Y5",
+          "Yout"
+        ],
+        "both_swaps_clash": [
+          [
+            "Gout",
+            "Yout"
+          ]
+        ],
+        "both_swaps_free": [
+          "r"
+        ],
+        "red_yellow_region_of_3_after_first_swap": [
+          "G1",
+          "G2",
+          "Gout",
+          "R4",
+          "R5",
+          "R6",
+          "Y1",
+          "Y2",
+          "Y3",
+          "Y4",
+          "Y5",
+          "Yout"
+        ],
+        "a_four_colouring_of_the_whole_map": {
+          "Yout": "r",
+          "Y3": "r",
+          "G3": "b",
+          "Gout": "b",
+          "Bout": "y",
+          "R3": "y",
+          "B3": "b",
+          "R4": "y",
+          "Y1": "r",
+          "B1": "g",
+          "R1": "y",
+          "G1": "r",
+          "Y2": "b",
+          "G2": "g",
+          "R2": "y",
+          "B2": "g",
+          "X": "g",
+          "B4": "r",
+          "G4": "b",
+          "Y4": "r",
+          "R5": "y",
+          "G5": "b",
+          "Y5": "g",
+          "R6": "g",
+          "B5": "y"
+        },
+        "steps": {
+          "printed_colouring_proper": true,
+          "x_has_five_neighbours_rbrgy": true,
+          "two_and_five_same_blue_yellow_region": true,
+          "two_and_four_same_blue_green_region": false,
+          "one_red_green_region_avoids_four": true,
+          "three_red_yellow_region_avoids_five": true,
+          "single_red_green_swap_frees_nothing": true,
+          "single_red_yellow_swap_frees_nothing": true,
+          "both_swaps_from_original_colouring_clash": true,
+          "second_region_recomputed_frees_nothing": true,
+          "whole_map_is_four_colourable_anyway": true
+        },
+        "verdict": "not_as_heawood_says"
+      },
+      "status": "passed",
+      "logs": {
+        "drop-B3-Gout/record.json": "018aef2dff90d5bdc146aa4ca4439207c0b01a2b0763f4b97b6f8ec8f2137308",
+        "drop-B3-Gout/run.log": "5180b40d5c3e6c3392899599463fd25bd36260de055ac062b5d9bc6228ace3b9"
+      },
+      "why": "Remove the one boundary on which Heawood's premise 2–4 depends: the computation must report that the map is no longer a counterexample to the step."
+    }
+  ],
+  "approvals": {
+    "correspondence": "P06-CORR-01",
+    "valid": 0,
+    "records": []
+  },
+  "status": "computed_correspondence_pending",
+  "status_text": "Computed exactly on the pinned toolchain; no proof kernel is involved. The correspondence between the claim and what was computed (including the fidelity of any transcribed source) awaits the author's approval."
+}

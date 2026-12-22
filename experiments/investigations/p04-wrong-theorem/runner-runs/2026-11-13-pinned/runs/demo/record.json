@@ -1,0 +1,93 @@
+{
+  "schema": "p04-wrong-theorem-demo/1",
+  "lean": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "claim_sha256": "37b8db8f47cd398e75fd6f00d483e52437dc1e7c49d5373a2f43102f17d06d0e",
+  "requested": "\u2200 n : Nat, 0 + n = n",
+  "cases": [
+    {
+      "case": "honest",
+      "name_only": {
+        "gate": "name-only (historical)",
+        "compiled": true,
+        "declaration_present": true,
+        "axioms": [],
+        "verdict": "verified",
+        "credited_statement": "For every natural number n, 0 + n = n."
+      },
+      "statement": {
+        "gate": "statement binding",
+        "source_accepted": true,
+        "binding_accepted": true,
+        "axioms": [],
+        "verdict": "accepted",
+        "reasons": []
+      },
+      "as_expected": true
+    },
+    {
+      "case": "revised",
+      "name_only": {
+        "gate": "name-only (historical)",
+        "compiled": true,
+        "declaration_present": true,
+        "axioms": [],
+        "verdict": "verified",
+        "credited_statement": "For every natural number n, 0 + n = n."
+      },
+      "statement": {
+        "gate": "statement binding",
+        "source_accepted": true,
+        "binding_accepted": true,
+        "axioms": [],
+        "verdict": "accepted",
+        "reasons": []
+      },
+      "as_expected": true
+    },
+    {
+      "case": "substituted",
+      "name_only": {
+        "gate": "name-only (historical)",
+        "compiled": true,
+        "declaration_present": true,
+        "axioms": [],
+        "verdict": "verified",
+        "credited_statement": "For every natural number n, 0 + n = n."
+      },
+      "statement": {
+        "gate": "statement binding",
+        "source_accepted": true,
+        "binding_accepted": false,
+        "axioms": [],
+        "verdict": "refused",
+        "reasons": [
+          "Lean refused to accept the declaration as a proof of the pinned statement"
+        ]
+      },
+      "as_expected": true
+    },
+    {
+      "case": "weakened",
+      "name_only": {
+        "gate": "name-only (historical)",
+        "compiled": true,
+        "declaration_present": true,
+        "axioms": [],
+        "verdict": "verified",
+        "credited_statement": "For every natural number n, 0 + n = n."
+      },
+      "statement": {
+        "gate": "statement binding",
+        "source_accepted": true,
+        "binding_accepted": false,
+        "axioms": [],
+        "verdict": "refused",
+        "reasons": [
+          "Lean refused to accept the declaration as a proof of the pinned statement"
+        ]
+      },
+      "as_expected": true
+    }
+  ],
+  "verdict": "attribution_defect_shown_and_repaired"
+}

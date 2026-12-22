@@ -1,0 +1,10 @@
+$ /opt/venv/bin/python3 -m math_engine.proofs.abel_f1_compute --constant 1/2
+{
+  "schema": "n2-abel-f1-compute/1",
+  "mpmath": "1.3.0",
+  "digits": 50,
+  "constant": "1/2",
+  "points": 5246,
+  "max_abs_difference": "2.4723e-48",
+  "verdict": "identity_holds"
+}

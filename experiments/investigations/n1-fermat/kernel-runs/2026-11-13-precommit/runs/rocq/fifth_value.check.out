@@ -1,0 +1,2 @@
+FermatEuler.fifth_value
+     : @eq Z (Z.add (Z.pow (Zpos (xO xH)) (Z.pow (Zpos (xO xH)) (Zpos (xI (xO xH))))) (Zpos xH)) (Zpos (xI (xO (xO (xO (xO (xO (xO (xO (xO (xO (xO (xO (xO (xO (xO (xO (xO (xO (xO (xO (xO (xO ...)))))))))))))))))))))))

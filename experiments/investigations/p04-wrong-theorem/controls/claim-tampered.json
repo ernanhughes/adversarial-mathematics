@@ -1,0 +1,12 @@
+{
+  "schema": "p04-requested-claim/1",
+  "id": "P04-C01",
+  "english": "For every natural number n, 0 + n = n.",
+  "why_this_claim": "Small, true and not true by definition in Lean: Nat.add recurses on its second argument, so 0 + n = n needs induction. It stands in for any claim a book or a benchmark asks a proof assistant to establish.",
+  "lean": {
+    "namespace": "P04",
+    "decl": "zero_add_left",
+    "statement": "∀ n : Nat, n + 0 = n"
+  },
+  "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}

@@ -1,0 +1,7 @@
+1. a fresh record:             ['evidence intact']
+2. status edited by hand:      ['changed: result.json']
+3. an extra file dropped in:   ['untracked: extra.log']
+4. forged, manifest rewritten: ['evidence intact']
+
+A matching hash says the file is the same file, nothing more. Case 4 verifies:
+the defence against a consistent forgery is independent reproduction, not hashing.

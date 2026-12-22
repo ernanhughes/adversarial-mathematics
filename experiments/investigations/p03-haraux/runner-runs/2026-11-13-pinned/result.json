@@ -1,0 +1,277 @@
+{
+  "schema": "math-proof-result/1",
+  "investigation": "P03-HARAUX",
+  "name": "haraux",
+  "title": "Haraux's contradiction: two clocks, two questions",
+  "run_id": "20261113T232711Z-ca0a4a56",
+  "started": "2026-11-13T23:27:11Z",
+  "finished": "2026-11-13T23:27:19Z",
+  "contract": {
+    "path": "experiments/investigations/p03-haraux/investigation.json",
+    "sha256": "73c223c0f47584ea50bd6b8e0c5f9e859105deae580e0ecc1a81fec4189c6c55",
+    "version": 1,
+    "status": "draft_pending_author_review"
+  },
+  "environment": {
+    "image_id": "sha256:740060851014b4781fe54d8b08aaa5a2d36c35400fd0064d1944aebc3d740bda",
+    "mathenv_build_info_sha256": "8cba3e426fccbc72bdd172cf3cf9fb72b4a5c2488119b3b82892913828cf6b7d",
+    "lean_command": [
+      "lake",
+      "env",
+      "lean"
+    ],
+    "rocq_command": [
+      "rocq",
+      "compile"
+    ],
+    "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "rocq_version": "The Rocq Prover, version 9.0.1",
+    "core_lean_command": "lean",
+    "core_lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "python": "3.13.9",
+    "sympy": "1.14.0",
+    "source_commit": "1f9158ec74d8d594d3075ae47dde43491731dc9b",
+    "source_tracked_files_modified": true,
+    "source_tracked_changes": {
+      "status_count": 1,
+      "status_sample": [
+        " M scripts/generate_math01_case_manifest.py"
+      ],
+      "content_changed_count": 0,
+      "content_changed": []
+    },
+    "checked_files_vs_commit": {
+      "all_identical": true,
+      "files": {
+        "docs/research/math-inv-02/MATH-INV-02-ARGUMENT-RECONSTRUCTION.md": {
+          "file_sha256": "7c6b9f402a99d1f62795b518848172b402448e2773346262b01793807a5e5a6f",
+          "commit_sha256": "7c6b9f402a99d1f62795b518848172b402448e2773346262b01793807a5e5a6f",
+          "identical": true
+        },
+        "docs/research/math-inv-02/sources/files/haraux-2024-MFHAG1.2-v2.pdf": {
+          "file_sha256": "6c9d14ced12bb9d228e0676c37f2354073753348d5b35dbdd206a6a6c04b9ae0",
+          "commit_sha256": "6c9d14ced12bb9d228e0676c37f2354073753348d5b35dbdd206a6a6c04b9ae0",
+          "identical": true
+        },
+        "experiments/investigations/math-inv-02/reader_events.py": {
+          "file_sha256": "11f2214c72e9b322be821632a24deed4c3354d8d408a0ff5e35cd3937bc24339",
+          "commit_sha256": "11f2214c72e9b322be821632a24deed4c3354d8d408a0ff5e35cd3937bc24339",
+          "identical": true
+        },
+        "experiments/investigations/p03-haraux/investigation.json": {
+          "file_sha256": "73c223c0f47584ea50bd6b8e0c5f9e859105deae580e0ecc1a81fec4189c6c55",
+          "commit_sha256": "73c223c0f47584ea50bd6b8e0c5f9e859105deae580e0ecc1a81fec4189c6c55",
+          "identical": true
+        }
+      }
+    }
+  },
+  "evidence_kind": "historical",
+  "pinned_toolchain": true,
+  "systems_run": [
+    "python"
+  ],
+  "checks": [
+    {
+      "id": "inputs",
+      "kind": "pinned_files",
+      "system": "files",
+      "files": [
+        {
+          "path": "docs/research/math-inv-02/sources/files/haraux-2024-MFHAG1.2-v2.pdf",
+          "expected_sha256": "6c9d14ced12bb9d228e0676c37f2354073753348d5b35dbdd206a6a6c04b9ae0",
+          "sha256": "6c9d14ced12bb9d228e0676c37f2354073753348d5b35dbdd206a6a6c04b9ae0",
+          "ok": true
+        },
+        {
+          "path": "docs/research/math-inv-02/MATH-INV-02-ARGUMENT-RECONSTRUCTION.md",
+          "expected_sha256": "7c6b9f402a99d1f62795b518848172b402448e2773346262b01793807a5e5a6f",
+          "sha256": "7c6b9f402a99d1f62795b518848172b402448e2773346262b01793807a5e5a6f",
+          "ok": true
+        },
+        {
+          "path": "experiments/investigations/math-inv-02/reader_events.py",
+          "expected_sha256": "11f2214c72e9b322be821632a24deed4c3354d8d408a0ff5e35cd3937bc24339",
+          "sha256": "11f2214c72e9b322be821632a24deed4c3354d8d408a0ff5e35cd3937bc24339",
+          "ok": true
+        }
+      ],
+      "observed": "all inputs match their pins",
+      "status": "passed",
+      "why": "The paper, our reconstruction and the reader ledger are frozen."
+    },
+    {
+      "id": "inv02f-run2",
+      "kind": "historical",
+      "system": "archive",
+      "provenance": "historical evidence imported and verified; not a fresh kernel execution",
+      "directory": "experiments/investigations/math-inv-02/kernel-runs/2026-11-13-02f-run2",
+      "manifest": "SHA256SUMS",
+      "manifest_sha256": "6fb025d5423238627552a6cd0c8c0db1c916ae171a7cb5fd2913728ff7442f62",
+      "files_verified": 78,
+      "files_listed": 78,
+      "recorded": {
+        "run": "2026-11-13, MATH-INV-02F, pinned math-env image",
+        "investigation gate": "passed: 84 declarations accepted under the identity contract, both negative controls rejected mathematically, 168 mutation decisions as pre-registered, no unsafe acceptance",
+        "repository gate": "failed only on 14 known failures in tests/test_math_val01_p10a.py, an unrelated legacy validation suite; no unexpected failures"
+      },
+      "summary": {
+        "image_id": "sha256:740060851014b4781fe54d8b08aaa5a2d36c35400fd0064d1944aebc3d740bda",
+        "run_ids.run1": "058dc7d8-2a59-4186-9504-2a0457b1ae69",
+        "run_ids.run2": "bfa77c87-77e8-4f03-ab99-c2e07c80a802",
+        "registry_sha256": "a74c55a873388e6d4ce8a9c52f0bfdf57b49414cdc39ba5ebc1ea85744fb9b1e",
+        "gates.investigation": "passed",
+        "gates.repository": "failed",
+        "full_suite.unexpected_failures": [],
+        "source_commit": "af502e0edc094d37d56a7d6afaaa59a673a6a3b2"
+      },
+      "problems": [],
+      "observed": "78 recorded files match the pinned manifest",
+      "status": "passed",
+      "why": "MATH-INV-02F, run 2 on the pinned image: the repaired identity check over all 84 authorized declarations."
+    },
+    {
+      "id": "compute",
+      "kind": "computation",
+      "label": "Python (exact rational event ledger)",
+      "observed": "exit 0, verdict different_start_events",
+      "system": "python",
+      "command": [
+        "math_engine.proofs.haraux_compute",
+        "--v",
+        "3/5"
+      ],
+      "exit_code": 0,
+      "expect_exit": 0,
+      "missing_stdout": [],
+      "record": {
+        "schema": "p03-haraux-compute/1",
+        "v_over_c": "3/5",
+        "T1": {
+          "value": "5/8",
+          "from": "E (S-time 0)",
+          "to": "B"
+        },
+        "T2": {
+          "value": "1",
+          "from": "M's event on slice s* (S-time -3/8)",
+          "to": "B"
+        },
+        "T2_equals_D_over_c": true,
+        "start_events_differ_by": "3/8",
+        "E_and_A_simultaneous_in_M_frame": false,
+        "separation_on_slice": {
+          "t' = 0 (emission)": "5/4",
+          "t' = t'_A (M's clock reset at A)": "1/2",
+          "t' = s* (the one slice giving alpha*D)": "4/5"
+        },
+        "alpha_D": "4/5",
+        "verdict": "different_start_events"
+      },
+      "status": "passed",
+      "logs": {
+        "compute/record.json": "70121fbe7905b66f7d305d91be51facd73b6318320e5d2377f4344e66ad92b4a",
+        "compute/run.log": "c07a6f892538e5aa821b7dc82df8234e789c49eb12fbf363d9c5fce0c2b93091"
+      }
+    },
+    {
+      "id": "compute-9-10",
+      "kind": "computation",
+      "label": "Python (exact rational event ledger)",
+      "observed": "exit 0, verdict different_start_events",
+      "system": "python",
+      "command": [
+        "math_engine.proofs.haraux_compute",
+        "--v",
+        "9/10"
+      ],
+      "exit_code": 0,
+      "expect_exit": 0,
+      "missing_stdout": [],
+      "record": {
+        "schema": "p03-haraux-compute/1",
+        "v_over_c": "9/10",
+        "T1": {
+          "value": "10/19",
+          "from": "E (S-time 0)",
+          "to": "B"
+        },
+        "T2": {
+          "value": "1",
+          "from": "M's event on slice s* (S-time -9/19)",
+          "to": "B"
+        },
+        "T2_equals_D_over_c": true,
+        "start_events_differ_by": "9/19",
+        "E_and_A_simultaneous_in_M_frame": false,
+        "separation_on_slice": {
+          "t' = 0 (emission)": "10*sqrt(19)/19",
+          "t' = t'_A (M's clock reset at A)": "sqrt(19)/19",
+          "t' = s* (the one slice giving alpha*D)": "sqrt(19)/10"
+        },
+        "alpha_D": "sqrt(19)/10",
+        "verdict": "different_start_events"
+      },
+      "status": "passed",
+      "logs": {
+        "compute-9-10/record.json": "bc55d2e1386ed66db688ea9cbee2ea738bd36fadb06a314cca83a09679b0dffe",
+        "compute-9-10/run.log": "05108e4fc2e5a147b6cec9371c10ce89352b0ea20f01309367ffde1c199645af"
+      }
+    }
+  ],
+  "controls": [
+    {
+      "id": "claim-same-start",
+      "kind": "computation",
+      "label": "Python (exact rational event ledger)",
+      "observed": "exit 1, verdict different_start_events",
+      "system": "python",
+      "command": [
+        "math_engine.proofs.haraux_compute",
+        "--v",
+        "3/5",
+        "--claim-same-start"
+      ],
+      "exit_code": 1,
+      "expect_exit": 1,
+      "missing_stdout": [],
+      "record": {
+        "schema": "p03-haraux-compute/1",
+        "v_over_c": "3/5",
+        "T1": {
+          "value": "5/8",
+          "from": "E (S-time 0)",
+          "to": "B"
+        },
+        "T2": {
+          "value": "1",
+          "from": "M's event on slice s* (S-time -3/8)",
+          "to": "B"
+        },
+        "T2_equals_D_over_c": true,
+        "start_events_differ_by": "3/8",
+        "E_and_A_simultaneous_in_M_frame": false,
+        "separation_on_slice": {
+          "t' = 0 (emission)": "5/4",
+          "t' = t'_A (M's clock reset at A)": "1/2",
+          "t' = s* (the one slice giving alpha*D)": "4/5"
+        },
+        "alpha_D": "4/5",
+        "verdict": "different_start_events"
+      },
+      "status": "passed",
+      "logs": {
+        "claim-same-start/record.json": "70121fbe7905b66f7d305d91be51facd73b6318320e5d2377f4344e66ad92b4a",
+        "claim-same-start/run.log": "67c8f93d454edf86fc8ff58b1d9e539086b4adb080b12aef680b3b97d49ef2e1"
+      },
+      "why": "Assert the paper's final step, that T1 and T2 time the same interval: the computation must refuse it."
+    }
+  ],
+  "approvals": {
+    "correspondence": "P03-CORR-01",
+    "valid": 0,
+    "records": []
+  },
+  "status": "historical_verified_correspondence_pending",
+  "status_text": "Historical evidence imported and verified: the recorded run's files match their pinned manifest byte for byte. No kernel was run in this execution; any fresh computation is reported separately. The correspondence awaits the author's approval."
+}

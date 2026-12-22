@@ -1,0 +1,242 @@
+{
+  "schema": "math-proof-investigation/1",
+  "id": "P08-GABRIEL-01",
+  "name": "gabriel",
+  "title": "Gabriel's horn: a finite volume inside an infinite surface",
+  "contract_version": 2,
+  "contract_status": "draft_pending_author_review",
+  "claim": {
+    "id": "P08-C01",
+    "attribution": "Evangelista Torricelli, De solido hyperbolico acuto (1643), printed in Opera geometrica (Florence, 1644): the infinitely long 'acute hyperbolic solid' has finite volume. The infinite surface area is the later observation that gives the solid its fame; it is not Torricelli's theorem.",
+    "source_wording": {
+      "status": "pending_primary_transcription",
+      "note": "Torricelli's own figure is the solid made by rotating a branch of a rectangular hyperbola about its asymptote, truncated by a plane, and his theorem equates its volume (with an added cylinder) to a finite cylinder. The contract uses the modern normalisation y = 1/x, x ≥ 1, whose volume is π. The Latin text of Opera geometrica has not yet been transcribed; the attribution rests on secondary sources (MacTutor; Mancosu 1996; Struik 1969; Stedall's translation as cited)."
+    },
+    "mathematical_statement": "Let H be the solid obtained by rotating y = 1/x, x ≥ 1, about the x-axis. Its volume ∫₁^∞ π (1/x)² dx is finite and equals π, while its surface area ∫₁^∞ 2π (1/x) √(1 + ((1/x)′)²) dx diverges.",
+    "reading": [
+      "Volume and area are given by the classical formulas for a solid of revolution: V = ∫ π f² and A = ∫ 2π f √(1 + f′²), with f(x) = 1/x on [1, ∞).",
+      "'Finite volume' means the improper integral converges (the integrand is Lebesgue-integrable on (1, ∞)) and its value is π.",
+      "'Infinite area' means the area of the horn cut off at x = b grows without bound as b → ∞.",
+      "Nothing is claimed about painting, physical material or any paradox: only the two integrals."
+    ],
+    "verdict_under_test": "established"
+  },
+  "propositions": [
+    {
+      "id": "P08-P01",
+      "role": "main",
+      "text": "The volume is π: ∫₁^∞ π (1/x)² dx = π.",
+      "lean": {
+        "decl": "volume_eq_pi",
+        "statement": "∫ x in Ioi (1 : ℝ), Real.pi * x⁻¹ ^ 2 = Real.pi"
+      },
+      "rocq": null,
+      "computation": "compute"
+    },
+    {
+      "id": "P08-P02",
+      "role": "main",
+      "text": "The volume integral converges: π (1/x)² is integrable on (1, ∞).",
+      "lean": {
+        "decl": "volume_integrable",
+        "statement": "IntegrableOn (fun x : ℝ => Real.pi * x⁻¹ ^ 2) (Ioi 1)"
+      },
+      "rocq": null,
+      "computation": null
+    },
+    {
+      "id": "P08-P03",
+      "role": "context",
+      "text": "The horn cut off at x = b has volume π (1 − 1/b), always less than π.",
+      "lean": {
+        "decl": "truncated_volume",
+        "statement": "∀ (b : ℝ) (hb : 1 ≤ b), ∫ x in (1 : ℝ)..b, Real.pi * x⁻¹ ^ 2 = Real.pi * (1 - b⁻¹)"
+      },
+      "rocq": null,
+      "computation": "compute"
+    },
+    {
+      "id": "P08-P04",
+      "role": "lemma",
+      "text": "The area of the horn cut off at x = b is at least 2π log b.",
+      "lean": {
+        "decl": "area_lower_bound",
+        "statement": "∀ (b : ℝ) (hb : 1 ≤ b), 2 * Real.pi * Real.log b ≤ ∫ x in (1 : ℝ)..b, 2 * Real.pi * x⁻¹ * Real.sqrt (1 + (x⁻¹ ^ 2) ^ 2)"
+      },
+      "rocq": null,
+      "computation": "compute"
+    },
+    {
+      "id": "P08-P05",
+      "role": "main",
+      "text": "The area diverges: the area up to x = b tends to infinity as b → ∞.",
+      "lean": {
+        "decl": "area_unbounded",
+        "statement": "Tendsto (fun b : ℝ => ∫ x in (1 : ℝ)..b, 2 * Real.pi * x⁻¹ * Real.sqrt (1 + (x⁻¹ ^ 2) ^ 2)) atTop atTop"
+      },
+      "rocq": null,
+      "computation": "compute"
+    },
+    {
+      "id": "P08-P06",
+      "role": "definition bridge",
+      "text": "For f(x) = 1/x, the squared slope f′(x)² is (1/x²)², the term under the root in the area integrand.",
+      "lean": {
+        "decl": "slope_sq",
+        "statement": "∀ (x : ℝ), (deriv (fun y : ℝ => y⁻¹) x) ^ 2 = (x⁻¹ ^ 2) ^ 2"
+      },
+      "rocq": null,
+      "computation": null
+    }
+  ],
+  "correspondence": {
+    "id": "P08-CORR-01",
+    "claim_to_formal": "P08-P01 and P08-P02 together state that the volume integral converges to π; P08-P05 states that the area integral diverges. The integrands are π(x⁻¹)² and 2π x⁻¹ √(1 + ((x⁻¹)²)²), written in Lean as `2 * Real.pi * x⁻¹ * Real.sqrt (1 + (x⁻¹ ^ 2) ^ 2)`; P08-P06 checks that the term under the root is the squared derivative of x⁻¹, so the area integrand is the classical formula applied to f(x) = 1/x.",
+    "summary": "Single kernel (Lean + Mathlib). No Rocq counterpart is claimed: the Rocq standard library has no convenient improper-integral theory, and a stand-in would add a second, weaker statement rather than a second check of the same one.",
+    "lean_rocq": [],
+    "single_kernel": [
+      "P08-P01",
+      "P08-P02",
+      "P08-P03",
+      "P08-P04",
+      "P08-P05",
+      "P08-P06"
+    ],
+    "status": "pending_author_approval",
+    "note": "Approval is recorded only in approvals.json, only by a 'user' or 'human' reviewer. A machine run never approves."
+  },
+  "bridges": [
+    {
+      "id": "P08-B01",
+      "text": "The volume of the solid of revolution of a non-negative continuous f on [1, ∞) about the x-axis is ∫ π f², and its surface area is ∫ 2π f √(1 + f′²) (the classical formulas, assumed, not derived in Lean: Mathlib has no surface measure for solids of revolution).",
+      "status": "stated_not_kernel_checked"
+    },
+    {
+      "id": "P08-B02",
+      "text": "An improper integral over [1, ∞) of a non-negative integrand that is integrable on (1, ∞) equals the Lebesgue integral over (1, ∞) (P08-P01, P08-P02); a non-negative integrand whose integrals over [1, b] tend to infinity has an infinite improper integral (P08-P05).",
+      "status": "stated_not_kernel_checked"
+    }
+  ],
+  "checks": [
+    {
+      "id": "lean",
+      "kind": "kernel",
+      "system": "lean",
+      "file": "formal/lean/GabrielHorn.lean",
+      "namespace": "GabrielHorn",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "id": "compute",
+      "kind": "computation",
+      "system": "python",
+      "module": "math_engine.proofs.gabriel_compute",
+      "args": [
+        "--volume",
+        "pi"
+      ],
+      "expect_exit": 0,
+      "expect_stdout": [
+        "\"verdict\": \"horn_as_claimed\""
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "id": "lean-wrong-volume",
+      "kind": "mutation",
+      "system": "lean",
+      "file": "formal/lean/GabrielHorn.lean",
+      "find": "    ∫ x in Ioi (1 : ℝ), Real.pi * x⁻¹ ^ 2 = Real.pi := by\n",
+      "replace": "    ∫ x in Ioi (1 : ℝ), Real.pi * x⁻¹ ^ 2 = 2 * Real.pi := by\n",
+      "error_window": 10,
+      "why": "The volume is π, not 2π; the kernel must refuse the doubled value."
+    },
+    {
+      "id": "lean-wrong-truncation",
+      "kind": "mutation",
+      "system": "lean",
+      "file": "formal/lean/GabrielHorn.lean",
+      "find": "Real.pi * x⁻¹ ^ 2 = Real.pi * (1 - b⁻¹) := by",
+      "replace": "Real.pi * x⁻¹ ^ 2 = Real.pi * (1 - b⁻¹ ^ 2) := by",
+      "error_window": 15,
+      "why": "The truncated volume is π(1 − 1/b), not π(1 − 1/b²); the kernel must refuse the wrong antiderivative."
+    },
+    {
+      "id": "lean-area-bound-too-large",
+      "kind": "mutation",
+      "system": "lean",
+      "file": "formal/lean/GabrielHorn.lean",
+      "find": "    2 * Real.pi * Real.log b ≤\n",
+      "replace": "    3 * Real.pi * Real.log b ≤\n",
+      "error_window": 15,
+      "why": "The area up to b exceeds 2π log b by a bounded amount, so 3π log b is eventually too large; the proof must not go through."
+    },
+    {
+      "id": "lean-binding-wrong-statement",
+      "kind": "binding",
+      "system": "lean",
+      "file": "formal/lean/GabrielHorn.lean",
+      "namespace": "GabrielHorn",
+      "decl": "volume_eq_pi",
+      "statement": "∫ x in Ioi (1 : ℝ), Real.pi * x⁻¹ ^ 2 = 2 * Real.pi",
+      "why": "The identity check must refuse to attach the volume theorem to a different value."
+    },
+    {
+      "id": "compute-wrong-volume",
+      "kind": "computation",
+      "system": "python",
+      "module": "math_engine.proofs.gabriel_compute",
+      "args": [
+        "--volume",
+        "2*pi"
+      ],
+      "expect_exit": 1,
+      "expect_stdout": [
+        "volume claim fails"
+      ],
+      "why": "The symbolic integration must detect the wrong volume."
+    }
+  ],
+  "toolchain_expected": {
+    "lean": "4.35.0",
+    "rocq": "9.0.1"
+  },
+  "establishes": [
+    "For f(x) = 1/x on [1, ∞): the volume integral ∫ π f² converges and equals π, and the area integral ∫ 2π f √(1 + f′²) diverges, kernel-checked in Lean with Mathlib; the volume confirmed symbolically (SymPy) and the area's growth numerically (mpmath)."
+  ],
+  "does_not_establish": [
+    "That these integrals are the volume and surface area of the solid: that is the classical formula (P08-B01), assumed rather than derived.",
+    "Anything about Torricelli's own figure or proof, until the primary text is transcribed: his solid is truncated and compared with a cylinder, and he did not state the infinite area.",
+    "Any 'painter's paradox': physical paint has thickness, and nothing physical is modelled.",
+    "A Rocq check: this investigation is single-kernel."
+  ],
+  "sources": [
+    {
+      "key": "torricelli1644",
+      "text": "E. Torricelli, De solido hyperbolico acuto (1643), in Opera geometrica (Florence, 1644).",
+      "status": "located; Latin text not yet transcribed"
+    },
+    {
+      "key": "mactutor",
+      "text": "J. J. O'Connor and E. F. Robertson, 'Evangelista Torricelli', MacTutor History of Mathematics archive.",
+      "status": "consulted"
+    },
+    {
+      "key": "mancosu1996",
+      "text": "P. Mancosu, Philosophy of Mathematics and Mathematical Practice in the Seventeenth Century (Oxford, 1996), which translates the passage from Opera geometrica.",
+      "status": "cited via secondary sources; not consulted directly"
+    }
+  ],
+  "revision": {
+    "from_version": 1,
+    "from_sha256": "8817fd376079a8ee1c8814aad6ab8abf0035782afc7fc1864daef18284db5e53",
+    "date": "2026-11-13",
+    "reason": "Typographical correction in correspondence.claim_to_formal: v1 wrote the area integrand as '(x⁻¹²)²', which reads as x to the power −12. v2 writes ((x⁻¹)²)² and quotes the Lean term. No formal statement, check or control changes; the v1 run is kept.",
+    "formal_statements_changed": false
+  }
+}

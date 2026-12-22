@@ -1,0 +1,5 @@
+$ rocq compile -Q . P7 SimpsonParadox.v
+File "./SimpsonParadox.v", line 12, characters 7-18:
+Error: Unable to unify "Lt" with
+ "(Qnum (4 # 7) * QDen (7 # 13) ?= Qnum (7 # 13) * QDen (4 # 7))%Z".
+

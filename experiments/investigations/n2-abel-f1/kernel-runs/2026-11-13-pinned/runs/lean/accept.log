@@ -1,0 +1,13 @@
+$ lake env lean /workspace/formal/lean/AbelF1CosSum.lean
+/workspace/formal/lean/AbelF1CosSum.lean:27:10: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/workspace/formal/lean/AbelF1CosSum.lean:28:10: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/workspace/formal/lean/AbelF1CosSum.lean:27:10: warning: Unused tactic linter: `rfl` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/workspace/formal/lean/AbelF1CosSum.lean:28:10: warning: Unused tactic linter: `exact Finset.Icc_eq_empty (by norm_num)` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`

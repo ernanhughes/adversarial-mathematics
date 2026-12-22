@@ -1,0 +1,10 @@
+compute        observed 'refuted'       passed
+wrong-divisor  observed 'not refuted'   passed
+
+pinned toolchain False -> checked_unpinned
+pinned toolchain True  -> computed_correspondence_pending
+
+the record:
+  7d51e0fcf573cd5a…  notebook.md
+  ca6f10f39fe7ee3d…  result.json
+checking the run later (--verify): evidence intact True

@@ -1,0 +1,3 @@
+$ lake env lean /out/proof-simpson/runs/lean-wrong-cell/SimpsonParadox.lean
+/out/proof-simpson/runs/lean-wrong-cell/SimpsonParadox.lean:21:46: error: unsolved goals
+⊢ False

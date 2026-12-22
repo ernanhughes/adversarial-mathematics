@@ -1,0 +1,3 @@
+import PhysicalComposition
+
+#print axioms AdversarialMath.lorentzIntervalInvariantPhysical

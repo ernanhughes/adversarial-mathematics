@@ -1,0 +1,9 @@
+$ lake env lean /out/proof-cube-tutorial/runs/lean-prime-witness/CubeTutorial.lean
+/out/proof-cube-tutorial/runs/lean-prime-witness/CubeTutorial.lean:29:24: error: Application type mismatch: The argument
+  h 3 2 ?m.20
+has type
+  3 ∣ 2 ^ 3 - 2
+but is expected to have type
+  4 ∣ 2 ^ 4 - 2
+in the application
+  four_not_dvd (h 3 2 ?m.20)

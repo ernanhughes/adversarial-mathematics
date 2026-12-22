@@ -1,0 +1,12 @@
+$ lake env lean /out/proof-fermat-clean/runs/lean-wrong-divisor/FermatEuler.lean
+/out/proof-fermat-clean/runs/lean-wrong-divisor/FermatEuler.lean:36:68: error: Tactic `decide` proved that the proposition
+  2 ^ 2 ^ 5 + 1 = 643 * 6679575
+is false
+/out/proof-fermat-clean/runs/lean-wrong-divisor/FermatEuler.lean:44:41: error: Application type mismatch: The argument
+  euler_divisor
+has type
+  643 ∣ 2 ^ 2 ^ 5 + 1
+but is expected to have type
+  641 ∣ 2 ^ 2 ^ 5 + 1
+in the application
+  Nat.Prime.eq_one_or_self_of_dvd (h 5) 641 euler_divisor

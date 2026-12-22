@@ -1,0 +1,12 @@
+statement_identity.lean:11:32: error: Type mismatch
+  exists_nonzero
+has type
+  ∃ n, n ≠ 0
+but is expected to have type
+  ¬∀ (n : Nat), n = 0
+statement_identity.lean:18:34: error: Type mismatch
+  small_only
+has type
+  ∀ (n : Nat), n ≤ 10 → 0 + n = n
+but is expected to have type
+  ∀ (n : Nat), 0 + n = n

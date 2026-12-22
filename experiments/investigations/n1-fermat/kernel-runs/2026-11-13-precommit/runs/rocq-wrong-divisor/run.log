@@ -1,0 +1,4 @@
+$ rocq compile -Q . N1 FermatEuler.v
+File "./FermatEuler.v", line 23, characters 35-46:
+Error: Unable to unify "4308368131" with "4294967297".
+

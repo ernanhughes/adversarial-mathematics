@@ -1,0 +1,13 @@
+wrong_theorem.lean:31:34: error: Type mismatch
+  Substituted.zero_add_left
+has type
+  True
+but is expected to have type
+  ∀ (n : Nat), 0 + n = n
+wrong_theorem.lean:32:34: error: Type mismatch
+  Weakened.zero_add_left
+has type
+  ∀ (n : Nat), n ≤ 10 → 0 + n = n
+but is expected to have type
+  ∀ (n : Nat), 0 + n = n
+'Honest.zero_add_left' does not depend on any axioms

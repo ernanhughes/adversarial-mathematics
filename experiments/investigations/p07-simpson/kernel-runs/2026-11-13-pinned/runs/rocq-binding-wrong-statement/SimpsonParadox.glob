@@ -1,0 +1,57 @@
+DIGEST 33672fa7bdb2f22339c5265b2d8c13f1
+FP7.SimpsonParadox
+R314:319 Stdlib.QArith.QArith <> <> lib
+prf 429:439 <> simpson_men
+R448:450 Stdlib.QArith.QArith_base <> ::Q_scope:x_'<'_x not
+R444:446 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R452:454 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+prf 549:561 <> simpson_women
+R570:572 Stdlib.QArith.QArith_base <> ::Q_scope:x_'<'_x not
+R566:568 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R575:577 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+prf 683:704 <> simpson_combined_equal
+R725:728 Stdlib.QArith.QArith_base <> ::Q_scope:x_'=='_x not
+R708:708 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R714:718 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R724:724 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R710:712 Stdlib.ZArith.BinInt <> ::Z_scope:x_'+'_x not
+R720:722 Stdlib.PArith.BinPos <> ::positive_scope:x_'+'_x not
+R729:729 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R736:740 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R748:748 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R731:733 Stdlib.ZArith.BinInt <> ::Z_scope:x_'+'_x not
+R743:745 Stdlib.PArith.BinPos <> ::positive_scope:x_'+'_x not
+prf 859:878 <> simpson_not_reversal
+R882:884 Corelib.Init.Logic <> ::type_scope:'~'_x not
+R925:925 Corelib.Init.Logic <> ::type_scope:'~'_x not
+R905:907 Stdlib.QArith.QArith_base <> ::Q_scope:x_'<'_x not
+R885:885 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R892:896 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R904:904 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R887:889 Stdlib.ZArith.BinInt <> ::Z_scope:x_'+'_x not
+R899:901 Stdlib.PArith.BinPos <> ::positive_scope:x_'+'_x not
+R908:908 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R914:918 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R924:924 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R910:912 Stdlib.ZArith.BinInt <> ::Z_scope:x_'+'_x not
+R920:922 Stdlib.PArith.BinPos <> ::positive_scope:x_'+'_x not
+prf 1067:1078 <> stones_small
+R1091:1093 Stdlib.QArith.QArith_base <> ::Q_scope:x_'<'_x not
+R1085:1087 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R1096:1098 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+prf 1179:1190 <> stones_large
+R1201:1203 Stdlib.QArith.QArith_base <> ::Q_scope:x_'<'_x not
+R1196:1198 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R1207:1209 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+prf 1305:1319 <> stones_combined
+R1346:1348 Stdlib.QArith.QArith_base <> ::Q_scope:x_'<'_x not
+R1323:1323 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R1332:1336 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R1345:1345 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R1326:1328 Stdlib.ZArith.BinInt <> ::Z_scope:x_'+'_x not
+R1339:1341 Stdlib.PArith.BinPos <> ::positive_scope:x_'+'_x not
+R1349:1349 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R1358:1362 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R1371:1371 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R1353:1355 Stdlib.ZArith.BinInt <> ::Z_scope:x_'+'_x not
+R1366:1368 Stdlib.PArith.BinPos <> ::positive_scope:x_'+'_x not

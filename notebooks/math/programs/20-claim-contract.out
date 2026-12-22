@@ -1,0 +1,11 @@
+contract version 1, sha256 670278cc839f7701b4fca5e25c6257f7356a9277b5881fd2ada46e5fde61cb19
+an approval recorded against it applies: True
+
+edit one statement: sha256 854d085d80c3790e98696eed0e2aab21f643c3907ad790d27dbbc2d0aefba8f0
+the old approval applies to the edited contract: False  -> status falls back to pending
+
+add one space: sha256 f486235f7ec88a2dfa9792645df985e2b42458dedc812945544b6a0aae02399a
+a hash pins the bytes, not the meaning: any change at all is a new version.
+
+What a contract cannot do: the hash shows which contract a run used, not that it is right.
+The edited P02 says 65537 is not prime. It has no divisor from 2 to 256: True -- so 65537 is prime, and P02 would be refuted.

@@ -1,0 +1,5 @@
+points checked (N = 0..60, t on a grid in (-6.2, 6.2)): 5246
+largest |left - right| with the constant 1/2: 1.7e-13
+N = 0 is the empty sum: left = 0, right = 0.0e+00 at t = 1
+
+control: with the constant 1/3 the largest difference is 0.1667

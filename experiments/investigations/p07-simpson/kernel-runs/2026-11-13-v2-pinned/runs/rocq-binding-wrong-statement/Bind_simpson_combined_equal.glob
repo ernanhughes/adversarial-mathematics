@@ -1,0 +1,22 @@
+DIGEST 274042b3e820f4eee03a30e6cfcf3382
+FP7.Bind_simpson_combined_equal
+R84:89 Stdlib.QArith.QArith <> <> lib
+R120:136 P7.SimpsonParadox <> <> lib
+R229:268 P7.SimpsonParadox <> simpson_combined_equal thm
+R362:401 P7.SimpsonParadox <> simpson_combined_equal thm
+def 415:424 <> proof_spec
+R453:455 Stdlib.QArith.QArith_base <> ::Q_scope:x_'<'_x not
+R436:436 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R442:446 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R452:452 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R438:440 Stdlib.ZArith.BinInt <> ::Z_scope:x_'+'_x not
+R448:450 Stdlib.PArith.BinPos <> ::positive_scope:x_'+'_x not
+R456:456 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R463:467 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R475:475 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R458:460 Stdlib.ZArith.BinInt <> ::Z_scope:x_'+'_x not
+R470:472 Stdlib.PArith.BinPos <> ::positive_scope:x_'+'_x not
+prf 486:495 <> proof_bind
+R499:508 P7.Bind_simpson_combined_equal <> proof_spec def
+R525:564 P7.SimpsonParadox <> simpson_combined_equal thm
+R525:564 P7.SimpsonParadox <> simpson_combined_equal thm

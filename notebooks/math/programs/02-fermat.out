@@ -1,0 +1,15 @@
+n  2^(2^n) + 1   smallest factor > 1
+0  3            3          prime
+1  5            5          prime
+2  17           17         prime
+3  257          257        prime
+4  65537        65537      prime
+5  4294967297   641        composite
+
+2^32 + 1            = 4294967297
+remainder mod 641   = 0
+cofactor            = 6700417
+641 * 6700417 == F5 : True
+6700417 is prime    : True
+
+control: remainder mod 643 = 572 (643 does not divide F5)

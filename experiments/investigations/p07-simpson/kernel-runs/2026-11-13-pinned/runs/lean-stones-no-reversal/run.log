@@ -1,0 +1,3 @@
+$ lake env lean /out/proof-simpson/runs/lean-stones-no-reversal/SimpsonParadox.lean
+/out/proof-simpson/runs/lean-stones-no-reversal/SimpsonParadox.lean:41:85: error: unsolved goals
+⊢ False

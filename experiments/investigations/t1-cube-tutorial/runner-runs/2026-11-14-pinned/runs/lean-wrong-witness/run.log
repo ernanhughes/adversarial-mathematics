@@ -1,0 +1,12 @@
+$ lake env lean /out/proof-cube-tutorial/runs/lean-wrong-witness/CubeTutorial.lean
+/out/proof-cube-tutorial/runs/lean-wrong-witness/CubeTutorial.lean:25:45: error: Tactic `decide` proved that the proposition
+  ¬7 ∣ 2 ^ 4 - 2
+is false
+/out/proof-cube-tutorial/runs/lean-wrong-witness/CubeTutorial.lean:29:24: error: Application type mismatch: The argument
+  h 4 2 ?m.20
+has type
+  4 ∣ 2 ^ 4 - 2
+but is expected to have type
+  7 ∣ 2 ^ 4 - 2
+in the application
+  four_not_dvd (h 4 2 ?m.20)

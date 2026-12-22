@@ -1,0 +1,2 @@
+FermatEuler.euler_factorization
+     : @eq Z (Z.add (Z.pow (Zpos (xO xH)) (Z.pow (Zpos (xO xH)) (Zpos (xI (xO xH))))) (Zpos xH)) (Z.mul (Zpos (xI (xO (xO (xO (xO (xO (xO (xI (xO xH)))))))))) (Zpos (xI (xO (xO (xO (xO (xO (xO (xI (xI (xO (xI (xI (xI (xI (xO (xO (xO (xI (xI (xO (xO ...)))))))))))))))))))))))

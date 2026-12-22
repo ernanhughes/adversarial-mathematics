@@ -1,0 +1,148 @@
+#!/usr/bin/env bash
+# mathenv: entrypoint of the math-env image.
+#
+#   mathenv shell            fresh scratch copy of the book, then an interactive shell
+#   mathenv check NN [NN..]  re-run a chapter's checks and record the result
+#   mathenv check all        every chapter, in order
+#   mathenv list             what each chapter's check runs
+#   mathenv info             tool versions in this image (JSON)
+#   mathenv selftest         quick proof that every tool in the image starts
+#   mathenv proof NAME       run one of the book's investigations (e.g. fermat)
+#   mathenv isabelle ARGS    the bundled Isabelle2026
+#   mathenv sage ARGS        the bundled SageMath 10.9
+#
+# The book is copied to /workspace before anything runs. The source is the
+# checkout mounted read-only at /source if there is one, otherwise the snapshot
+# baked into the image at /opt/book, and every chapter gets its own fresh copy.
+# Results go to /tmp/mathenv-results and,
+# if a directory is mounted at /out, are copied there too.
+set -euo pipefail
+
+MATHENV_HOME="${MATHENV_HOME:-/opt/mathenv}"
+PY="/opt/venv/bin/python"
+RUNNER="$MATHENV_HOME/mathenv_check.py"
+
+source_dir() {
+  if [ -d /source ] && [ -n "$(ls -A /source 2>/dev/null)" ]; then
+    echo /source
+  else
+    echo /opt/book
+  fi
+}
+
+prepare_workspace() {
+  local src
+  src="$(source_dir)"
+  echo "mathenv: preparing /workspace from $src" >&2
+  find /workspace -mindepth 1 -maxdepth 1 -exec rm -rf {} +
+  tar -C "$src" \
+      --exclude=./.venv --exclude=./formal/lean/.lake --exclude=./.m1-transfer \
+      --exclude=./.cocoder --exclude=./.pytest_cache --exclude=./.ruff_cache \
+      --exclude=./.ci \
+      -cf - . | tar -C /workspace -xf -
+  # Local CI output stays behind; the tracked research snapshots come along.
+  if [ -d "$src/.ci/math-book-sync-sources" ]; then
+    mkdir -p /workspace/.ci
+    cp -a "$src/.ci/math-book-sync-sources" /workspace/.ci/
+  fi
+  cd /workspace
+  git config --global --add safe.directory '*' >/dev/null 2>&1 || true
+  # Untracked files (scratch scripts, local outputs) are not part of the book.
+  # Committed files and uncommitted edits to them are kept; the result records
+  # whether tracked files were modified. MATHENV_KEEP_UNTRACKED=1 keeps them.
+  if [ -d .git ] && [ "${MATHENV_KEEP_UNTRACKED:-0}" != "1" ]; then
+    git clean -fdxq -e .ci/math-book-sync-sources
+  fi
+
+  if cmp -s formal/lean/lake-manifest.json /opt/mathlib/lake-manifest.json; then
+    ln -s /opt/mathlib/.lake formal/lean/.lake
+  else
+    echo "mathenv: WARNING formal/lean/lake-manifest.json differs from the image's;" \
+         "Lean will fetch its own packages (network needed). Rebuild the image to pin them." >&2
+  fi
+  if ! cmp -s uv.lock /opt/book/uv.lock; then
+    echo "mathenv: WARNING uv.lock differs from the image's; uv may need the network." >&2
+  fi
+  uv sync --locked --all-groups -q
+}
+
+cmd="${1:-shell}"
+shift || true
+
+case "$cmd" in
+  shell)
+    prepare_workspace
+    cat >&2 <<'EOF'
+mathenv: /workspace is a scratch copy of the book. Nothing here changes the
+accepted evidence. Isabelle and Sage are off PATH by default, as in the
+accepted runs; use `mathenv isabelle ...` and `mathenv sage ...`.
+EOF
+    exec bash --login
+    ;;
+  check)
+    [ "$#" -ge 1 ] || { echo "usage: mathenv check NN [NN ...] | all" >&2; exit 2; }
+    chapters="$("$PY" "$RUNNER" expand "$@")"
+    # With /out mounted, everything printed below also goes to one file,
+    # /out/run.log, which is the thing to share.
+    if [ -d /out ] && [ -w /out ]; then
+      exec > >(tee /out/run.log) 2>&1
+      TEE_PID=$!
+      echo "mathenv check $* | $(date -u +%Y-%m-%dT%H:%M:%SZ) | source $(source_dir)"
+      "$PY" "$RUNNER" info
+    fi
+    # Each chapter gets its own fresh copy, so one chapter's outputs can
+    # never change what the next chapter sees.
+    for chapter in $chapters; do
+      prepare_workspace
+      "$PY" "$RUNNER" check-one --source "$(source_dir)" "$chapter" || true
+    done
+    status=0
+    "$PY" "$RUNNER" summary $chapters || status=$?
+    if [ -n "${TEE_PID:-}" ]; then
+      echo "full log: out/run.log; per-chapter logs: out/chapter-NN/"
+      exec >&- 2>&-          # let tee finish writing before the container exits
+      wait "$TEE_PID" || true
+    fi
+    exit "$status"
+    ;;
+  list)
+    exec "$PY" "$RUNNER" list "$@"
+    ;;
+  info)
+    exec "$PY" "$RUNNER" info "$@"
+    ;;
+  proof)
+    [ "$#" -ge 1 ] || { echo "usage: mathenv proof NAME | --list" >&2; exit 2; }
+    prepare_workspace
+    if [ "$1" = "--list" ]; then exec uv run --offline math-engine proof --list; fi
+    out="/tmp/mathenv-proof-$1"
+    if [ -d /out ] && [ -w /out ]; then out="/out/proof-$1"; fi
+    exec uv run --offline math-engine proof "$@" --out "$out"
+    ;;
+  selftest)
+    prepare_workspace
+    if [ -d /out ] && [ -w /out ]; then
+      exec > >(tee /out/selftest.log) 2>&1
+      TEE_PID=$!
+    fi
+    status=0
+    "$PY" "$RUNNER" selftest "$@" || status=$?
+    if [ -n "${TEE_PID:-}" ]; then exec >&- 2>&-; wait "$TEE_PID" || true; fi
+    exit "$status"
+    ;;
+  isabelle)
+    exec /opt/isabelle/bin/isabelle "$@"
+    ;;
+  sage)
+    exec /opt/sage/bin/sage "$@"
+    ;;
+  -h|--help|help)
+    sed -n '2,19p' "$0" | sed 's/^# \{0,1\}//'
+    ;;
+  *)
+    # Anything else runs as a command inside a prepared workspace,
+    # e.g. `docker run --rm math-env uv run pytest -q`.
+    prepare_workspace
+    exec "$cmd" "$@"
+    ;;
+esac

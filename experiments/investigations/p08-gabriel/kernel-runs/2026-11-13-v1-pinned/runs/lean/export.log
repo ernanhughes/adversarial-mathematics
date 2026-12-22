@@ -1,0 +1,109 @@
+$ lake env lean /out/proof-gabriel/runs/lean/export.lean
+/out/proof-gabriel/runs/lean/export.lean:33:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/out/proof-gabriel/runs/lean/export.lean:36:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/out/proof-gabriel/runs/lean/export.lean:33:6: warning: Unused tactic linter: `(
+  rw [show (-2 : ℝ) = ((-2 : ℤ) : ℝ) by norm_num, Real.rpow_intCast]
+  rw [zpow_neg, inv_pow]
+  norm_num)` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/out/proof-gabriel/runs/lean/export.lean:36:6: warning: Unused tactic linter: `simp [Real.rpow_neg_ofNat, inv_pow]` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/out/proof-gabriel/runs/lean/export.lean:51:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/out/proof-gabriel/runs/lean/export.lean:51:6: warning: Unused tactic linter: `exact Integrable.const_mul h Real.pi` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/out/proof-gabriel/runs/lean/export.lean:60:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/out/proof-gabriel/runs/lean/export.lean:61:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/out/proof-gabriel/runs/lean/export.lean:60:6: warning: Unused tactic linter: `rw [integral_mul_left, h]` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/out/proof-gabriel/runs/lean/export.lean:61:6: warning: Unused tactic linter: `rw [MeasureTheory.integral_const_mul, h]` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/out/proof-gabriel/runs/lean/export.lean:72:29: warning: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/out/proof-gabriel/runs/lean/export.lean:89:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/out/proof-gabriel/runs/lean/export.lean:90:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/out/proof-gabriel/runs/lean/export.lean:89:6: warning: Unused tactic linter: `(beta_reduce; ring)` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/out/proof-gabriel/runs/lean/export.lean:90:6: warning: Unused tactic linter: `(simp only [inv_one]; ring)` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/out/proof-gabriel/runs/lean/export.lean:96:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/out/proof-gabriel/runs/lean/export.lean:96:6: warning: Unused tactic linter: `(rw [deriv_inv]; ring)` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/out/proof-gabriel/runs/lean/export.lean:121:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/out/proof-gabriel/runs/lean/export.lean:121:8: warning: Unused tactic linter: `(
+  rw [show (1 : ℝ) = Real.sqrt 1 by simp]
+  exact Real.sqrt_le_sqrt (by linarith))` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/out/proof-gabriel/runs/lean/export.lean:135:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/out/proof-gabriel/runs/lean/export.lean:136:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/out/proof-gabriel/runs/lean/export.lean:135:8: warning: Unused tactic linter: `exact Tendsto.const_mul_atTop hpos Real.tendsto_log_atTop` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/out/proof-gabriel/runs/lean/export.lean:136:8: warning: Unused tactic linter: `exact Tendsto.const_mul_atTop' hpos Real.tendsto_log_atTop` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/out/proof-gabriel/runs/lean/export.lean:175:42: warning: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/out/proof-gabriel/runs/lean/export.lean:176:42: warning: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Inv02FIdentity.Bind.volume_eq_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Inv02FIdentity.Bind.volume_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Inv02FIdentity.Bind.truncated_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Inv02FIdentity.Bind.area_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Inv02FIdentity.Bind.area_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Inv02FIdentity.Bind.slope_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+INV02F-KERNEL 4.35.0
+INV02F-EXPORT {"decl":"GabrielHorn.volume_eq_pi","local_type_deps":[],"present":true,"type":"(a (a (a (c Eq [(s 0)]) (c Real [])) (a (a (a (a (a (a (a (c MeasureTheory.integral [0 0]) (c Real [])) (c Real [])) (c Real.normedAddCommGroup [])) (a (a (a (a (a (c InnerProductSpace.toNormedSpace [0 0]) (c Real [])) (c Real [])) (c Real.instRCLike [])) (a (a (c NormedAddCommGroup.toSeminormedAddCommGroup [0]) (c Real [])) (c Real.normedAddCommGroup []))) (a (a (c RCLike.toInnerProductSpaceReal [0]) (c Real [])) (c Real.instRCLike [])))) (a (a (c MeasureTheory.MeasureSpace.toMeasurableSpace [0]) (c Real [])) (c Real.measureSpace []))) (a (a (a (a (c MeasureTheory.Measure.restrict [0]) (c Real [])) (a (a (c MeasureTheory.MeasureSpace.toMeasurableSpace [0]) (c Real [])) (c Real.measureSpace []))) (a (a (c MeasureTheory.MeasureSpace.volume [0]) (c Real [])) (c Real.measureSpace []))) (a (a (a (c Set.Ioi [0]) (c Real [])) (c Real.instPreorder [])) (a (a (a (c OfNat.ofNat [0]) (c Real [])) (n 1)) (a (a (c One.toOfNat1 [0]) (c Real [])) (c Real.instOne [])))))) (l d (c Real []) (a (a (a (a (a (a (c HMul.hMul [0 0 0]) (c Real [])) (c Real [])) (c Real [])) (a (a (c instHMul [0]) (c Real [])) (c Real.instMul []))) (c Real.pi [])) (a (a (a (a (a (a (c HPow.hPow [0 0 0]) (c Real [])) (c Nat [])) (c Real [])) (a (a (a (c instHPow [0 0]) (c Real [])) (c Nat [])) (a (a (c NPow.toPow [0]) (c Real [])) (a (a (c Monoid.toNPow [0]) (c Real [])) (c Real.instMonoid []))))) (a (a (a (c Inv.inv [0]) (c Real [])) (c Real.instInv [])) (b 0))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 2)) (a (c instOfNatNat []) (n 2)))))))) (c Real.pi []))"}
+INV02F-EXPORT {"decl":"GabrielHorn.volume_integrable","local_type_deps":[],"present":true,"type":"(a (a (a (a (a (a (a (a (c MeasureTheory.IntegrableOn [0 0]) (c Real [])) (c Real [])) (a (a (c MeasureTheory.MeasureSpace.toMeasurableSpace [0]) (c Real [])) (c Real.measureSpace []))) (a (a (c UniformSpace.toTopologicalSpace [0]) (c Real [])) (a (a (c PseudoMetricSpace.toUniformSpace [0]) (c Real [])) (c Real.pseudoMetricSpace [])))) (a (a (a (c ESeminormedAddMonoid.toContinuousENorm [0]) (c Real [])) (a (a (c UniformSpace.toTopologicalSpace [0]) (c Real [])) (a (a (c PseudoMetricSpace.toUniformSpace [0]) (c Real [])) (c Real.pseudoMetricSpace [])))) (a (a (c SeminormedAddGroup.toESeminormedAddMonoid [0]) (c Real [])) (a (a (c SeminormedAddCommGroup.toSeminormedAddGroup [0]) (c Real [])) (a (a (c NonUnitalSeminormedRing.toSeminormedAddCommGroup [0]) (c Real [])) (a (a (c NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing [0]) (c Real [])) (a (a (c SeminormedCommRing.toNonUnitalSeminormedCommRing [0]) (c Real [])) (a (a (c NormedCommRing.toSeminormedCommRing [0]) (c Real [])) (c Real.normedCommRing []))))))))) (l d (c Real []) (a (a (a (a (a (a (c HMul.hMul [0 0 0]) (c Real [])) (c Real [])) (c Real [])) (a (a (c instHMul [0]) (c Real [])) (c Real.instMul []))) (c Real.pi [])) (a (a (a (a (a (a (c HPow.hPow [0 0 0]) (c Real [])) (c Nat [])) (c Real [])) (a (a (a (c instHPow [0 0]) (c Real [])) (c Nat [])) (a (a (c NPow.toPow [0]) (c Real [])) (a (a (c Monoid.toNPow [0]) (c Real [])) (c Real.instMonoid []))))) (a (a (a (c Inv.inv [0]) (c Real [])) (c Real.instInv [])) (b 0))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 2)) (a (c instOfNatNat []) (n 2))))))) (a (a (a (c Set.Ioi [0]) (c Real [])) (c Real.instPreorder [])) (a (a (a (c OfNat.ofNat [0]) (c Real [])) (n 1)) (a (a (c One.toOfNat1 [0]) (c Real [])) (c Real.instOne []))))) (a (a (c MeasureTheory.MeasureSpace.volume [0]) (c Real [])) (c Real.measureSpace [])))"}
+INV02F-EXPORT {"decl":"GabrielHorn.truncated_volume","local_type_deps":[],"present":true,"type":"(f d (c Real []) (f d (a (a (a (a (c LE.le [0]) (c Real [])) (c Real.instLE [])) (a (a (a (c OfNat.ofNat [0]) (c Real [])) (n 1)) (a (a (c One.toOfNat1 [0]) (c Real [])) (c Real.instOne [])))) (b 0)) (a (a (a (c Eq [(s 0)]) (c Real [])) (a (a (a (a (a (a (a (c intervalIntegral [0]) (c Real [])) (c Real.normedAddCommGroup [])) (a (a (a (a (a (c InnerProductSpace.toNormedSpace [0 0]) (c Real [])) (c Real [])) (c Real.instRCLike [])) (a (a (c NormedAddCommGroup.toSeminormedAddCommGroup [0]) (c Real [])) (c Real.normedAddCommGroup []))) (a (a (c RCLike.toInnerProductSpaceReal [0]) (c Real [])) (c Real.instRCLike [])))) (l d (c Real []) (a (a (a (a (a (a (c HMul.hMul [0 0 0]) (c Real [])) (c Real [])) (c Real [])) (a (a (c instHMul [0]) (c Real [])) (c Real.instMul []))) (c Real.pi [])) (a (a (a (a (a (a (c HPow.hPow [0 0 0]) (c Real [])) (c Nat [])) (c Real [])) (a (a (a (c instHPow [0 0]) (c Real [])) (c Nat [])) (a (a (c NPow.toPow [0]) (c Real [])) (a (a (c Monoid.toNPow [0]) (c Real [])) (c Real.instMonoid []))))) (a (a (a (c Inv.inv [0]) (c Real [])) (c Real.instInv [])) (b 0))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 2)) (a (c instOfNatNat []) (n 2))))))) (a (a (a (c OfNat.ofNat [0]) (c Real [])) (n 1)) (a (a (c One.toOfNat1 [0]) (c Real [])) (c Real.instOne [])))) (b 1)) (a (a (c MeasureTheory.MeasureSpace.volume [0]) (c Real [])) (c Real.measureSpace [])))) (a (a (a (a (a (a (c HMul.hMul [0 0 0]) (c Real [])) (c Real [])) (c Real [])) (a (a (c instHMul [0]) (c Real [])) (c Real.instMul []))) (c Real.pi [])) (a (a (a (a (a (a (c HSub.hSub [0 0 0]) (c Real [])) (c Real [])) (c Real [])) (a (a (c instHSub [0]) (c Real [])) (c Real.instSub []))) (a (a (a (c OfNat.ofNat [0]) (c Real [])) (n 1)) (a (a (c One.toOfNat1 [0]) (c Real [])) (c Real.instOne [])))) (a (a (a (c Inv.inv [0]) (c Real [])) (c Real.instInv [])) (b 1)))))))"}
+INV02F-EXPORT {"decl":"GabrielHorn.area_lower_bound","local_type_deps":[],"present":true,"type":"(f d (c Real []) (f d (a (a (a (a (c LE.le [0]) (c Real [])) (c Real.instLE [])) (a (a (a (c OfNat.ofNat [0]) (c Real [])) (n 1)) (a (a (c One.toOfNat1 [0]) (c Real [])) (c Real.instOne [])))) (b 0)) (a (a (a (a (c LE.le [0]) (c Real [])) (c Real.instLE [])) (a (a (a (a (a (a (c HMul.hMul [0 0 0]) (c Real [])) (c Real [])) (c Real [])) (a (a (c instHMul [0]) (c Real [])) (c Real.instMul []))) (a (a (a (a (a (a (c HMul.hMul [0 0 0]) (c Real [])) (c Real [])) (c Real [])) (a (a (c instHMul [0]) (c Real [])) (c Real.instMul []))) (a (a (a (c OfNat.ofNat [0]) (c Real [])) (n 2)) (a (a (a (a (c instOfNatAtLeastTwo [0]) (c Real [])) (n 2)) (c Real.instNatCast [])) (a (a (c Nat.instAtLeastTwoHAddOfNat []) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 1)) (a (c instOfNatNat []) (n 1)))) (a (c Nat.instNeZeroSucc []) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 0)) (a (c instOfNatNat []) (n 0)))))))) (c Real.pi []))) (a (c Real.log []) (b 1)))) (a (a (a (a (a (a (a (c intervalIntegral [0]) (c Real [])) (c Real.normedAddCommGroup [])) (a (a (a (a (a (c InnerProductSpace.toNormedSpace [0 0]) (c Real [])) (c Real [])) (c Real.instRCLike [])) (a (a (c NormedAddCommGroup.toSeminormedAddCommGroup [0]) (c Real [])) (c Real.normedAddCommGroup []))) (a (a (c RCLike.toInnerProductSpaceReal [0]) (c Real [])) (c Real.instRCLike [])))) (l d (c Real []) (a (a (a (a (a (a (c HMul.hMul [0 0 0]) (c Real [])) (c Real [])) (c Real [])) (a (a (c instHMul [0]) (c Real [])) (c Real.instMul []))) (a (a (a (a (a (a (c HMul.hMul [0 0 0]) (c Real [])) (c Real [])) (c Real [])) (a (a (c instHMul [0]) (c Real [])) (c Real.instMul []))) (a (a (a (a (a (a (c HMul.hMul [0 0 0]) (c Real [])) (c Real [])) (c Real [])) (a (a (c instHMul [0]) (c Real [])) (c Real.instMul []))) (a (a (a (c OfNat.ofNat [0]) (c Real [])) (n 2)) (a (a (a (a (c instOfNatAtLeastTwo [0]) (c Real [])) (n 2)) (c Real.instNatCast [])) (a (a (c Nat.instAtLeastTwoHAddOfNat []) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 1)) (a (c instOfNatNat []) (n 1)))) (a (c Nat.instNeZeroSucc []) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 0)) (a (c instOfNatNat []) (n 0)))))))) (c Real.pi []))) (a (a (a (c Inv.inv [0]) (c Real [])) (c Real.instInv [])) (b 0)))) (a (c Real.sqrt []) (a (a (a (a (a (a (c HAdd.hAdd [0 0 0]) (c Real [])) (c Real [])) (c Real [])) (a (a (c instHAdd [0]) (c Real [])) (c Real.instAdd []))) (a (a (a (c OfNat.ofNat [0]) (c Real [])) (n 1)) (a (a (c One.toOfNat1 [0]) (c Real [])) (c Real.instOne [])))) (a (a (a (a (a (a (c HPow.hPow [0 0 0]) (c Real [])) (c Nat [])) (c Real [])) (a (a (a (c instHPow [0 0]) (c Real [])) (c Nat [])) (a (a (c NPow.toPow [0]) (c Real [])) (a (a (c Monoid.toNPow [0]) (c Real [])) (c Real.instMonoid []))))) (a (a (a (a (a (a (c HPow.hPow [0 0 0]) (c Real [])) (c Nat [])) (c Real [])) (a (a (a (c instHPow [0 0]) (c Real [])) (c Nat [])) (a (a (c NPow.toPow [0]) (c Real [])) (a (a (c Monoid.toNPow [0]) (c Real [])) (c Real.instMonoid []))))) (a (a (a (c Inv.inv [0]) (c Real [])) (c Real.instInv [])) (b 0))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 2)) (a (c instOfNatNat []) (n 2))))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 2)) (a (c instOfNatNat []) (n 2))))))))) (a (a (a (c OfNat.ofNat [0]) (c Real [])) (n 1)) (a (a (c One.toOfNat1 [0]) (c Real [])) (c Real.instOne [])))) (b 1)) (a (a (c MeasureTheory.MeasureSpace.volume [0]) (c Real [])) (c Real.measureSpace []))))))"}
+INV02F-EXPORT {"decl":"GabrielHorn.area_unbounded","local_type_deps":[],"present":true,"type":"(a (a (a (a (a (c Filter.Tendsto [0 0]) (c Real [])) (c Real [])) (l d (c Real []) (a (a (a (a (a (a (a (c intervalIntegral [0]) (c Real [])) (c Real.normedAddCommGroup [])) (a (a (a (a (a (c InnerProductSpace.toNormedSpace [0 0]) (c Real [])) (c Real [])) (c Real.instRCLike [])) (a (a (c NormedAddCommGroup.toSeminormedAddCommGroup [0]) (c Real [])) (c Real.normedAddCommGroup []))) (a (a (c RCLike.toInnerProductSpaceReal [0]) (c Real [])) (c Real.instRCLike [])))) (l d (c Real []) (a (a (a (a (a (a (c HMul.hMul [0 0 0]) (c Real [])) (c Real [])) (c Real [])) (a (a (c instHMul [0]) (c Real [])) (c Real.instMul []))) (a (a (a (a (a (a (c HMul.hMul [0 0 0]) (c Real [])) (c Real [])) (c Real [])) (a (a (c instHMul [0]) (c Real [])) (c Real.instMul []))) (a (a (a (a (a (a (c HMul.hMul [0 0 0]) (c Real [])) (c Real [])) (c Real [])) (a (a (c instHMul [0]) (c Real [])) (c Real.instMul []))) (a (a (a (c OfNat.ofNat [0]) (c Real [])) (n 2)) (a (a (a (a (c instOfNatAtLeastTwo [0]) (c Real [])) (n 2)) (c Real.instNatCast [])) (a (a (c Nat.instAtLeastTwoHAddOfNat []) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 1)) (a (c instOfNatNat []) (n 1)))) (a (c Nat.instNeZeroSucc []) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 0)) (a (c instOfNatNat []) (n 0)))))))) (c Real.pi []))) (a (a (a (c Inv.inv [0]) (c Real [])) (c Real.instInv [])) (b 0)))) (a (c Real.sqrt []) (a (a (a (a (a (a (c HAdd.hAdd [0 0 0]) (c Real [])) (c Real [])) (c Real [])) (a (a (c instHAdd [0]) (c Real [])) (c Real.instAdd []))) (a (a (a (c OfNat.ofNat [0]) (c Real [])) (n 1)) (a (a (c One.toOfNat1 [0]) (c Real [])) (c Real.instOne [])))) (a (a (a (a (a (a (c HPow.hPow [0 0 0]) (c Real [])) (c Nat [])) (c Real [])) (a (a (a (c instHPow [0 0]) (c Real [])) (c Nat [])) (a (a (c NPow.toPow [0]) (c Real [])) (a (a (c Monoid.toNPow [0]) (c Real [])) (c Real.instMonoid []))))) (a (a (a (a (a (a (c HPow.hPow [0 0 0]) (c Real [])) (c Nat [])) (c Real [])) (a (a (a (c instHPow [0 0]) (c Real [])) (c Nat [])) (a (a (c NPow.toPow [0]) (c Real [])) (a (a (c Monoid.toNPow [0]) (c Real [])) (c Real.instMonoid []))))) (a (a (a (c Inv.inv [0]) (c Real [])) (c Real.instInv [])) (b 0))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 2)) (a (c instOfNatNat []) (n 2))))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 2)) (a (c instOfNatNat []) (n 2))))))))) (a (a (a (c OfNat.ofNat [0]) (c Real [])) (n 1)) (a (a (c One.toOfNat1 [0]) (c Real [])) (c Real.instOne [])))) (b 0)) (a (a (c MeasureTheory.MeasureSpace.volume [0]) (c Real [])) (c Real.measureSpace []))))) (a (a (c Filter.atTop [0]) (c Real [])) (c Real.instPreorder []))) (a (a (c Filter.atTop [0]) (c Real [])) (c Real.instPreorder [])))"}
+INV02F-EXPORT {"decl":"GabrielHorn.slope_sq","local_type_deps":[],"present":true,"type":"(f d (c Real []) (a (a (a (c Eq [(s 0)]) (c Real [])) (a (a (a (a (a (a (c HPow.hPow [0 0 0]) (c Real [])) (c Nat [])) (c Real [])) (a (a (a (c instHPow [0 0]) (c Real [])) (c Nat [])) (a (a (c NPow.toPow [0]) (c Real [])) (a (a (c Monoid.toNPow [0]) (c Real [])) (c Real.instMonoid []))))) (a (a (a (a (a (a (a (a (c deriv [0 0]) (c Real [])) (a (a (c DenselyNormedField.toNontriviallyNormedField [0]) (c Real [])) (c Real.denselyNormedField []))) (c Real [])) (c Real.instAddCommGroup [])) (a (a (c Semiring.toModule [0]) (c Real [])) (a (a (c CommSemiring.toSemiring [0]) (c Real [])) (a (a (c Semifield.toCommSemiring [0]) (c Real [])) (a (a (c Field.toSemifield [0]) (c Real [])) (a (a (c NormedField.toField [0]) (c Real [])) (a (a (c NontriviallyNormedField.toNormedField [0]) (c Real [])) (a (a (c DenselyNormedField.toNontriviallyNormedField [0]) (c Real [])) (c Real.denselyNormedField []))))))))) (a (a (c UniformSpace.toTopologicalSpace [0]) (c Real [])) (a (a (c PseudoMetricSpace.toUniformSpace [0]) (c Real [])) (c Real.pseudoMetricSpace [])))) (l d (c Real []) (a (a (a (c Inv.inv [0]) (c Real [])) (c Real.instInv [])) (b 0)))) (b 0))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 2)) (a (c instOfNatNat []) (n 2))))) (a (a (a (a (a (a (c HPow.hPow [0 0 0]) (c Real [])) (c Nat [])) (c Real [])) (a (a (a (c instHPow [0 0]) (c Real [])) (c Nat [])) (a (a (c NPow.toPow [0]) (c Real [])) (a (a (c Monoid.toNPow [0]) (c Real [])) (c Real.instMonoid []))))) (a (a (a (a (a (a (c HPow.hPow [0 0 0]) (c Real [])) (c Nat [])) (c Real [])) (a (a (a (c instHPow [0 0]) (c Real [])) (c Nat [])) (a (a (c NPow.toPow [0]) (c Real [])) (a (a (c Monoid.toNPow [0]) (c Real [])) (c Real.instMonoid []))))) (a (a (a (c Inv.inv [0]) (c Real [])) (c Real.instInv [])) (b 0))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 2)) (a (c instOfNatNat []) (n 2))))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 2)) (a (c instOfNatNat []) (n 2))))))"}
+'GabrielHorn.volume_eq_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GabrielHorn.volume_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GabrielHorn.truncated_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GabrielHorn.area_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GabrielHorn.area_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GabrielHorn.slope_sq' depends on axioms: [propext, Classical.choice, Quot.sound]

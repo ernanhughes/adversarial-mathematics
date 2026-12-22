@@ -1,0 +1,120 @@
+{
+  "schema": "math-proof-investigation/1",
+  "id": "P06-KEMPE-HEAWOOD",
+  "name": "kempe",
+  "title": "Kempe's step on Heawood's map",
+  "contract_version": 2,
+  "contract_status": "draft_pending_author_review",
+  "evidence_kind": "computation",
+  "claim": {
+    "id": "P06-C01",
+    "attribution": "P. J. Heawood, 'Map-colour theorem', Quart. J. Pure Appl. Math. 24 (1890), 332–338, plate Fig. 18 and pp. 337–338, refuting one step of A. B. Kempe (1879)",
+    "source_wording": {
+      "status": "transcribed_by_ai_pending_human_reading",
+      "note": "The map was transcribed from the Göttingen scan of Heawood's plate into 25 regions and 69 boundaries by an AI (Claude), 2026-11-13. Kempe's 1879 paper has not been transcribed; the step tested is the one Heawood states on pp. 337–338."
+    },
+    "mathematical_statement": "On the graph of Heawood's Fig. 18, with Heawood's printed colouring, Kempe's five-neighbour step fails as Heawood says: each of the two Kempe-chain swaps is safe alone, neither frees a colour, and made together they give two neighbouring regions the same colour; the map is nevertheless four-colourable.",
+    "reading": [
+      "A region is a vertex; two regions sharing a stretch of boundary are joined by an edge; regions meeting at a point are not neighbours.",
+      "Heawood's 1 to 5 are the five neighbours of the uncoloured region X, in order round it, coloured red, blue, red, green, yellow.",
+      "A Kempe chain of two colours is a connected component of the subgraph on regions of those two colours.",
+      "This is an exact computation on a frozen transcription. Whether the transcription is Heawood's map is the correspondence question, and it depends on a human reading of the scan."
+    ],
+    "verdict_under_test": "established"
+  },
+  "propositions": [
+    {
+      "id": "P06-P01",
+      "role": "premises",
+      "text": "Heawood's printed colouring is proper, X has five neighbours coloured r, b, r, g, y, and both of Kempe's simpler swaps (blue-yellow at 2/5, blue-green at 2/4) are blocked.",
+      "computation": "compute"
+    },
+    {
+      "id": "P06-P02",
+      "role": "failure",
+      "text": "Neither single swap frees a colour; both swaps from the original colouring clash at the boundary Gout–Yout; recomputing the second chain after the first frees nothing.",
+      "computation": "compute"
+    },
+    {
+      "id": "P06-P03",
+      "role": "theorem_survives",
+      "text": "The whole map, X included, has a proper four-colouring.",
+      "computation": "compute"
+    }
+  ],
+  "correspondence": {
+    "id": "P06-CORR-01",
+    "claim_to_formal": "The frozen file heawood-fig18.json is Heawood's Fig. 18: the same regions, the same printed colours and the same shared boundaries. One boundary, B3–Gout, decides the outcome (see the control).",
+    "summary": "There is no formal statement here: the evidence is an exact computation, and its correspondence is to a historical drawing. The checklist for a human reading is in docs/research/book-proofs/P06-KEMPE-01.md §4.",
+    "status": "pending_author_approval",
+    "note": "Approval is recorded only in approvals.json, only by a 'user' or 'human' reviewer. A machine run never approves."
+  },
+  "bridges": [],
+  "checks": [
+    {
+      "id": "inputs",
+      "kind": "pinned_files",
+      "system": "files",
+      "why": "The transcription and the program are frozen; any edit changes the evidence and must show.",
+      "files": [
+        {
+          "path": "experiments/investigations/p06-kempe/heawood-fig18.json",
+          "sha256": "7607854b40d72989fd281d0dfc49f923304ff58934dab58274a84849aa2c1bb7"
+        },
+        {
+          "path": "src/math_engine/proofs/kempe_compute.py",
+          "sha256": "1daeea086fa84ec668136f2b4380e883b21a494df6588d600272c0ea564c6943"
+        }
+      ]
+    },
+    {
+      "id": "compute",
+      "kind": "computation",
+      "system": "python",
+      "module": "math_engine.proofs.kempe_compute",
+      "args": [],
+      "expect_exit": 0,
+      "expect_stdout": [
+        "\"verdict\": \"kempe_step_fails_as_heawood_says\""
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "id": "drop-B3-Gout",
+      "kind": "computation",
+      "system": "python",
+      "module": "math_engine.proofs.kempe_compute",
+      "args": [
+        "--drop",
+        "B3-Gout"
+      ],
+      "expect_exit": 1,
+      "expect_stdout": [
+        "\"verdict\": \"not_as_heawood_says\""
+      ],
+      "why": "Remove the one boundary on which Heawood's premise 2–4 depends: the computation must report that the map is no longer a counterexample to the step."
+    }
+  ],
+  "toolchain_expected": {},
+  "establishes": [
+    "On the frozen transcription, every step of Heawood's account holds: Kempe's double swap fails there, and the map is still four-colourable."
+  ],
+  "does_not_establish": [
+    "That the transcription is Heawood's map: that awaits a human reading of the scan.",
+    "What Kempe himself wrote: his 1879 paper has not been transcribed.",
+    "Anything kernel-checked: no proof assistant is involved.",
+    "Anything about the four-colour theorem, which is cited, not checked."
+  ],
+  "sources": [
+    {
+      "text": "P. J. Heawood, 'Map-colour theorem', Quart. J. Pure Appl. Math. 24 (1890), 332–338, Fig. 18 (GDZ PPN600494829_0024, image 405)",
+      "status": "read from scan"
+    },
+    {
+      "text": "A. B. Kempe, 'On the geographical problem of the four colours', Amer. J. Math. 2 (1879), 193–200",
+      "status": "not yet read"
+    }
+  ],
+  "revision": "v2 (2026-11-13): the lightweight contract.json becomes a proof-runner contract; no change to the transcription, the program or the conclusions."
+}

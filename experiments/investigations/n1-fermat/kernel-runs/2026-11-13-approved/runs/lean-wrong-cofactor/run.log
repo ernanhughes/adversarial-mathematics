@@ -1,0 +1,4 @@
+$ lake env lean /out/proof-fermat-approved-2/runs/lean-wrong-cofactor/FermatEuler.lean
+/out/proof-fermat-approved-2/runs/lean-wrong-cofactor/FermatEuler.lean:33:74: error: Tactic `decide` proved that the proposition
+  2 ^ 2 ^ 5 + 1 = 641 * 6700419
+is false

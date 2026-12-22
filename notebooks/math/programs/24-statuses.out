@@ -1,0 +1,9 @@
+Fermat, before approval                  -> kernel_checked_correspondence_pending
+Fermat, after the author approves        -> kernel_checked_correspondence_approved
+approval written by an AI assistant      -> kernel_checked_correspondence_pending
+approval of an older contract            -> kernel_checked_correspondence_pending
+approved, but a control failed           -> run_failed
+approved, but rehearsed on other tools   -> checked_unpinned
+approved, but only Lean was run          -> partial_run
+
+The first rule that applies wins: an approval never outweighs a failure or upgrades a rehearsal.

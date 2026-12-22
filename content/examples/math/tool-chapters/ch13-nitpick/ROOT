@@ -1,0 +1,2 @@
+session Nitpick_Test = HOL +
+  theories Nitpick_Test

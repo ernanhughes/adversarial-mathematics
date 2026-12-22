@@ -1,0 +1,11 @@
+$ lake env lean /out/proof-simpson/runs/lean-binding-wrong-statement/export.lean
+/out/proof-simpson/runs/lean-binding-wrong-statement/export.lean:81:79: error: Type mismatch
+  SimpsonParadox.simpson_combined_equal
+has type
+  (4 + 2) / (7 + 5) = (8 + 12) / (13 + 27)
+but is expected to have type
+  Spec.simpson_combined_equal
+'Inv02FIdentity.Bind.simpson_combined_equal' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+INV02F-KERNEL 4.35.0
+INV02F-EXPORT {"decl":"SimpsonParadox.simpson_combined_equal","local_type_deps":[],"present":true,"type":"(a (a (a (c Eq [(s 0)]) (c Rat [])) (a (a (a (a (a (a (c HDiv.hDiv [0 0 0]) (c Rat [])) (c Rat [])) (c Rat [])) (a (a (c instHDiv [0]) (c Rat [])) (c Rat.instDiv []))) (a (a (a (a (a (a (c HAdd.hAdd [0 0 0]) (c Rat [])) (c Rat [])) (c Rat [])) (a (a (c instHAdd [0]) (c Rat [])) (c Rat.instAdd []))) (a (a (a (c OfNat.ofNat [0]) (c Rat [])) (n 4)) (a (c Rat.instOfNat []) (n 4)))) (a (a (a (c OfNat.ofNat [0]) (c Rat [])) (n 2)) (a (c Rat.instOfNat []) (n 2))))) (a (a (a (a (a (a (c HAdd.hAdd [0 0 0]) (c Rat [])) (c Rat [])) (c Rat [])) (a (a (c instHAdd [0]) (c Rat [])) (c Rat.instAdd []))) (a (a (a (c OfNat.ofNat [0]) (c Rat [])) (n 7)) (a (c Rat.instOfNat []) (n 7)))) (a (a (a (c OfNat.ofNat [0]) (c Rat [])) (n 5)) (a (c Rat.instOfNat []) (n 5)))))) (a (a (a (a (a (a (c HDiv.hDiv [0 0 0]) (c Rat [])) (c Rat [])) (c Rat [])) (a (a (c instHDiv [0]) (c Rat [])) (c Rat.instDiv []))) (a (a (a (a (a (a (c HAdd.hAdd [0 0 0]) (c Rat [])) (c Rat [])) (c Rat [])) (a (a (c instHAdd [0]) (c Rat [])) (c Rat.instAdd []))) (a (a (a (c OfNat.ofNat [0]) (c Rat [])) (n 8)) (a (c Rat.instOfNat []) (n 8)))) (a (a (a (c OfNat.ofNat [0]) (c Rat [])) (n 12)) (a (c Rat.instOfNat []) (n 12))))) (a (a (a (a (a (a (c HAdd.hAdd [0 0 0]) (c Rat [])) (c Rat [])) (c Rat [])) (a (a (c instHAdd [0]) (c Rat [])) (c Rat.instAdd []))) (a (a (a (c OfNat.ofNat [0]) (c Rat [])) (n 13)) (a (c Rat.instOfNat []) (n 13)))) (a (a (a (c OfNat.ofNat [0]) (c Rat [])) (n 27)) (a (c Rat.instOfNat []) (n 27))))))"}
+'SimpsonParadox.simpson_combined_equal' depends on axioms: [propext, Classical.choice, Quot.sound]

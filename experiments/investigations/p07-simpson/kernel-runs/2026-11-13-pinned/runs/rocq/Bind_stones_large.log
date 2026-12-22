@@ -1,0 +1,19 @@
+$ rocq compile -Q . P7 Bind_stones_large.v
+File "./Bind_stones_large.v", line 7, characters 0-68:
+Warning: Output directory is unset, using "/out/proof-simpson/runs/rocq". Use command line option "-output-directory to set a default directory. [default-output-directory,filesystem,default]
+File "./Bind_stones_large.v", line 7, characters 0-68:
+Warning: Output directory is unset, using "/out/proof-simpson/runs/rocq". Use command line option "-output-directory to set a default directory. [default-output-directory,filesystem,default]
+File "./Bind_stones_large.v", line 7, characters 0-68:
+Warning: Output directory is unset, using "/out/proof-simpson/runs/rocq". Use command line option "-output-directory to set a default directory. [default-output-directory,filesystem,default]
+File "./Bind_stones_large.v", line 9, characters 0-92:
+Warning: Output directory is unset, using "/out/proof-simpson/runs/rocq". Use command line option "-output-directory to set a default directory. [default-output-directory,filesystem,default]
+File "./Bind_stones_large.v", line 9, characters 0-92:
+Warning: Output directory is unset, using "/out/proof-simpson/runs/rocq". Use command line option "-output-directory to set a default directory. [default-output-directory,filesystem,default]
+File "./Bind_stones_large.v", line 9, characters 0-92:
+Warning: Output directory is unset, using "/out/proof-simpson/runs/rocq". Use command line option "-output-directory to set a default directory. [default-output-directory,filesystem,default]
+File "./Bind_stones_large.v", line 13, characters 0-73:
+Warning: Output directory is unset, using "/out/proof-simpson/runs/rocq". Use command line option "-output-directory to set a default directory. [default-output-directory,filesystem,default]
+File "./Bind_stones_large.v", line 13, characters 0-73:
+Warning: Output directory is unset, using "/out/proof-simpson/runs/rocq". Use command line option "-output-directory to set a default directory. [default-output-directory,filesystem,default]
+File "./Bind_stones_large.v", line 13, characters 0-73:
+Warning: Output directory is unset, using "/out/proof-simpson/runs/rocq". Use command line option "-output-directory to set a default directory. [default-output-directory,filesystem,default]

@@ -1,0 +1,19 @@
+$ rocq compile -Q . P7 Bind_simpson_not_reversal.v
+File "./Bind_simpson_not_reversal.v", line 7, characters 0-84:
+Warning: Output directory is unset, using "/out/proof-simpson/runs/rocq". Use command line option "-output-directory to set a default directory. [default-output-directory,filesystem,default]
+File "./Bind_simpson_not_reversal.v", line 7, characters 0-84:
+Warning: Output directory is unset, using "/out/proof-simpson/runs/rocq". Use command line option "-output-directory to set a default directory. [default-output-directory,filesystem,default]
+File "./Bind_simpson_not_reversal.v", line 7, characters 0-84:
+Warning: Output directory is unset, using "/out/proof-simpson/runs/rocq". Use command line option "-output-directory to set a default directory. [default-output-directory,filesystem,default]
+File "./Bind_simpson_not_reversal.v", line 9, characters 0-108:
+Warning: Output directory is unset, using "/out/proof-simpson/runs/rocq". Use command line option "-output-directory to set a default directory. [default-output-directory,filesystem,default]
+File "./Bind_simpson_not_reversal.v", line 9, characters 0-108:
+Warning: Output directory is unset, using "/out/proof-simpson/runs/rocq". Use command line option "-output-directory to set a default directory. [default-output-directory,filesystem,default]
+File "./Bind_simpson_not_reversal.v", line 9, characters 0-108:
+Warning: Output directory is unset, using "/out/proof-simpson/runs/rocq". Use command line option "-output-directory to set a default directory. [default-output-directory,filesystem,default]
+File "./Bind_simpson_not_reversal.v", line 13, characters 0-81:
+Warning: Output directory is unset, using "/out/proof-simpson/runs/rocq". Use command line option "-output-directory to set a default directory. [default-output-directory,filesystem,default]
+File "./Bind_simpson_not_reversal.v", line 13, characters 0-81:
+Warning: Output directory is unset, using "/out/proof-simpson/runs/rocq". Use command line option "-output-directory to set a default directory. [default-output-directory,filesystem,default]
+File "./Bind_simpson_not_reversal.v", line 13, characters 0-81:
+Warning: Output directory is unset, using "/out/proof-simpson/runs/rocq". Use command line option "-output-directory to set a default directory. [default-output-directory,filesystem,default]

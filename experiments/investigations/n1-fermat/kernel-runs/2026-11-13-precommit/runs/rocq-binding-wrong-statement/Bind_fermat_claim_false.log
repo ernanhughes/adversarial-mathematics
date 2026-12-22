@@ -1,0 +1,16 @@
+$ rocq compile -Q . N1 Bind_fermat_claim_false.v
+File "./Bind_fermat_claim_false.v", line 7, characters 0-77:
+Warning: Output directory is unset, using "/out/proof-fermat/runs/rocq-binding-wrong-statement". Use command line option "-output-directory to set a default directory. [default-output-directory,filesystem,default]
+File "./Bind_fermat_claim_false.v", line 7, characters 0-77:
+Warning: Output directory is unset, using "/out/proof-fermat/runs/rocq-binding-wrong-statement". Use command line option "-output-directory to set a default directory. [default-output-directory,filesystem,default]
+File "./Bind_fermat_claim_false.v", line 7, characters 0-77:
+Warning: Output directory is unset, using "/out/proof-fermat/runs/rocq-binding-wrong-statement". Use command line option "-output-directory to set a default directory. [default-output-directory,filesystem,default]
+File "./Bind_fermat_claim_false.v", line 9, characters 0-101:
+Warning: Output directory is unset, using "/out/proof-fermat/runs/rocq-binding-wrong-statement". Use command line option "-output-directory to set a default directory. [default-output-directory,filesystem,default]
+File "./Bind_fermat_claim_false.v", line 9, characters 0-101:
+Warning: Output directory is unset, using "/out/proof-fermat/runs/rocq-binding-wrong-statement". Use command line option "-output-directory to set a default directory. [default-output-directory,filesystem,default]
+File "./Bind_fermat_claim_false.v", line 9, characters 0-101:
+Warning: Output directory is unset, using "/out/proof-fermat/runs/rocq-binding-wrong-statement". Use command line option "-output-directory to set a default directory. [default-output-directory,filesystem,default]
+File "./Bind_fermat_claim_false.v", line 12, characters 13-47:
+Error: The term "FermatEuler.fermat_claim_false" has type "~ (forall n : nat, prime (2 ^ 2 ^ Z.of_nat n + 1))" while it is expected to have type "proof_spec" (cannot unify "prime (2 ^ 2 ^ Z.of_nat n + 3)" and "prime (2 ^ 2 ^ Z.of_nat n + 1)").
+

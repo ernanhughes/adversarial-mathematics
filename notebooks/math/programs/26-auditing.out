@@ -1,0 +1,11 @@
+audit.lean:7:8: warning: declaration uses `sorry`
+audit.lean:8:31: warning: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+main_result : ∀ (n : Nat), 1 < n → n < n * n
+'lemma_ok' depends on axioms: [propext, Quot.sound]
+'lemma_gap' depends on axioms: [sorryAx]
+'main_result' depends on axioms: [helpful_fact, propext, Quot.sound]

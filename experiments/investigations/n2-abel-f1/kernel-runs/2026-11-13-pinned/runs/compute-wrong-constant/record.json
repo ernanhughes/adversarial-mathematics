@@ -1,0 +1,10 @@
+{
+  "schema": "n2-abel-f1-compute/1",
+  "mpmath": "1.3.0",
+  "digits": 50,
+  "constant": "1/3",
+  "points": 5246,
+  "max_abs_difference": "0.16667",
+  "verdict": "identity_fails",
+  "message": "identity fails with constant 1/3"
+}

@@ -1,0 +1,25 @@
+DIGEST 855577a9ebb64b1fb8e78503f1b9943d
+FP7.Bind_simpson_not_reversal
+R84:89 Stdlib.QArith.QArith <> <> lib
+R120:136 P7.SimpsonParadox <> <> lib
+R227:264 P7.SimpsonParadox <> simpson_not_reversal thm
+R356:393 P7.SimpsonParadox <> simpson_not_reversal thm
+def 407:416 <> proof_spec
+R428:430 Corelib.Init.Logic <> ::type_scope:'~'_x not
+R471:471 Corelib.Init.Logic <> ::type_scope:'~'_x not
+R451:453 Stdlib.QArith.QArith_base <> ::Q_scope:x_'<'_x not
+R431:431 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R438:442 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R450:450 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R433:435 Stdlib.ZArith.BinInt <> ::Z_scope:x_'+'_x not
+R445:447 Stdlib.PArith.BinPos <> ::positive_scope:x_'+'_x not
+R454:454 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R460:464 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R470:470 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R456:458 Stdlib.ZArith.BinInt <> ::Z_scope:x_'+'_x not
+R466:468 Stdlib.PArith.BinPos <> ::positive_scope:x_'+'_x not
+prf 482:491 <> proof_bind
+R495:504 P7.Bind_simpson_not_reversal <> proof_spec def
+R521:558 P7.SimpsonParadox <> simpson_not_reversal thm
+R521:558 P7.SimpsonParadox <> simpson_not_reversal thm
+R636:645 P7.Bind_simpson_not_reversal <> proof_bind thm

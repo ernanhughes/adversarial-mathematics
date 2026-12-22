@@ -1,0 +1,572 @@
+{
+  "schema": "math-proof-result/1",
+  "investigation": "N3-GRASSHOPPER",
+  "name": "grasshopper",
+  "title": "The AI proof that wasn't finished: auditing the Grasshopper artifact",
+  "run_id": "20261113T232915Z-a62abc70",
+  "started": "2026-11-13T23:29:15Z",
+  "finished": "2026-11-13T23:29:17Z",
+  "contract": {
+    "path": "experiments/investigations/n3-grasshopper/investigation.json",
+    "sha256": "c19401797afe6fddb9a2c836ba30641d78cd964372866f057d66dae107a6a5f5",
+    "version": 1,
+    "status": "draft_pending_author_review"
+  },
+  "environment": {
+    "image_id": "sha256:740060851014b4781fe54d8b08aaa5a2d36c35400fd0064d1944aebc3d740bda",
+    "mathenv_build_info_sha256": "8cba3e426fccbc72bdd172cf3cf9fb72b4a5c2488119b3b82892913828cf6b7d",
+    "lean_command": [
+      "lake",
+      "env",
+      "lean"
+    ],
+    "rocq_command": [
+      "rocq",
+      "compile"
+    ],
+    "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "rocq_version": "The Rocq Prover, version 9.0.1",
+    "core_lean_command": "lean",
+    "core_lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "python": "3.13.9",
+    "sympy": "1.14.0",
+    "source_commit": "1f9158ec74d8d594d3075ae47dde43491731dc9b",
+    "source_tracked_files_modified": true,
+    "source_tracked_changes": {
+      "status_count": 1,
+      "status_sample": [
+        " M scripts/generate_math01_case_manifest.py"
+      ],
+      "content_changed_count": 0,
+      "content_changed": []
+    },
+    "checked_files_vs_commit": {
+      "all_identical": true,
+      "files": {
+        "docker/grasshopper/Dockerfile": {
+          "file_sha256": "1273f11e7b7015845d2aec87d489c3fbb4334d25435243e8e6e8a46b990a1762",
+          "commit_sha256": "1273f11e7b7015845d2aec87d489c3fbb4334d25435243e8e6e8a46b990a1762",
+          "identical": true
+        },
+        "docker/grasshopper/env/AuditEnv.lean": {
+          "file_sha256": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+          "commit_sha256": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+          "identical": true
+        },
+        "docker/grasshopper/env/lakefile.toml": {
+          "file_sha256": "ab87bfc0f635ff70682495be9153e97ae1cb3fc2095af21510c99834efa0bbc2",
+          "commit_sha256": "ab87bfc0f635ff70682495be9153e97ae1cb3fc2095af21510c99834efa0bbc2",
+          "identical": true
+        },
+        "docker/grasshopper/env/lean-toolchain": {
+          "file_sha256": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+          "commit_sha256": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+          "identical": true
+        },
+        "experiments/investigations/n3-grasshopper/audit.py": {
+          "file_sha256": "ab02c671af29fe795ca63eb31dbe859333aa0440ec845ac8b6fa8f01500b6282",
+          "commit_sha256": "ab02c671af29fe795ca63eb31dbe859333aa0440ec845ac8b6fa8f01500b6282",
+          "identical": true
+        },
+        "experiments/investigations/n3-grasshopper/investigation.json": {
+          "file_sha256": "c19401797afe6fddb9a2c836ba30641d78cd964372866f057d66dae107a6a5f5",
+          "commit_sha256": "c19401797afe6fddb9a2c836ba30641d78cd964372866f057d66dae107a6a5f5",
+          "identical": true
+        },
+        "src/math_engine/proofs/grasshopper_logs.py": {
+          "file_sha256": "f72c5b11b9d0979d6969a832e30affa39d6889771b18d8cda8bbd89dd73c5d24",
+          "commit_sha256": "f72c5b11b9d0979d6969a832e30affa39d6889771b18d8cda8bbd89dd73c5d24",
+          "identical": true
+        }
+      }
+    }
+  },
+  "evidence_kind": "historical",
+  "pinned_toolchain": true,
+  "systems_run": [
+    "python"
+  ],
+  "checks": [
+    {
+      "id": "inputs",
+      "kind": "pinned_files",
+      "system": "files",
+      "files": [
+        {
+          "path": "experiments/investigations/n3-grasshopper/audit.py",
+          "expected_sha256": "ab02c671af29fe795ca63eb31dbe859333aa0440ec845ac8b6fa8f01500b6282",
+          "sha256": "ab02c671af29fe795ca63eb31dbe859333aa0440ec845ac8b6fa8f01500b6282",
+          "ok": true
+        },
+        {
+          "path": "docker/grasshopper/Dockerfile",
+          "expected_sha256": "1273f11e7b7015845d2aec87d489c3fbb4334d25435243e8e6e8a46b990a1762",
+          "sha256": "1273f11e7b7015845d2aec87d489c3fbb4334d25435243e8e6e8a46b990a1762",
+          "ok": true
+        },
+        {
+          "path": "docker/grasshopper/env/AuditEnv.lean",
+          "expected_sha256": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+          "sha256": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+          "ok": true
+        },
+        {
+          "path": "docker/grasshopper/env/lakefile.toml",
+          "expected_sha256": "ab87bfc0f635ff70682495be9153e97ae1cb3fc2095af21510c99834efa0bbc2",
+          "sha256": "ab87bfc0f635ff70682495be9153e97ae1cb3fc2095af21510c99834efa0bbc2",
+          "ok": true
+        },
+        {
+          "path": "docker/grasshopper/env/lean-toolchain",
+          "expected_sha256": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+          "sha256": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+          "ok": true
+        },
+        {
+          "path": "src/math_engine/proofs/grasshopper_logs.py",
+          "expected_sha256": "f72c5b11b9d0979d6969a832e30affa39d6889771b18d8cda8bbd89dd73c5d24",
+          "sha256": "f72c5b11b9d0979d6969a832e30affa39d6889771b18d8cda8bbd89dd73c5d24",
+          "ok": true
+        }
+      ],
+      "observed": "all inputs match their pins",
+      "status": "passed",
+      "why": "The audit script, its isolated image definition and the log analysis are frozen."
+    },
+    {
+      "id": "audit-2026-11-13",
+      "kind": "historical",
+      "system": "archive",
+      "provenance": "historical evidence imported and verified; not a fresh kernel execution",
+      "directory": "experiments/investigations/n3-grasshopper/kernel-runs/2026-11-13-pinned",
+      "manifest": "SHA256SUMS",
+      "manifest_sha256": "fb5eb1d800a85846553fdd2840ff6811c201f4827b75bdd7ef5460f49b259454",
+      "files_verified": 7,
+      "files_listed": 7,
+      "recorded": {
+        "run": "2026-11-13, N3-GRASSHOPPER audit, grasshopper-env:4.28.0 image, no network",
+        "fresh re-run": "docker build -t grasshopper-env:4.28.0 docker/grasshopper, then run audit.py in that image (Part I, chapter 5, 'Run it'). It is outside math-env by design: the artifact needs Lean 4.28.0."
+      },
+      "summary": {
+        "status": "audit_as_expected",
+        "eprint_sha256": "5e3dfe1eb70f858999564cb9296c8c995e8f266c57c99bfa26adeb252569044a",
+        "environment.image_id": "sha256:7ef79083af09c66871dc330172f825c0be303ed6e4901f647c0e6db2e49f45bd",
+        "environment.lean_version": "Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)",
+        "started": "2026-11-13T14:30:49+00:00"
+      },
+      "problems": [],
+      "observed": "7 recorded files match the pinned manifest",
+      "status": "passed",
+      "why": "The pinned audit run: five variants compiled with Lean 4.28.0 in grasshopper-env."
+    },
+    {
+      "id": "logs",
+      "kind": "computation",
+      "label": "Python (independent computation)",
+      "observed": "exit 0, verdict main_theorem_rests_on_sorry",
+      "system": "python",
+      "command": [
+        "math_engine.proofs.grasshopper_logs"
+      ],
+      "exit_code": 0,
+      "expect_exit": 0,
+      "missing_stdout": [],
+      "record": {
+        "schema": "n3-grasshopper-logs/1",
+        "run": "2026-11-13-pinned",
+        "per_variant": {
+          "original": {
+            "errors": 0,
+            "axioms": {
+              "PS_last": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "PS_swap": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "PS_swap_eq": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "maximizer_swap_in_M": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "grasshopper": [
+                "propext",
+                "sorryAx",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "n3_bind_grasshopper": [
+                "propext",
+                "sorryAx",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          },
+          "without_main": {
+            "errors": 0,
+            "axioms": {
+              "PS_last": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "PS_swap": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "PS_swap_eq": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "maximizer_swap_in_M": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          },
+          "hidden_sorry": {
+            "errors": 0,
+            "axioms": {
+              "PS_last": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "PS_swap": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "PS_swap_eq": [
+                "propext",
+                "sorryAx",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "maximizer_swap_in_M": [
+                "propext",
+                "sorryAx",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "grasshopper": [
+                "propext",
+                "sorryAx",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          },
+          "changed_statement": {
+            "errors": 2,
+            "axioms": {
+              "PS_last": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "PS_swap": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "PS_swap_eq": [
+                "propext",
+                "sorryAx",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "maximizer_swap_in_M": [
+                "propext",
+                "sorryAx",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "grasshopper": [
+                "propext",
+                "sorryAx",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          },
+          "substitution": {
+            "errors": 1,
+            "axioms": {
+              "PS_last": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "PS_swap": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "PS_swap_eq": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "maximizer_swap_in_M": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "grasshopper": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "n3_bind_grasshopper": [
+                "propext",
+                "sorryAx",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          }
+        },
+        "findings": {
+          "original: helpers clean": true,
+          "original: main rests on sorryAx": true,
+          "original: compiles without errors": true,
+          "without_main: helpers clean, no main": true,
+          "hidden_sorry: gap in PS_swap_eq and maximizer_swap_in_M only": true,
+          "changed_statement: refused by the kernel": true,
+          "substitution: main axiom-clean": true,
+          "substitution: binding to frozen statement fails": true
+        },
+        "verdict": "main_theorem_rests_on_sorry"
+      },
+      "status": "passed",
+      "logs": {
+        "logs/record.json": "4485b682ed57148576617ee54cc1f1e906da7e29b2d70b8935ae327933f18740",
+        "logs/run.log": "fba66b8ecf3f761556dff8c75aff820cf34fbc3462cca5d8498bd71c2988c3e9"
+      }
+    }
+  ],
+  "controls": [
+    {
+      "id": "claim-main-proved",
+      "kind": "computation",
+      "label": "Python (independent computation)",
+      "observed": "exit 1, verdict main_theorem_rests_on_sorry",
+      "system": "python",
+      "command": [
+        "math_engine.proofs.grasshopper_logs",
+        "--claim-main-proved"
+      ],
+      "exit_code": 1,
+      "expect_exit": 1,
+      "missing_stdout": [],
+      "record": {
+        "schema": "n3-grasshopper-logs/1",
+        "run": "2026-11-13-pinned",
+        "per_variant": {
+          "original": {
+            "errors": 0,
+            "axioms": {
+              "PS_last": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "PS_swap": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "PS_swap_eq": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "maximizer_swap_in_M": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "grasshopper": [
+                "propext",
+                "sorryAx",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "n3_bind_grasshopper": [
+                "propext",
+                "sorryAx",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          },
+          "without_main": {
+            "errors": 0,
+            "axioms": {
+              "PS_last": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "PS_swap": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "PS_swap_eq": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "maximizer_swap_in_M": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          },
+          "hidden_sorry": {
+            "errors": 0,
+            "axioms": {
+              "PS_last": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "PS_swap": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "PS_swap_eq": [
+                "propext",
+                "sorryAx",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "maximizer_swap_in_M": [
+                "propext",
+                "sorryAx",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "grasshopper": [
+                "propext",
+                "sorryAx",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          },
+          "changed_statement": {
+            "errors": 2,
+            "axioms": {
+              "PS_last": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "PS_swap": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "PS_swap_eq": [
+                "propext",
+                "sorryAx",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "maximizer_swap_in_M": [
+                "propext",
+                "sorryAx",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "grasshopper": [
+                "propext",
+                "sorryAx",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          },
+          "substitution": {
+            "errors": 1,
+            "axioms": {
+              "PS_last": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "PS_swap": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "PS_swap_eq": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "maximizer_swap_in_M": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "grasshopper": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "n3_bind_grasshopper": [
+                "propext",
+                "sorryAx",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          }
+        },
+        "findings": {
+          "original: helpers clean": true,
+          "original: main rests on sorryAx": true,
+          "original: compiles without errors": true,
+          "without_main: helpers clean, no main": true,
+          "hidden_sorry: gap in PS_swap_eq and maximizer_swap_in_M only": true,
+          "changed_statement: refused by the kernel": true,
+          "substitution: main axiom-clean": true,
+          "substitution: binding to frozen statement fails": true
+        },
+        "verdict": "main_theorem_rests_on_sorry"
+      },
+      "status": "passed",
+      "logs": {
+        "claim-main-proved/record.json": "4485b682ed57148576617ee54cc1f1e906da7e29b2d70b8935ae327933f18740",
+        "claim-main-proved/run.log": "04f39e2d60b46c9f7b39f32eed04e314f93f850b44cd1627ba00cfc9c157c6c5"
+      },
+      "why": "Assert that the artifact proves its headline theorem: the analysis must refuse it."
+    }
+  ],
+  "approvals": {
+    "correspondence": "N3-CORR-01",
+    "valid": 0,
+    "records": []
+  },
+  "status": "historical_verified_correspondence_pending",
+  "status_text": "Historical evidence imported and verified: the recorded run's files match their pinned manifest byte for byte. No kernel was run in this execution; any fresh computation is reported separately. The correspondence awaits the author's approval."
+}

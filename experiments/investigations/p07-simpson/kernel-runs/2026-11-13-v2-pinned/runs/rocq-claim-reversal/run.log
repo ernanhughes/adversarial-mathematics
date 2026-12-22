@@ -1,0 +1,4 @@
+$ rocq compile -Q . P7 SimpsonParadox.v
+File "./SimpsonParadox.v", line 24, characters 7-14:
+Error: No product even after head-reduction.
+

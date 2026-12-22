@@ -1,0 +1,11 @@
+$ lake env lean /out/proof-cube-tutorial/runs/lean-binding-wrong-statement/export.lean
+/out/proof-cube-tutorial/runs/lean-binding-wrong-statement/export.lean:78:67: error: Type mismatch
+  CubeTutorial.six_dvd_cube_sub
+has type
+  ∀ (n : Nat), 6 ∣ n ^ 3 - n
+but is expected to have type
+  Spec.six_dvd_cube_sub
+'Inv02FIdentity.Bind.six_dvd_cube_sub' depends on axioms: [sorryAx]
+INV02F-KERNEL 4.35.0
+INV02F-EXPORT {"decl":"CubeTutorial.six_dvd_cube_sub","local_type_deps":[],"present":true,"type":"(f d (c Nat []) (a (a (a (a (c Dvd.dvd [0]) (c Nat [])) (c Nat.instDvd [])) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 6)) (a (c instOfNatNat []) (n 6)))) (a (a (a (a (a (a (c HSub.hSub [0 0 0]) (c Nat [])) (c Nat [])) (c Nat [])) (a (a (c instHSub [0]) (c Nat [])) (c instSubNat []))) (a (a (a (a (a (a (c HPow.hPow [0 0 0]) (c Nat [])) (c Nat [])) (c Nat [])) (a (a (a (c instHPow [0 0]) (c Nat [])) (c Nat [])) (a (a (c instPowNat [0]) (c Nat [])) (c instNatPowNat [])))) (b 0)) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 3)) (a (c instOfNatNat []) (n 3))))) (b 0))))"}
+'CubeTutorial.six_dvd_cube_sub' depends on axioms: [propext]

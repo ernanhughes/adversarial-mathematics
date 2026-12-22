@@ -1,0 +1,16 @@
+Deleting the right angle: residual = -2 (AB . AC) for every triangle
+  A=(0, 0) B=(1, 0) C=(1, 1): residual   -2, -2 AB.AC =   -2
+  A=(0, 0) B=(1, 0) C=(2, 1): residual   -4, -2 AB.AC =   -4
+  A=(0, 0) B=(1, 0) C=(0, 1): residual    0, -2 AB.AC =    0
+  A=(2, -1) B=(5, 3) C=(-1, 7): residual  -46, -2 AB.AC =  -46
+  A=(0, 0) B=(3, 0) C=(0, 4): residual    0, -2 AB.AC =    0
+
+Four repairs of 'd2(B,C) = d2(A,B) + d2(A,C) for all A, B, C':
+  1. narrow: assume AB.AC = 0    holds on the test set: True   hypothesis satisfiable: True
+  2. correct: add -2 AB.AC       holds on the test set: True   hypothesis satisfiable: True
+  3. vacuous: assume 0 = 1       holds on the test set: True   hypothesis satisfiable: False
+  4. patch: assume AB.AC != 1    holds on the test set: False  hypothesis satisfiable: True
+
+Deleting |v| < 1 from gamma = 1/sqrt(1 - v^2), with a proof library's total conventions:
+  v = 0.6: gamma = 1.25, gamma^2 (1 - v^2) = 1.0  (should be 1)
+  v = 2.0: gamma = 0.0, gamma^2 (1 - v^2) = 0.0  (should be 1)

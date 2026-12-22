@@ -1,0 +1,2 @@
+FermatEuler.euler_divisor
+     : Z.divide (Zpos (xI (xO (xO (xO (xO (xO (xO (xI (xO xH)))))))))) (Z.add (Z.pow (Zpos (xO xH)) (Z.pow (Zpos (xO xH)) (Zpos (xI (xO xH))))) (Zpos xH))

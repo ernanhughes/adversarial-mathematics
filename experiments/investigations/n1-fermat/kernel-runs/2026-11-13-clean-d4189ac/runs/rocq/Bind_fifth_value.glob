@@ -1,0 +1,18 @@
+DIGEST 69c322ce478251ad7ba36a615a29fdd9
+FN1.Bind_fifth_value
+R84:89 Stdlib.ZArith.ZArith <> <> lib
+R91:100 Stdlib.ZArith.Znumtheory <> <> lib
+R131:144 N1.FermatEuler <> <> lib
+R226:251 N1.FermatEuler <> fifth_value thm
+R334:359 N1.FermatEuler <> fifth_value thm
+def 373:382 <> proof_spec
+R409:411 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R405:407 Stdlib.ZArith.BinInt <> ::Z_scope:x_'+'_x not
+R395:398 Stdlib.ZArith.BinInt <> ::Z_scope:x_'^'_x not
+R404:404 Stdlib.ZArith.BinInt <> ::Z_scope:x_'^'_x not
+R400:402 Stdlib.ZArith.BinInt <> ::Z_scope:x_'^'_x not
+prf 432:441 <> proof_bind
+R445:454 N1.Bind_fifth_value <> proof_spec def
+R471:496 N1.FermatEuler <> fifth_value thm
+R471:496 N1.FermatEuler <> fifth_value thm
+R565:574 N1.Bind_fifth_value <> proof_bind thm

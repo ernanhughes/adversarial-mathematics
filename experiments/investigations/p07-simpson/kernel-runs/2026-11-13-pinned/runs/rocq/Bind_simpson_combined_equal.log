@@ -1,0 +1,19 @@
+$ rocq compile -Q . P7 Bind_simpson_combined_equal.v
+File "./Bind_simpson_combined_equal.v", line 7, characters 0-88:
+Warning: Output directory is unset, using "/out/proof-simpson/runs/rocq". Use command line option "-output-directory to set a default directory. [default-output-directory,filesystem,default]
+File "./Bind_simpson_combined_equal.v", line 7, characters 0-88:
+Warning: Output directory is unset, using "/out/proof-simpson/runs/rocq". Use command line option "-output-directory to set a default directory. [default-output-directory,filesystem,default]
+File "./Bind_simpson_combined_equal.v", line 7, characters 0-88:
+Warning: Output directory is unset, using "/out/proof-simpson/runs/rocq". Use command line option "-output-directory to set a default directory. [default-output-directory,filesystem,default]
+File "./Bind_simpson_combined_equal.v", line 9, characters 0-112:
+Warning: Output directory is unset, using "/out/proof-simpson/runs/rocq". Use command line option "-output-directory to set a default directory. [default-output-directory,filesystem,default]
+File "./Bind_simpson_combined_equal.v", line 9, characters 0-112:
+Warning: Output directory is unset, using "/out/proof-simpson/runs/rocq". Use command line option "-output-directory to set a default directory. [default-output-directory,filesystem,default]
+File "./Bind_simpson_combined_equal.v", line 9, characters 0-112:
+Warning: Output directory is unset, using "/out/proof-simpson/runs/rocq". Use command line option "-output-directory to set a default directory. [default-output-directory,filesystem,default]
+File "./Bind_simpson_combined_equal.v", line 13, characters 0-83:
+Warning: Output directory is unset, using "/out/proof-simpson/runs/rocq". Use command line option "-output-directory to set a default directory. [default-output-directory,filesystem,default]
+File "./Bind_simpson_combined_equal.v", line 13, characters 0-83:
+Warning: Output directory is unset, using "/out/proof-simpson/runs/rocq". Use command line option "-output-directory to set a default directory. [default-output-directory,filesystem,default]
+File "./Bind_simpson_combined_equal.v", line 13, characters 0-83:
+Warning: Output directory is unset, using "/out/proof-simpson/runs/rocq". Use command line option "-output-directory to set a default directory. [default-output-directory,filesystem,default]

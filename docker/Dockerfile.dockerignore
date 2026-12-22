@@ -1,0 +1,20 @@
+# Build context is the repository root:  docker build -f docker/Dockerfile .
+# This file sits next to the Dockerfile, so BuildKit uses it for that build only.
+# .git is kept on purpose: the snapshot records its own commit, and some checks use git.
+.venv
+.cocoder
+.m1-transfer
+.pytest_cache
+.ruff_cache
+**/__pycache__
+formal/lean/.lake
+formal/rocq/**/*.vo
+formal/rocq/**/*.vok
+formal/rocq/**/*.vos
+formal/rocq/**/*.glob
+# Local CI output stays out; the tracked research snapshots stay in.
+.ci/*
+!.ci/math-book-sync-sources
+public
+resources
+node_modules

@@ -1,0 +1,11 @@
+$ lake env lean /out/proof-fermat-approved-2/runs/lean-binding-wrong-statement/export.lean
+/out/proof-fermat-approved-2/runs/lean-binding-wrong-statement/export.lean:85:71: error: Type mismatch
+  FermatEuler.fermat_claim_false
+has type
+  ¬∀ (n : ℕ), Nat.Prime (2 ^ 2 ^ n + 1)
+but is expected to have type
+  Spec.fermat_claim_false
+'Inv02FIdentity.Bind.fermat_claim_false' depends on axioms: [propext, sorryAx]
+INV02F-KERNEL 4.35.0
+INV02F-EXPORT {"decl":"FermatEuler.fermat_claim_false","local_type_deps":[],"present":true,"type":"(a (c Not []) (f d (c Nat []) (a (c Nat.Prime []) (a (a (a (a (a (a (c HAdd.hAdd [0 0 0]) (c Nat [])) (c Nat [])) (c Nat [])) (a (a (c instHAdd [0]) (c Nat [])) (c instAddNat []))) (a (a (a (a (a (a (c HPow.hPow [0 0 0]) (c Nat [])) (c Nat [])) (c Nat [])) (a (a (a (c instHPow [0 0]) (c Nat [])) (c Nat [])) (a (a (c NPow.toPow [0]) (c Nat [])) (a (a (c Monoid.toNPow [0]) (c Nat [])) (c Nat.instMonoid []))))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 2)) (a (c instOfNatNat []) (n 2)))) (a (a (a (a (a (a (c HPow.hPow [0 0 0]) (c Nat [])) (c Nat [])) (c Nat [])) (a (a (a (c instHPow [0 0]) (c Nat [])) (c Nat [])) (a (a (c NPow.toPow [0]) (c Nat [])) (a (a (c Monoid.toNPow [0]) (c Nat [])) (c Nat.instMonoid []))))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 2)) (a (c instOfNatNat []) (n 2)))) (b 0)))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 1)) (a (c instOfNatNat []) (n 1)))))))"}
+'FermatEuler.fermat_claim_false' depends on axioms: [propext]

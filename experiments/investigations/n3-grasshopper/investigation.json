@@ -1,0 +1,149 @@
+{
+  "schema": "math-proof-investigation/1",
+  "id": "N3-GRASSHOPPER",
+  "name": "grasshopper",
+  "title": "The AI proof that wasn't finished: auditing the Grasshopper artifact",
+  "contract_version": 1,
+  "contract_status": "draft_pending_author_review",
+  "evidence_kind": "historical",
+  "claim": {
+    "id": "N3-C01",
+    "attribution": "The Lean artifact attached to Lau (2026), arXiv:2605.20120v1, pinned by the sha256 of its e-print. Its licence is unknown: the artifact is described, never reproduced.",
+    "source_wording": {
+      "status": "artifact_pinned_statement_correspondence_open",
+      "note": "Whether the artifact's main statement matches IMO 2009 Problem 6 awaits human mathematical review. The recorded logs contain elaborated statements from the artifact, so they stay in the private repository and are not published."
+    },
+    "mathematical_statement": "In the published artifact, the four helper lemmas rest only on Lean's standard axioms, while the main theorem rests on sorryAx; a gap injected into one helper surfaces in exactly the helpers that depend on it; a changed helper statement is refused; and a main theorem restated so that it proves trivially is axiom-clean but fails to bind to the frozen statement.",
+    "reading": [
+      "The question is what the artifact's kernel output certifies, declaration by declaration. Whether its lemmas are progress towards a proof is a mathematical judgement this investigation does not make.",
+      "The kernel part is the recorded audit run of 2026-11-13: five variants compiled with Lean 4.28.0 in the separate grasshopper-env image. It is imported here as historical evidence and not re-executed, because math-env does not carry the artifact's toolchain.",
+      "The fresh part re-reads the five recorded kernel logs and re-derives every finding from Lean's own #print axioms and error lines, without using the recorded result.json."
+    ],
+    "verdict_under_test": "established"
+  },
+  "propositions": [
+    {
+      "id": "N3-P01",
+      "role": "historical_kernel",
+      "text": "The 2026-11-13 audit run compiled five variants with the pinned Lean 4.28.0 image; its logs and record are present and unaltered.",
+      "archive": "audit-2026-11-13"
+    },
+    {
+      "id": "N3-P02",
+      "role": "fresh_analysis",
+      "text": "From the recorded logs: helpers clean and main theorem on sorryAx in the original; the injected gap reaches PS_swap_eq and maximizer_swap_in_M only; the changed statement is refused; the substituted main theorem is clean but does not bind.",
+      "computation": "logs"
+    }
+  ],
+  "correspondence": {
+    "id": "N3-CORR-01",
+    "claim_to_formal": "The audit reports what the kernel certified about the published file. The correspondence to approve is (a) that the pinned e-print is the published artifact and (b) that the frozen main statement is the artifact's own. Whether that statement is IMO 2009 Problem 6 is a separate, open question.",
+    "summary": "Recorded in N3-GRASSHOPPER-00 and Part I, chapter 5.",
+    "status": "pending_author_approval",
+    "note": "Approval is recorded only in approvals.json, only by a 'user' or 'human' reviewer. A machine run never approves."
+  },
+  "bridges": [],
+  "checks": [
+    {
+      "id": "inputs",
+      "kind": "pinned_files",
+      "system": "files",
+      "why": "The audit script, its isolated image definition and the log analysis are frozen.",
+      "files": [
+        {
+          "path": "experiments/investigations/n3-grasshopper/audit.py",
+          "sha256": "ab02c671af29fe795ca63eb31dbe859333aa0440ec845ac8b6fa8f01500b6282"
+        },
+        {
+          "path": "docker/grasshopper/Dockerfile",
+          "sha256": "1273f11e7b7015845d2aec87d489c3fbb4334d25435243e8e6e8a46b990a1762"
+        },
+        {
+          "path": "docker/grasshopper/env/AuditEnv.lean",
+          "sha256": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb"
+        },
+        {
+          "path": "docker/grasshopper/env/lakefile.toml",
+          "sha256": "ab87bfc0f635ff70682495be9153e97ae1cb3fc2095af21510c99834efa0bbc2"
+        },
+        {
+          "path": "docker/grasshopper/env/lean-toolchain",
+          "sha256": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
+        },
+        {
+          "path": "src/math_engine/proofs/grasshopper_logs.py",
+          "sha256": "f72c5b11b9d0979d6969a832e30affa39d6889771b18d8cda8bbd89dd73c5d24"
+        }
+      ]
+    },
+    {
+      "id": "audit-2026-11-13",
+      "kind": "historical",
+      "system": "archive",
+      "why": "The pinned audit run: five variants compiled with Lean 4.28.0 in grasshopper-env.",
+      "directory": "experiments/investigations/n3-grasshopper/kernel-runs/2026-11-13-pinned",
+      "manifest": "SHA256SUMS",
+      "manifest_sha256": "fb5eb1d800a85846553fdd2840ff6811c201f4827b75bdd7ef5460f49b259454",
+      "summary_file": "result.json",
+      "summary_fields": [
+        "status",
+        "eprint_sha256",
+        "environment.image_id",
+        "environment.lean_version",
+        "started"
+      ],
+      "recorded": {
+        "run": "2026-11-13, N3-GRASSHOPPER audit, grasshopper-env:4.28.0 image, no network",
+        "fresh re-run": "docker build -t grasshopper-env:4.28.0 docker/grasshopper, then run audit.py in that image (Part I, chapter 5, 'Run it'). It is outside math-env by design: the artifact needs Lean 4.28.0."
+      }
+    },
+    {
+      "id": "logs",
+      "kind": "computation",
+      "system": "python",
+      "module": "math_engine.proofs.grasshopper_logs",
+      "args": [],
+      "expect_exit": 0,
+      "expect_stdout": [
+        "\"verdict\": \"main_theorem_rests_on_sorry\""
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "id": "claim-main-proved",
+      "kind": "computation",
+      "system": "python",
+      "module": "math_engine.proofs.grasshopper_logs",
+      "args": [
+        "--claim-main-proved"
+      ],
+      "expect_exit": 1,
+      "expect_stdout": [
+        "claim fails: the original main theorem depends on sorryAx"
+      ],
+      "why": "Assert that the artifact proves its headline theorem: the analysis must refuse it."
+    }
+  ],
+  "toolchain_expected": {},
+  "establishes": [
+    "The recorded audit is present and unaltered, and a fresh reading of its kernel logs reproduces every finding: the helpers are proved from the standard axioms, the main theorem is not, and the audit's attacks were each refused as designed."
+  ],
+  "does_not_establish": [
+    "A fresh kernel execution: this run imports the 2026-11-13 kernel output and re-reads it. Re-running the kernel means the separate grasshopper-env procedure.",
+    "That the artifact's main statement is IMO 2009 Problem 6: that comparison awaits human review.",
+    "Anything about what the AI system contributed to the artifact, or about the paper's claims.",
+    "Permission to publish the artifact or its logs: the licence is unknown, and the logs quote elaborated statements."
+  ],
+  "sources": [
+    {
+      "text": "Lau (2026), arXiv:2605.20120v1, e-print pinned by sha256 5e3dfe1e...",
+      "status": "pinned by hash"
+    },
+    {
+      "text": "N3-GRASSHOPPER-00 and the 2026-11-13 audit run",
+      "status": "project records"
+    }
+  ],
+  "revision": "v1 (2026-11-13): first proof-runner contract for Part I chapter 5; imports the pinned audit run read-only and re-reads its logs."
+}

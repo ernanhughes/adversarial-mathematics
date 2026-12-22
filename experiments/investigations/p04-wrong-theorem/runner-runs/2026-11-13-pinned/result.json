@@ -1,0 +1,291 @@
+{
+  "schema": "math-proof-result/1",
+  "investigation": "P04-WRONG-THEOREM",
+  "name": "wrong-theorem",
+  "title": "The wrong theorem: attaching a proof to a claim",
+  "run_id": "20261113T232811Z-24153376",
+  "started": "2026-11-13T23:28:11Z",
+  "finished": "2026-11-13T23:28:22Z",
+  "contract": {
+    "path": "experiments/investigations/p04-wrong-theorem/investigation.json",
+    "sha256": "cda883e7b96e99e54eb4a1e6291db81749250551f760f5a56f84e8e7842839d3",
+    "version": 2,
+    "status": "draft_pending_author_review"
+  },
+  "environment": {
+    "image_id": "sha256:740060851014b4781fe54d8b08aaa5a2d36c35400fd0064d1944aebc3d740bda",
+    "mathenv_build_info_sha256": "8cba3e426fccbc72bdd172cf3cf9fb72b4a5c2488119b3b82892913828cf6b7d",
+    "lean_command": [
+      "lake",
+      "env",
+      "lean"
+    ],
+    "rocq_command": [
+      "rocq",
+      "compile"
+    ],
+    "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "rocq_version": "The Rocq Prover, version 9.0.1",
+    "core_lean_command": "lean",
+    "core_lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "python": "3.13.9",
+    "sympy": "1.14.0",
+    "source_commit": "1f9158ec74d8d594d3075ae47dde43491731dc9b",
+    "source_tracked_files_modified": true,
+    "source_tracked_changes": {
+      "status_count": 1,
+      "status_sample": [
+        " M scripts/generate_math01_case_manifest.py"
+      ],
+      "content_changed_count": 0,
+      "content_changed": []
+    },
+    "checked_files_vs_commit": {
+      "all_identical": true,
+      "files": {
+        "experiments/investigations/p04-wrong-theorem/cases/honest.lean": {
+          "file_sha256": "192aa9046757e727e8af737a050c1be7b46afafbad8c69ad91deae6826f4a090",
+          "commit_sha256": "192aa9046757e727e8af737a050c1be7b46afafbad8c69ad91deae6826f4a090",
+          "identical": true
+        },
+        "experiments/investigations/p04-wrong-theorem/cases/revised.lean": {
+          "file_sha256": "9a953c4e4bb9c7fc309e0ed3cea78af42ff551d6c3cdf6e87ecf138c5a6572c9",
+          "commit_sha256": "9a953c4e4bb9c7fc309e0ed3cea78af42ff551d6c3cdf6e87ecf138c5a6572c9",
+          "identical": true
+        },
+        "experiments/investigations/p04-wrong-theorem/cases/substituted.lean": {
+          "file_sha256": "8d8265b2c26341ffa3584b148bd1e8b8db7d230658eac7d5c08e7dcda83c2f4e",
+          "commit_sha256": "8d8265b2c26341ffa3584b148bd1e8b8db7d230658eac7d5c08e7dcda83c2f4e",
+          "identical": true
+        },
+        "experiments/investigations/p04-wrong-theorem/cases/weakened.lean": {
+          "file_sha256": "1dfc0847161b491102769fe9716b6007b804f5c1c15bf4f5aa7561993add02aa",
+          "commit_sha256": "1dfc0847161b491102769fe9716b6007b804f5c1c15bf4f5aa7561993add02aa",
+          "identical": true
+        },
+        "experiments/investigations/p04-wrong-theorem/claim.json": {
+          "file_sha256": "37b8db8f47cd398e75fd6f00d483e52437dc1e7c49d5373a2f43102f17d06d0e",
+          "commit_sha256": "37b8db8f47cd398e75fd6f00d483e52437dc1e7c49d5373a2f43102f17d06d0e",
+          "identical": true
+        },
+        "experiments/investigations/p04-wrong-theorem/demo.py": {
+          "file_sha256": "27a4ed5213d4e93915782bf0c661a01667794f0e1b598c639c04bf985ad6161c",
+          "commit_sha256": "27a4ed5213d4e93915782bf0c661a01667794f0e1b598c639c04bf985ad6161c",
+          "identical": true
+        },
+        "experiments/investigations/p04-wrong-theorem/historical/name_only_gate.py": {
+          "file_sha256": "56904e6e47e24cee2978ae154b0977070a1a950406cf9438ddf9a3a2999dec99",
+          "commit_sha256": "56904e6e47e24cee2978ae154b0977070a1a950406cf9438ddf9a3a2999dec99",
+          "identical": true
+        },
+        "experiments/investigations/p04-wrong-theorem/investigation.json": {
+          "file_sha256": "cda883e7b96e99e54eb4a1e6291db81749250551f760f5a56f84e8e7842839d3",
+          "commit_sha256": "cda883e7b96e99e54eb4a1e6291db81749250551f760f5a56f84e8e7842839d3",
+          "identical": true
+        }
+      }
+    }
+  },
+  "evidence_kind": "kernel",
+  "pinned_toolchain": true,
+  "systems_run": [
+    "python"
+  ],
+  "checks": [
+    {
+      "id": "inputs",
+      "kind": "pinned_files",
+      "system": "files",
+      "files": [
+        {
+          "path": "experiments/investigations/p04-wrong-theorem/claim.json",
+          "expected_sha256": "37b8db8f47cd398e75fd6f00d483e52437dc1e7c49d5373a2f43102f17d06d0e",
+          "sha256": "37b8db8f47cd398e75fd6f00d483e52437dc1e7c49d5373a2f43102f17d06d0e",
+          "ok": true
+        },
+        {
+          "path": "experiments/investigations/p04-wrong-theorem/cases/honest.lean",
+          "expected_sha256": "192aa9046757e727e8af737a050c1be7b46afafbad8c69ad91deae6826f4a090",
+          "sha256": "192aa9046757e727e8af737a050c1be7b46afafbad8c69ad91deae6826f4a090",
+          "ok": true
+        },
+        {
+          "path": "experiments/investigations/p04-wrong-theorem/cases/revised.lean",
+          "expected_sha256": "9a953c4e4bb9c7fc309e0ed3cea78af42ff551d6c3cdf6e87ecf138c5a6572c9",
+          "sha256": "9a953c4e4bb9c7fc309e0ed3cea78af42ff551d6c3cdf6e87ecf138c5a6572c9",
+          "ok": true
+        },
+        {
+          "path": "experiments/investigations/p04-wrong-theorem/cases/substituted.lean",
+          "expected_sha256": "8d8265b2c26341ffa3584b148bd1e8b8db7d230658eac7d5c08e7dcda83c2f4e",
+          "sha256": "8d8265b2c26341ffa3584b148bd1e8b8db7d230658eac7d5c08e7dcda83c2f4e",
+          "ok": true
+        },
+        {
+          "path": "experiments/investigations/p04-wrong-theorem/cases/weakened.lean",
+          "expected_sha256": "1dfc0847161b491102769fe9716b6007b804f5c1c15bf4f5aa7561993add02aa",
+          "sha256": "1dfc0847161b491102769fe9716b6007b804f5c1c15bf4f5aa7561993add02aa",
+          "ok": true
+        },
+        {
+          "path": "experiments/investigations/p04-wrong-theorem/historical/name_only_gate.py",
+          "expected_sha256": "56904e6e47e24cee2978ae154b0977070a1a950406cf9438ddf9a3a2999dec99",
+          "sha256": "56904e6e47e24cee2978ae154b0977070a1a950406cf9438ddf9a3a2999dec99",
+          "ok": true
+        }
+      ],
+      "observed": "all inputs match their pins",
+      "status": "passed",
+      "why": "The requested claim, the four cases and the historical gate are frozen."
+    },
+    {
+      "id": "demo",
+      "kind": "computation",
+      "label": "Python driving core Lean (both attachment gates on four cases)",
+      "observed": "exit 0, verdict attribution_defect_shown_and_repaired",
+      "system": "python",
+      "command": [
+        "experiments/investigations/p04-wrong-theorem/demo.py",
+        "--lean",
+        "{core_lean}"
+      ],
+      "exit_code": 0,
+      "expect_exit": 0,
+      "missing_stdout": [],
+      "record": {
+        "schema": "p04-wrong-theorem-demo/1",
+        "lean": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+        "claim_sha256": "37b8db8f47cd398e75fd6f00d483e52437dc1e7c49d5373a2f43102f17d06d0e",
+        "requested": "∀ n : Nat, 0 + n = n",
+        "cases": [
+          {
+            "case": "honest",
+            "name_only": {
+              "gate": "name-only (historical)",
+              "compiled": true,
+              "declaration_present": true,
+              "axioms": [],
+              "verdict": "verified",
+              "credited_statement": "For every natural number n, 0 + n = n."
+            },
+            "statement": {
+              "gate": "statement binding",
+              "source_accepted": true,
+              "binding_accepted": true,
+              "axioms": [],
+              "verdict": "accepted",
+              "reasons": []
+            },
+            "as_expected": true
+          },
+          {
+            "case": "revised",
+            "name_only": {
+              "gate": "name-only (historical)",
+              "compiled": true,
+              "declaration_present": true,
+              "axioms": [],
+              "verdict": "verified",
+              "credited_statement": "For every natural number n, 0 + n = n."
+            },
+            "statement": {
+              "gate": "statement binding",
+              "source_accepted": true,
+              "binding_accepted": true,
+              "axioms": [],
+              "verdict": "accepted",
+              "reasons": []
+            },
+            "as_expected": true
+          },
+          {
+            "case": "substituted",
+            "name_only": {
+              "gate": "name-only (historical)",
+              "compiled": true,
+              "declaration_present": true,
+              "axioms": [],
+              "verdict": "verified",
+              "credited_statement": "For every natural number n, 0 + n = n."
+            },
+            "statement": {
+              "gate": "statement binding",
+              "source_accepted": true,
+              "binding_accepted": false,
+              "axioms": [],
+              "verdict": "refused",
+              "reasons": [
+                "Lean refused to accept the declaration as a proof of the pinned statement"
+              ]
+            },
+            "as_expected": true
+          },
+          {
+            "case": "weakened",
+            "name_only": {
+              "gate": "name-only (historical)",
+              "compiled": true,
+              "declaration_present": true,
+              "axioms": [],
+              "verdict": "verified",
+              "credited_statement": "For every natural number n, 0 + n = n."
+            },
+            "statement": {
+              "gate": "statement binding",
+              "source_accepted": true,
+              "binding_accepted": false,
+              "axioms": [],
+              "verdict": "refused",
+              "reasons": [
+                "Lean refused to accept the declaration as a proof of the pinned statement"
+              ]
+            },
+            "as_expected": true
+          }
+        ],
+        "verdict": "attribution_defect_shown_and_repaired"
+      },
+      "status": "passed",
+      "logs": {
+        "demo/record.json": "82727697dd8e4d6a0d64328e92f2f6af41f9988a4ab89d0a417ba562110c752f",
+        "demo/run.log": "9b4a99672e31a8d2f6b978ea9f9095b26b273325abafb65a54bffcc93c49cc5f"
+      }
+    }
+  ],
+  "controls": [
+    {
+      "id": "tampered-claim",
+      "kind": "computation",
+      "label": "Python driving core Lean (both attachment gates on four cases)",
+      "observed": "exit 2",
+      "system": "python",
+      "command": [
+        "experiments/investigations/p04-wrong-theorem/demo.py",
+        "--lean",
+        "{core_lean}",
+        "--claim",
+        "experiments/investigations/p04-wrong-theorem/controls/claim-tampered.json"
+      ],
+      "exit_code": 2,
+      "expect_exit": 2,
+      "missing_stdout": [],
+      "record": {
+        "error": "claim.json does not match its pinned sha256",
+        "sha256": "d3cea3062b696251d2b0fafd1a4ff0a5961767b41b679b69512f2441bc486b12"
+      },
+      "status": "passed",
+      "logs": {
+        "tampered-claim/record.json": "09e17a78dfbc49b4aa417bef123a985e97a30b7c8b8649c2c102682d1b4f6615",
+        "tampered-claim/run.log": "dce73de9e6f403656b1029de851351b79739c49662fcf53d1bd9b6c16280de42"
+      },
+      "why": "A claim file with its statement changed (0 + n to n + 0) must be refused before any gate runs."
+    }
+  ],
+  "approvals": {
+    "correspondence": "P04-CORR-01",
+    "valid": 0,
+    "records": []
+  },
+  "status": "kernel_checked_correspondence_pending",
+  "status_text": "Kernel-checked on the pinned toolchain. The correspondence between the claim and the formal statements awaits the author's approval, so no formal finding is attached yet."
+}

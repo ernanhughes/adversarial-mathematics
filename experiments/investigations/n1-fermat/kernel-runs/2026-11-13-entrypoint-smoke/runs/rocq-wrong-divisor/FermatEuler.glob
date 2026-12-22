@@ -1,0 +1,25 @@
+DIGEST 64dc15ee223cca3e2e6e7c4c9ce16dbc
+FN1.FermatEuler
+R487:492 Stdlib.ZArith.ZArith <> <> lib
+R494:503 Stdlib.ZArith.Znumtheory <> <> lib
+prf 571:581 <> fifth_value
+R600:602 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R596:598 Stdlib.ZArith.BinInt <> ::Z_scope:x_'+'_x not
+R586:589 Stdlib.ZArith.BinInt <> ::Z_scope:x_'^'_x not
+R595:595 Stdlib.ZArith.BinInt <> ::Z_scope:x_'^'_x not
+R591:593 Stdlib.ZArith.BinInt <> ::Z_scope:x_'^'_x not
+prf 691:709 <> euler_factorization
+R728:730 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R724:726 Stdlib.ZArith.BinInt <> ::Z_scope:x_'+'_x not
+R714:717 Stdlib.ZArith.BinInt <> ::Z_scope:x_'^'_x not
+R723:723 Stdlib.ZArith.BinInt <> ::Z_scope:x_'^'_x not
+R719:721 Stdlib.ZArith.BinInt <> ::Z_scope:x_'^'_x not
+R734:736 Stdlib.ZArith.BinInt <> ::Z_scope:x_'*'_x not
+prf 816:828 <> euler_divisor
+R832:832 Stdlib.ZArith.BinInt <> ::Z_scope:'('_x_'|'_x_')' not
+R836:838 Stdlib.ZArith.BinInt <> ::Z_scope:'('_x_'|'_x_')' not
+R854:854 Stdlib.ZArith.BinInt <> ::Z_scope:'('_x_'|'_x_')' not
+R850:852 Stdlib.ZArith.BinInt <> ::Z_scope:x_'+'_x not
+R840:843 Stdlib.ZArith.BinInt <> ::Z_scope:x_'^'_x not
+R849:849 Stdlib.ZArith.BinInt <> ::Z_scope:x_'^'_x not
+R845:847 Stdlib.ZArith.BinInt <> ::Z_scope:x_'^'_x not

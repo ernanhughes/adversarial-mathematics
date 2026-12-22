@@ -1,0 +1,20 @@
+DIGEST ee6ca53749aab1d31c4b5f2be78821fd
+FN1.Bind_euler_divisor
+R84:89 Stdlib.ZArith.ZArith <> <> lib
+R91:100 Stdlib.ZArith.Znumtheory <> <> lib
+R131:144 N1.FermatEuler <> <> lib
+R228:255 N1.FermatEuler <> euler_divisor thm
+R340:367 N1.FermatEuler <> euler_divisor thm
+def 381:390 <> proof_spec
+R402:402 Stdlib.ZArith.BinInt <> ::Z_scope:'('_x_'|'_x_')' not
+R406:408 Stdlib.ZArith.BinInt <> ::Z_scope:'('_x_'|'_x_')' not
+R424:424 Stdlib.ZArith.BinInt <> ::Z_scope:'('_x_'|'_x_')' not
+R420:422 Stdlib.ZArith.BinInt <> ::Z_scope:x_'+'_x not
+R410:413 Stdlib.ZArith.BinInt <> ::Z_scope:x_'^'_x not
+R419:419 Stdlib.ZArith.BinInt <> ::Z_scope:x_'^'_x not
+R415:417 Stdlib.ZArith.BinInt <> ::Z_scope:x_'^'_x not
+prf 435:444 <> proof_bind
+R448:457 N1.Bind_euler_divisor <> proof_spec def
+R474:501 N1.FermatEuler <> euler_divisor thm
+R474:501 N1.FermatEuler <> euler_divisor thm
+R572:581 N1.Bind_euler_divisor <> proof_bind thm

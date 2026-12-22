@@ -1,0 +1,19 @@
+$ rocq compile -Q . N1 Bind_fifth_value.v
+File "./Bind_fifth_value.v", line 7, characters 0-63:
+Warning: Output directory is unset, using "/out/proof-fermat-approved-2/runs/rocq". Use command line option "-output-directory to set a default directory. [default-output-directory,filesystem,default]
+File "./Bind_fifth_value.v", line 7, characters 0-63:
+Warning: Output directory is unset, using "/out/proof-fermat-approved-2/runs/rocq". Use command line option "-output-directory to set a default directory. [default-output-directory,filesystem,default]
+File "./Bind_fifth_value.v", line 7, characters 0-63:
+Warning: Output directory is unset, using "/out/proof-fermat-approved-2/runs/rocq". Use command line option "-output-directory to set a default directory. [default-output-directory,filesystem,default]
+File "./Bind_fifth_value.v", line 9, characters 0-87:
+Warning: Output directory is unset, using "/out/proof-fermat-approved-2/runs/rocq". Use command line option "-output-directory to set a default directory. [default-output-directory,filesystem,default]
+File "./Bind_fifth_value.v", line 9, characters 0-87:
+Warning: Output directory is unset, using "/out/proof-fermat-approved-2/runs/rocq". Use command line option "-output-directory to set a default directory. [default-output-directory,filesystem,default]
+File "./Bind_fifth_value.v", line 9, characters 0-87:
+Warning: Output directory is unset, using "/out/proof-fermat-approved-2/runs/rocq". Use command line option "-output-directory to set a default directory. [default-output-directory,filesystem,default]
+File "./Bind_fifth_value.v", line 13, characters 0-72:
+Warning: Output directory is unset, using "/out/proof-fermat-approved-2/runs/rocq". Use command line option "-output-directory to set a default directory. [default-output-directory,filesystem,default]
+File "./Bind_fifth_value.v", line 13, characters 0-72:
+Warning: Output directory is unset, using "/out/proof-fermat-approved-2/runs/rocq". Use command line option "-output-directory to set a default directory. [default-output-directory,filesystem,default]
+File "./Bind_fifth_value.v", line 13, characters 0-72:
+Warning: Output directory is unset, using "/out/proof-fermat-approved-2/runs/rocq". Use command line option "-output-directory to set a default directory. [default-output-directory,filesystem,default]

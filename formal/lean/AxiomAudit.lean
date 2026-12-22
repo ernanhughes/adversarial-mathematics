@@ -1,0 +1,5 @@
+import LorentzInterval
+import GammaBridge
+
+#print axioms AdversarialMath.lorentzIntervalInvariantAlgebraic
+#print axioms AdversarialMath.gammaRelationOfDefinition

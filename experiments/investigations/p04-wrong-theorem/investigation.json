@@ -1,0 +1,132 @@
+{
+  "schema": "math-proof-investigation/1",
+  "id": "P04-WRONG-THEOREM",
+  "name": "wrong-theorem",
+  "title": "The wrong theorem: attaching a proof to a claim",
+  "contract_version": 2,
+  "contract_status": "draft_pending_author_review",
+  "evidence_kind": "kernel",
+  "claim": {
+    "id": "P04-C01",
+    "attribution": "this project's own defect, MATH-INV-02D-K (problem E-TYPE-01), found by the adversarial review MATH-INV-02E and repaired in MATH-INV-02F",
+    "source_wording": {
+      "status": "project_record",
+      "note": "The defect was in the historical name-only attachment gate, not in Lean, which correctly checks each declaration's own statement. The gate is kept only as a regression fixture outside src/."
+    },
+    "mathematical_statement": "A kernel can correctly accept a declaration whose statement is not the claim it is credited with, and a gate that attaches evidence by declaration name then reports the wrong claim verified; binding the declaration to an independently pinned statement, checked by the kernel, refuses the substitution and the weakening while accepting a genuine proof with a renamed variable or a different proof.",
+    "reading": [
+      "The requested claim is the pinned statement in claim.json, ∀ n : Nat, 0 + n = n; its sha256 is fixed in the demonstration, so it cannot change unnoticed.",
+      "Four files each declare P04.zero_add_left: honest (the claim, by induction), revised (∀ m, same proposition, different proof), substituted (True), weakened (only n ≤ 10).",
+      "The name-only gate is the historical rule; the statement gate asks Lean to accept the declaration as a proof of the pinned statement and checks its axioms.",
+      "Core Lean is used; Mathlib is not needed."
+    ],
+    "verdict_under_test": "established"
+  },
+  "propositions": [
+    {
+      "id": "P04-P01",
+      "role": "defect",
+      "text": "The name-only gate reports all four files verified, crediting the substituted and weakened files with the requested claim.",
+      "computation": "demo"
+    },
+    {
+      "id": "P04-P02",
+      "role": "repair",
+      "text": "The statement gate accepts the honest and revised files and refuses the substituted and weakened ones.",
+      "computation": "demo"
+    }
+  ],
+  "correspondence": {
+    "id": "P04-CORR-01",
+    "claim_to_formal": "claim.json's Lean statement ∀ n : Nat, 0 + n = n is the English claim 'for every natural number n, 0 + n = n', with Lean's Nat and +.",
+    "summary": "The demonstration's conclusions are about the two gates. The correspondence to approve is that the pinned Lean statement says what the English claim says, and that the four cases are what the contract says they are.",
+    "status": "pending_author_approval",
+    "note": "Approval is recorded only in approvals.json, only by a 'user' or 'human' reviewer. A machine run never approves."
+  },
+  "bridges": [],
+  "checks": [
+    {
+      "id": "inputs",
+      "kind": "pinned_files",
+      "system": "files",
+      "why": "The requested claim, the four cases and the historical gate are frozen.",
+      "files": [
+        {
+          "path": "experiments/investigations/p04-wrong-theorem/claim.json",
+          "sha256": "37b8db8f47cd398e75fd6f00d483e52437dc1e7c49d5373a2f43102f17d06d0e"
+        },
+        {
+          "path": "experiments/investigations/p04-wrong-theorem/cases/honest.lean",
+          "sha256": "192aa9046757e727e8af737a050c1be7b46afafbad8c69ad91deae6826f4a090"
+        },
+        {
+          "path": "experiments/investigations/p04-wrong-theorem/cases/revised.lean",
+          "sha256": "9a953c4e4bb9c7fc309e0ed3cea78af42ff551d6c3cdf6e87ecf138c5a6572c9"
+        },
+        {
+          "path": "experiments/investigations/p04-wrong-theorem/cases/substituted.lean",
+          "sha256": "8d8265b2c26341ffa3584b148bd1e8b8db7d230658eac7d5c08e7dcda83c2f4e"
+        },
+        {
+          "path": "experiments/investigations/p04-wrong-theorem/cases/weakened.lean",
+          "sha256": "1dfc0847161b491102769fe9716b6007b804f5c1c15bf4f5aa7561993add02aa"
+        },
+        {
+          "path": "experiments/investigations/p04-wrong-theorem/historical/name_only_gate.py",
+          "sha256": "56904e6e47e24cee2978ae154b0977070a1a950406cf9438ddf9a3a2999dec99"
+        }
+      ]
+    },
+    {
+      "id": "demo",
+      "kind": "computation",
+      "system": "python",
+      "script": "experiments/investigations/p04-wrong-theorem/demo.py",
+      "args": [
+        "--lean",
+        "{core_lean}"
+      ],
+      "expect_exit": 0,
+      "expect_stdout": [
+        "\"verdict\": \"attribution_defect_shown_and_repaired\""
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "id": "tampered-claim",
+      "kind": "computation",
+      "system": "python",
+      "script": "experiments/investigations/p04-wrong-theorem/demo.py",
+      "args": [
+        "--lean",
+        "{core_lean}",
+        "--claim",
+        "experiments/investigations/p04-wrong-theorem/controls/claim-tampered.json"
+      ],
+      "expect_exit": 2,
+      "expect_stdout": [
+        "does not match its pinned sha256"
+      ],
+      "why": "A claim file with its statement changed (0 + n to n + 0) must be refused before any gate runs."
+    }
+  ],
+  "toolchain_expected": {
+    "core_lean": "4.35.0"
+  },
+  "establishes": [
+    "With Lean 4.35, the historical name-only gate credits a proof of True, and a weakened theorem, with the requested claim; the statement gate refuses both and accepts the two genuine proofs."
+  ],
+  "does_not_establish": [
+    "That the statement gate refuses every possible attack: only the registered cases are tested.",
+    "That the pinned statement says what the English claim means: that is the correspondence, which only a person can approve.",
+    "Anything about MATH-INV-02's own 84 declarations, whose repaired identity check is recorded separately (see the Haraux investigation)."
+  ],
+  "sources": [
+    {
+      "text": "MATH-INV-02D-K, 02E and 02F records, experiments/investigations/math-inv-02/",
+      "status": "project records"
+    }
+  ],
+  "revision": "v2 (2026-11-13): the lightweight contract.json becomes a proof-runner contract; the demonstration gains a --claim option used by the tampered-claim control."
+}

@@ -1,0 +1,43 @@
+{
+  "schema": "p07-simpson-compute/1",
+  "overrides": [],
+  "simpson": {
+    "within": {
+      "men": {
+        "low_arm": "4/7",
+        "high_arm": "8/13",
+        "high_arm_better": true
+      },
+      "women": {
+        "low_arm": "2/5",
+        "high_arm": "4/9",
+        "high_arm_better": true
+      }
+    },
+    "aggregate": {
+      "untreated": "1/2",
+      "treated": "1/2"
+    },
+    "aggregate_pattern": "equal"
+  },
+  "stones": {
+    "within": {
+      "small": {
+        "low_arm": "13/15",
+        "high_arm": "27/29",
+        "high_arm_better": true
+      },
+      "large": {
+        "low_arm": "11/16",
+        "high_arm": "192/263",
+        "high_arm_better": true
+      }
+    },
+    "aggregate": {
+      "B": "289/350",
+      "A": "39/50"
+    },
+    "aggregate_pattern": "reversed"
+  },
+  "verdict": "patterns_as_published"
+}

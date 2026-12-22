@@ -1,0 +1,13 @@
+the proof:            accepted
+
+controls must be rejected, at the line that was changed:
+  wrong-divisor 643  right place: True  line 2: proposition is false: 2 ** (2 ** 5) + 1 == 643 * 6700417
+  wrong-cofactor     right place: True  line 2: proposition is false: 2 ** (2 ** 5) + 1 == 641 * 6700419
+  wrong-index n=4    right place: True  line 2: proposition is false: 2 ** (2 ** 4) + 1 == 641 * 6700417
+
+a control that reassures falsely (the checker is misspelt, so it crashes):
+  expecting failure only:       ('passed', "crashed: NameError: name 'chekc_impl' is not defined")
+  expecting 'proposition is false': ('FAILED', "crashed: NameError: name 'chekc_impl' is not defined")
+
+and the real checker under the strict control:
+   ('passed', 'line 2: proposition is false: 2 ** (2 ** 5) + 1 == 643 * 6700417')

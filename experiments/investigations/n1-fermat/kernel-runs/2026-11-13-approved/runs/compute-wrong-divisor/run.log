@@ -1,0 +1,34 @@
+$ /opt/venv/bin/python3 -m math_engine.proofs.fermat_compute --divisor 643 --cofactor 6679575
+{
+  "schema": "n1-fermat-compute/1",
+  "sympy": "1.14.0",
+  "python": "3.13.9",
+  "values": {
+    "0": 3,
+    "1": 5,
+    "2": 17,
+    "3": 257,
+    "4": 65537,
+    "5": 4294967297
+  },
+  "first_five_prime": {
+    "0": true,
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true
+  },
+  "f5": 4294967297,
+  "divisor": 643,
+  "cofactor": 6679575,
+  "remainder": 572,
+  "product_matches": false,
+  "nontrivial": true,
+  "sympy_factorint": {
+    "641": 1,
+    "6700417": 1
+  },
+  "cofactor_prime": false,
+  "verdict": "not_established",
+  "message": "643 does not divide 2^(2^5) + 1 (remainder 572)"
+}

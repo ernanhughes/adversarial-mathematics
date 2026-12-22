@@ -1,0 +1,19 @@
+$ rocq compile -Q . N1 Bind_euler_factorization.v
+File "./Bind_euler_factorization.v", line 7, characters 0-79:
+Warning: Output directory is unset, using "/out/proof-fermat-clean/runs/rocq". Use command line option "-output-directory to set a default directory. [default-output-directory,filesystem,default]
+File "./Bind_euler_factorization.v", line 7, characters 0-79:
+Warning: Output directory is unset, using "/out/proof-fermat-clean/runs/rocq". Use command line option "-output-directory to set a default directory. [default-output-directory,filesystem,default]
+File "./Bind_euler_factorization.v", line 7, characters 0-79:
+Warning: Output directory is unset, using "/out/proof-fermat-clean/runs/rocq". Use command line option "-output-directory to set a default directory. [default-output-directory,filesystem,default]
+File "./Bind_euler_factorization.v", line 9, characters 0-103:
+Warning: Output directory is unset, using "/out/proof-fermat-clean/runs/rocq". Use command line option "-output-directory to set a default directory. [default-output-directory,filesystem,default]
+File "./Bind_euler_factorization.v", line 9, characters 0-103:
+Warning: Output directory is unset, using "/out/proof-fermat-clean/runs/rocq". Use command line option "-output-directory to set a default directory. [default-output-directory,filesystem,default]
+File "./Bind_euler_factorization.v", line 9, characters 0-103:
+Warning: Output directory is unset, using "/out/proof-fermat-clean/runs/rocq". Use command line option "-output-directory to set a default directory. [default-output-directory,filesystem,default]
+File "./Bind_euler_factorization.v", line 13, characters 0-80:
+Warning: Output directory is unset, using "/out/proof-fermat-clean/runs/rocq". Use command line option "-output-directory to set a default directory. [default-output-directory,filesystem,default]
+File "./Bind_euler_factorization.v", line 13, characters 0-80:
+Warning: Output directory is unset, using "/out/proof-fermat-clean/runs/rocq". Use command line option "-output-directory to set a default directory. [default-output-directory,filesystem,default]
+File "./Bind_euler_factorization.v", line 13, characters 0-80:
+Warning: Output directory is unset, using "/out/proof-fermat-clean/runs/rocq". Use command line option "-output-directory to set a default directory. [default-output-directory,filesystem,default]

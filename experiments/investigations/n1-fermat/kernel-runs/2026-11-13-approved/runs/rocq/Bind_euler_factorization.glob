@@ -1,0 +1,19 @@
+DIGEST d6def5a94cc04cf0eb0331e10522f659
+FN1.Bind_euler_factorization
+R84:89 Stdlib.ZArith.ZArith <> <> lib
+R91:100 Stdlib.ZArith.Znumtheory <> <> lib
+R131:144 N1.FermatEuler <> <> lib
+R234:267 N1.FermatEuler <> euler_factorization thm
+R358:391 N1.FermatEuler <> euler_factorization thm
+def 405:414 <> proof_spec
+R441:443 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R437:439 Stdlib.ZArith.BinInt <> ::Z_scope:x_'+'_x not
+R427:430 Stdlib.ZArith.BinInt <> ::Z_scope:x_'^'_x not
+R436:436 Stdlib.ZArith.BinInt <> ::Z_scope:x_'^'_x not
+R432:434 Stdlib.ZArith.BinInt <> ::Z_scope:x_'^'_x not
+R447:449 Stdlib.ZArith.BinInt <> ::Z_scope:x_'*'_x not
+prf 467:476 <> proof_bind
+R480:489 N1.Bind_euler_factorization <> proof_spec def
+R506:539 N1.FermatEuler <> euler_factorization thm
+R506:539 N1.FermatEuler <> euler_factorization thm
+R616:625 N1.Bind_euler_factorization <> proof_bind thm

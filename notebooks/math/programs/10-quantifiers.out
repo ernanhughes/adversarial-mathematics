@@ -1,0 +1,19 @@
+Convenient inputs (each one degenerate):
+  t=   0 x=    5 v= 1/2  residual 0   (t = 0)
+  t=   3 x=    7 v=   0  residual 0   (v = 0)
+  t=   2 x= -1/2 v= 1/2  residual 0   (x = -vt/2)
+
+A grid of ordinary inputs, t, x in -3..3 and v in {1/4, 1/2, 3/4}:
+  21 of 147 pass; 126 fail
+
+The residual is -v t (2x + v t): it vanishes only on a thin set.
+  identity holds at every grid point: True
+
+Witness t=1, x=0, v=1/2: residual -1/4. One point refutes 'for all'.
+
+Pythagoras with the right angle deleted, A=(0,0) B=(1,0) C=(1,1):
+  d2(B,C) = 1, d2(A,B) + d2(A,C) = 3, residual -2
+
+Order of quantifiers, over the integers:
+  forall x exists y, y > x: for each x, y = x + 1 works, e.g. x=-5: y=-4, x=0: y=1, x=7: y=8
+  exists y forall x, y > x: every candidate y fails at x = y, e.g. y=0: x=0 gives 0 > 0 False, y=1000000: x=1000000 gives 1000000 > 1000000 False

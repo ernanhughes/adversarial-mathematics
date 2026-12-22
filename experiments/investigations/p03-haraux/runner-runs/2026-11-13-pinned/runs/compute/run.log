@@ -1,0 +1,25 @@
+$ /opt/venv/bin/python3 -m math_engine.proofs.haraux_compute --v 3/5
+{
+  "schema": "p03-haraux-compute/1",
+  "v_over_c": "3/5",
+  "T1": {
+    "value": "5/8",
+    "from": "E (S-time 0)",
+    "to": "B"
+  },
+  "T2": {
+    "value": "1",
+    "from": "M's event on slice s* (S-time -3/8)",
+    "to": "B"
+  },
+  "T2_equals_D_over_c": true,
+  "start_events_differ_by": "3/8",
+  "E_and_A_simultaneous_in_M_frame": false,
+  "separation_on_slice": {
+    "t' = 0 (emission)": "5/4",
+    "t' = t'_A (M's clock reset at A)": "1/2",
+    "t' = s* (the one slice giving alpha*D)": "4/5"
+  },
+  "alpha_D": "4/5",
+  "verdict": "different_start_events"
+}

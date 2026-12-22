@@ -1,0 +1,2 @@
+SimpsonParadox.simpson_combined_equal
+     : Qeq (Qmake (Z.add (Zpos (xO (xO xH))) (Zpos (xO xH))) (Pos.add (xI (xI xH)) (xI (xO xH)))) (Qmake (Z.add (Zpos (xO (xO (xO xH)))) (Zpos (xO (xO (xI xH))))) (Pos.add (xI (xO (xI xH))) (xI (xI (xO (xI xH))))))

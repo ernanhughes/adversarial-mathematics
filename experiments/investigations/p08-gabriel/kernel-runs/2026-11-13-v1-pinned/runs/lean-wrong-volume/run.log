@@ -1,0 +1,69 @@
+$ lake env lean /out/proof-gabriel/runs/lean-wrong-volume/GabrielHorn.lean
+/out/proof-gabriel/runs/lean-wrong-volume/GabrielHorn.lean:33:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/out/proof-gabriel/runs/lean-wrong-volume/GabrielHorn.lean:36:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/out/proof-gabriel/runs/lean-wrong-volume/GabrielHorn.lean:33:6: warning: Unused tactic linter: `(
+  rw [show (-2 : ℝ) = ((-2 : ℤ) : ℝ) by norm_num, Real.rpow_intCast]
+  rw [zpow_neg, inv_pow]
+  norm_num)` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/out/proof-gabriel/runs/lean-wrong-volume/GabrielHorn.lean:36:6: warning: Unused tactic linter: `simp [Real.rpow_neg_ofNat, inv_pow]` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/out/proof-gabriel/runs/lean-wrong-volume/GabrielHorn.lean:51:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/out/proof-gabriel/runs/lean-wrong-volume/GabrielHorn.lean:51:6: warning: Unused tactic linter: `exact Integrable.const_mul h Real.pi` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/out/proof-gabriel/runs/lean-wrong-volume/GabrielHorn.lean:55:59: error: unsolved goals
+h : ∫ (t : ℝ) in Ioi 1, t ^ (-2) = -1 ^ (-2 + 1) / (-2 + 1)
+⊢ False
+/out/proof-gabriel/runs/lean-wrong-volume/GabrielHorn.lean:72:29: warning: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/out/proof-gabriel/runs/lean-wrong-volume/GabrielHorn.lean:89:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/out/proof-gabriel/runs/lean-wrong-volume/GabrielHorn.lean:90:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/out/proof-gabriel/runs/lean-wrong-volume/GabrielHorn.lean:89:6: warning: Unused tactic linter: `(beta_reduce; ring)` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/out/proof-gabriel/runs/lean-wrong-volume/GabrielHorn.lean:90:6: warning: Unused tactic linter: `(simp only [inv_one]; ring)` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/out/proof-gabriel/runs/lean-wrong-volume/GabrielHorn.lean:96:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/out/proof-gabriel/runs/lean-wrong-volume/GabrielHorn.lean:96:6: warning: Unused tactic linter: `(rw [deriv_inv]; ring)` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/out/proof-gabriel/runs/lean-wrong-volume/GabrielHorn.lean:121:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/out/proof-gabriel/runs/lean-wrong-volume/GabrielHorn.lean:121:8: warning: Unused tactic linter: `(
+  rw [show (1 : ℝ) = Real.sqrt 1 by simp]
+  exact Real.sqrt_le_sqrt (by linarith))` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/out/proof-gabriel/runs/lean-wrong-volume/GabrielHorn.lean:135:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/out/proof-gabriel/runs/lean-wrong-volume/GabrielHorn.lean:136:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/out/proof-gabriel/runs/lean-wrong-volume/GabrielHorn.lean:135:8: warning: Unused tactic linter: `exact Tendsto.const_mul_atTop hpos Real.tendsto_log_atTop` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/out/proof-gabriel/runs/lean-wrong-volume/GabrielHorn.lean:136:8: warning: Unused tactic linter: `exact Tendsto.const_mul_atTop' hpos Real.tendsto_log_atTop` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`

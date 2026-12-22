@@ -1,0 +1,15 @@
+DIGEST 80495b5eb177bfaaf5bd43018c232f5c
+FP7.Bind_simpson_women
+R84:89 Stdlib.QArith.QArith <> <> lib
+R120:136 P7.SimpsonParadox <> <> lib
+R220:250 P7.SimpsonParadox <> simpson_women thm
+R335:365 P7.SimpsonParadox <> simpson_women thm
+def 379:388 <> proof_spec
+R405:407 Stdlib.QArith.QArith_base <> ::Q_scope:x_'<'_x not
+R401:403 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R410:412 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+prf 425:434 <> proof_bind
+R438:447 P7.Bind_simpson_women <> proof_spec def
+R464:494 P7.SimpsonParadox <> simpson_women thm
+R464:494 P7.SimpsonParadox <> simpson_women thm
+R565:574 P7.Bind_simpson_women <> proof_bind thm

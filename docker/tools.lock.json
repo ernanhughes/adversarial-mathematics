@@ -1,0 +1,74 @@
+{
+  "schema": "math-env-tools/1",
+  "image": "math-env",
+  "purpose": "One redistributable environment for every executable process in the Math book. Build it once, then re-check any chapter inside it.",
+  "base": {
+    "image": "rocq/rocq-prover:9.0.1",
+    "digest": "sha256:3ed9c46fa02e9fd7748a959abebb11b36f8818d10738dcc93edc67354c313ce2",
+    "os": "Debian 12 (bookworm) slim, from rocq/base",
+    "user": "rocq (uid 1000)",
+    "provenance": "Digest recorded in Chapter 12 for the 2026-11-09 Rocq reproduction."
+  },
+  "tools": {
+    "python": {
+      "version": "3.13",
+      "manager": "uv",
+      "uv_version": "0.9.8",
+      "lock": "uv.lock",
+      "provenance": "CI pins Python 3.13 and runs uv sync --all-groups --locked; uv 0.9.8 is the MATH-AP-00 image pin."
+    },
+    "lean": {
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "mathlib_rev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "installer": "elan",
+      "provenance": "formal/lean/lean-toolchain and formal/lean/lake-manifest.json."
+    },
+    "rocq": {
+      "version": "9.0.1",
+      "provenance": "Inherited from the base image; matches the accepted R2 Rocq lane."
+    },
+    "isabelle": {
+      "release": "Isabelle2026",
+      "source_image": "makarius/isabelle",
+      "digest": "sha256:d6e7b8995f30a7e33172b750a1db9f5d46d39d8dcd59303c2390df4fdd5dae93",
+      "on_path_by_default": false,
+      "provenance": "Digest recorded in MATH-AP-00 (makarius/isabelle:latest reporting Isabelle2026) and used in Chapter 13."
+    },
+    "sagemath": {
+      "version": "10.9",
+      "channel": "conda-forge",
+      "python": "3.13",
+      "on_path_by_default": false,
+      "provenance": "Chapter 14 ran sagemath/sagemath:10.9 (sha256:e068670ae5863b54b2550e72437ec637b0283acb0dc712c8584c124dbf44e667). This image installs the same Sage version from conda-forge, which is a different build of it."
+    }
+  },
+  "p8_external": {
+    "lean_toolchain": "leanprover/lean4:v4.34.1",
+    "oai_repository": "https://github.com/mathcommunity/oai-math-revised",
+    "oai_commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+    "comparator_repository": "https://github.com/leanprover/comparator",
+    "comparator_commit": "ca04cfc72b550331658ec314bf47685281bfd4bf",
+    "lean4export_repository": "https://github.com/leanprover/lean4export",
+    "lean4export_commit": "076e8e57707e813375e8f9da8bf989799ace9680",
+    "lean4export_tag": "v4.34.0",
+    "landrun_module": "github.com/zouuup/landrun/cmd/landrun",
+    "landrun_version": "0.1.17",
+    "go_builder_image": "golang:1.24-bookworm",
+    "provenance": "experiments/external/oai-cannon/p8.plan.json and docs/methodology/reproducibility.md.",
+    "lean4export_build_toolchain": "leanprover/lean4:v4.34.1",
+    "lean4export_build_note": "lean4export reads .olean files and must be compiled by the same Lean as the project it exports. Built with v4.34.1 (its repository names v4.34.0); a v4.34.0 build fails with 'incompatible header' (math-env run, 2026-11-12). The P8 evidence record does not state which toolchain built it originally."
+  },
+  "alphaproof_code": {
+    "included": [
+      "leanprover/comparator (the checker AlphaProof Code's gatekeeper uses; here it serves P8 only)"
+    ],
+    "not_included": [
+      "AlphaProof Code agents and models: not publicly released",
+      "AlphaProof Code Lean developments: external research, not part of this book's evidence"
+    ]
+  },
+  "model_proposers": {
+    "included": "the project's own proposer code (src/math_engine/ap, ap02, ap03)",
+    "credentials": "never baked into the image; pass them at run time with docker run -e if you choose to run a proposer"
+  }
+}

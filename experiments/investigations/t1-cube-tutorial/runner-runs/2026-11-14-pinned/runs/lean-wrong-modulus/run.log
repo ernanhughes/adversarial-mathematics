@@ -1,0 +1,5 @@
+$ lake env lean /out/proof-cube-tutorial/runs/lean-wrong-modulus/CubeTutorial.lean
+/out/proof-cube-tutorial/runs/lean-wrong-modulus/CubeTutorial.lean:22:2: error: Expected type must not contain free variables
+  ∀ (r : Nat), r < 6 → (n % 12) ^ 3 % 12 = n % 12
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables

@@ -1,0 +1,498 @@
+{
+  "schema": "p06-heawood-fig18/1",
+  "source": {
+    "text": "P. J. Heawood, 'Map-colour theorem', Quarterly Journal of Pure and Applied Mathematics 24 (1890), 332-338, plate, Fig. 18; discussed on p. 338.",
+    "scan": "https://images.sub.uni-goettingen.de/iiif/image/gdz:PPN600494829_0024:00000405/full/full/0/default.jpg",
+    "figure_crop": "https://images.sub.uni-goettingen.de/iiif/image/gdz:PPN600494829_0024:00000405/pct:72,33,28,36/1100,/0/default.jpg"
+  },
+  "transcribed_by": "Claude (an AI), 2026-11-13, from the GDZ scan read in 9%-by-13% tiles; independent human check outstanding",
+  "colours": {
+    "r": "red",
+    "b": "blue",
+    "y": "yellow",
+    "g": "green"
+  },
+  "regions": [
+    {
+      "id": "Gout",
+      "printed": "g",
+      "where": "outer ring, top, upper left and upper right (printed g at the top)"
+    },
+    {
+      "id": "Bout",
+      "printed": "b",
+      "where": "outer ring, left (printed b)"
+    },
+    {
+      "id": "Yout",
+      "printed": "y",
+      "where": "outer ring, bottom and lower right (printed y)"
+    },
+    {
+      "id": "Y1",
+      "printed": "y",
+      "where": "large region top right (y)"
+    },
+    {
+      "id": "B1",
+      "printed": "b",
+      "where": "top left (b)"
+    },
+    {
+      "id": "R1",
+      "printed": "r",
+      "where": "small, top middle (r)"
+    },
+    {
+      "id": "G1",
+      "printed": "g",
+      "where": "upper left (g)"
+    },
+    {
+      "id": "Y2",
+      "printed": "y",
+      "where": "small, centre top (y)"
+    },
+    {
+      "id": "G2",
+      "printed": "g",
+      "where": "right of Y2, below Y1 (g)"
+    },
+    {
+      "id": "R2",
+      "printed": "r",
+      "where": "left (r)"
+    },
+    {
+      "id": "B2",
+      "printed": "b",
+      "where": "centre left (b)"
+    },
+    {
+      "id": "R3",
+      "printed": "r",
+      "where": "centre, above the unlettered region (r): Heawood's 1",
+      "heawood_number": 1
+    },
+    {
+      "id": "B3",
+      "printed": "b",
+      "where": "right, upper (b): Heawood's 2",
+      "heawood_number": 2
+    },
+    {
+      "id": "Y3",
+      "printed": "y",
+      "where": "left of the unlettered region (y): Heawood's 5",
+      "heawood_number": 5
+    },
+    {
+      "id": "X",
+      "printed": null,
+      "where": "the unlettered region, touched by five others: the region to be coloured"
+    },
+    {
+      "id": "R4",
+      "printed": "r",
+      "where": "right, lower (r): Heawood's 3",
+      "heawood_number": 3
+    },
+    {
+      "id": "G3",
+      "printed": "g",
+      "where": "below the unlettered region (g): Heawood's 4",
+      "heawood_number": 4
+    },
+    {
+      "id": "B4",
+      "printed": "b",
+      "where": "lower right (b)"
+    },
+    {
+      "id": "G4",
+      "printed": "g",
+      "where": "lower right edge (g)"
+    },
+    {
+      "id": "Y4",
+      "printed": "y",
+      "where": "lower left (y)"
+    },
+    {
+      "id": "R5",
+      "printed": "r",
+      "where": "lower centre (r)"
+    },
+    {
+      "id": "G5",
+      "printed": "g",
+      "where": "lower centre (g)"
+    },
+    {
+      "id": "Y5",
+      "printed": "y",
+      "where": "lower centre right (y)"
+    },
+    {
+      "id": "R6",
+      "printed": "r",
+      "where": "bottom left (r)"
+    },
+    {
+      "id": "B5",
+      "printed": "b",
+      "where": "bottom right (b)"
+    }
+  ],
+  "adjacent": [
+    {
+      "a": "B1",
+      "b": "Gout",
+      "reading": "certain"
+    },
+    {
+      "a": "B1",
+      "b": "Y1",
+      "reading": "certain"
+    },
+    {
+      "a": "B1",
+      "b": "R1",
+      "reading": "certain"
+    },
+    {
+      "a": "B1",
+      "b": "G1",
+      "reading": "certain"
+    },
+    {
+      "a": "B1",
+      "b": "R2",
+      "reading": "certain"
+    },
+    {
+      "a": "R2",
+      "b": "Gout",
+      "reading": "certain"
+    },
+    {
+      "a": "G1",
+      "b": "R2",
+      "reading": "certain"
+    },
+    {
+      "a": "G1",
+      "b": "B2",
+      "reading": "certain"
+    },
+    {
+      "a": "G1",
+      "b": "Y2",
+      "reading": "certain"
+    },
+    {
+      "a": "G1",
+      "b": "R1",
+      "reading": "certain"
+    },
+    {
+      "a": "R1",
+      "b": "Y2",
+      "reading": "certain"
+    },
+    {
+      "a": "R1",
+      "b": "G2",
+      "reading": "certain"
+    },
+    {
+      "a": "R1",
+      "b": "Y1",
+      "reading": "certain"
+    },
+    {
+      "a": "Y2",
+      "b": "G2",
+      "reading": "certain"
+    },
+    {
+      "a": "Y2",
+      "b": "R3",
+      "reading": "certain"
+    },
+    {
+      "a": "Y2",
+      "b": "B2",
+      "reading": "certain"
+    },
+    {
+      "a": "G2",
+      "b": "Y1",
+      "reading": "certain"
+    },
+    {
+      "a": "G2",
+      "b": "B3",
+      "reading": "certain"
+    },
+    {
+      "a": "G2",
+      "b": "R3",
+      "reading": "certain"
+    },
+    {
+      "a": "R3",
+      "b": "B3",
+      "reading": "certain"
+    },
+    {
+      "a": "B3",
+      "b": "Y1",
+      "reading": "certain"
+    },
+    {
+      "a": "R3",
+      "b": "X",
+      "reading": "certain"
+    },
+    {
+      "a": "X",
+      "b": "B3",
+      "reading": "certain"
+    },
+    {
+      "a": "X",
+      "b": "R4",
+      "reading": "certain"
+    },
+    {
+      "a": "X",
+      "b": "G3",
+      "reading": "certain"
+    },
+    {
+      "a": "X",
+      "b": "Y3",
+      "reading": "certain"
+    },
+    {
+      "a": "B3",
+      "b": "R4",
+      "reading": "certain"
+    },
+    {
+      "a": "B3",
+      "b": "Yout",
+      "reading": "certain"
+    },
+    {
+      "a": "R4",
+      "b": "Yout",
+      "reading": "certain"
+    },
+    {
+      "a": "R4",
+      "b": "G3",
+      "reading": "certain"
+    },
+    {
+      "a": "R4",
+      "b": "B4",
+      "reading": "certain"
+    },
+    {
+      "a": "R4",
+      "b": "G4",
+      "reading": "certain"
+    },
+    {
+      "a": "G3",
+      "b": "B4",
+      "reading": "certain"
+    },
+    {
+      "a": "G3",
+      "b": "R5",
+      "reading": "certain"
+    },
+    {
+      "a": "G3",
+      "b": "Y4",
+      "reading": "certain"
+    },
+    {
+      "a": "B4",
+      "b": "R5",
+      "reading": "certain"
+    },
+    {
+      "a": "B4",
+      "b": "G4",
+      "reading": "certain"
+    },
+    {
+      "a": "B4",
+      "b": "Y5",
+      "reading": "certain"
+    },
+    {
+      "a": "G4",
+      "b": "Y5",
+      "reading": "certain"
+    },
+    {
+      "a": "R5",
+      "b": "Y5",
+      "reading": "certain"
+    },
+    {
+      "a": "R5",
+      "b": "G5",
+      "reading": "certain"
+    },
+    {
+      "a": "G5",
+      "b": "Y5",
+      "reading": "certain"
+    },
+    {
+      "a": "G5",
+      "b": "B5",
+      "reading": "certain"
+    },
+    {
+      "a": "Y5",
+      "b": "B5",
+      "reading": "certain"
+    },
+    {
+      "a": "G4",
+      "b": "B5",
+      "reading": "certain"
+    },
+    {
+      "a": "R6",
+      "b": "G5",
+      "reading": "certain"
+    },
+    {
+      "a": "R6",
+      "b": "Y4",
+      "reading": "certain"
+    },
+    {
+      "a": "R6",
+      "b": "B5",
+      "reading": "certain"
+    },
+    {
+      "a": "R6",
+      "b": "Bout",
+      "reading": "certain"
+    },
+    {
+      "a": "R6",
+      "b": "Yout",
+      "reading": "certain"
+    },
+    {
+      "a": "Y4",
+      "b": "R5",
+      "reading": "certain"
+    },
+    {
+      "a": "Y4",
+      "b": "G5",
+      "reading": "certain"
+    },
+    {
+      "a": "Y4",
+      "b": "Bout",
+      "reading": "certain"
+    },
+    {
+      "a": "B5",
+      "b": "Yout",
+      "reading": "certain"
+    },
+    {
+      "a": "Bout",
+      "b": "Yout",
+      "reading": "certain"
+    },
+    {
+      "a": "Bout",
+      "b": "Gout",
+      "reading": "certain"
+    },
+    {
+      "a": "Bout",
+      "b": "Y3",
+      "reading": "certain"
+    },
+    {
+      "a": "Bout",
+      "b": "G3",
+      "reading": "certain"
+    },
+    {
+      "a": "Y3",
+      "b": "R2",
+      "reading": "certain"
+    },
+    {
+      "a": "Y3",
+      "b": "B2",
+      "reading": "certain"
+    },
+    {
+      "a": "Y3",
+      "b": "R3",
+      "reading": "certain"
+    },
+    {
+      "a": "Y3",
+      "b": "Gout",
+      "reading": "certain"
+    },
+    {
+      "a": "Y3",
+      "b": "G3",
+      "reading": "certain"
+    },
+    {
+      "a": "B2",
+      "b": "R2",
+      "reading": "certain"
+    },
+    {
+      "a": "B2",
+      "b": "R3",
+      "reading": "certain"
+    },
+    {
+      "a": "Y1",
+      "b": "Gout",
+      "reading": "certain"
+    },
+    {
+      "a": "G4",
+      "b": "Yout",
+      "reading": "certain"
+    },
+    {
+      "a": "Gout",
+      "b": "Yout",
+      "reading": "certain"
+    },
+    {
+      "a": "B3",
+      "b": "Gout",
+      "reading": "certain"
+    }
+  ],
+  "notes": [
+    "B3-Gout was first read as uncertain; a 4% crop of the notch shows a boundary segment of real length between B3 and the outer green ring before the outer yellow begins.",
+    "With all 69 boundaries the map's adjacency graph has 3n-6 = 69 edges for n = 25 regions, the maximum for a planar map: every meeting point is a meeting of three regions, as in Heawood's drawing."
+  ]
+}

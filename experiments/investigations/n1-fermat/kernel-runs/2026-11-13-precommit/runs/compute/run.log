@@ -1,0 +1,33 @@
+$ /opt/venv/bin/python3 -m math_engine.proofs.fermat_compute --divisor 641 --cofactor 6700417
+{
+  "schema": "n1-fermat-compute/1",
+  "sympy": "1.14.0",
+  "python": "3.13.9",
+  "values": {
+    "0": 3,
+    "1": 5,
+    "2": 17,
+    "3": 257,
+    "4": 65537,
+    "5": 4294967297
+  },
+  "first_five_prime": {
+    "0": true,
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true
+  },
+  "f5": 4294967297,
+  "divisor": 641,
+  "cofactor": 6700417,
+  "remainder": 0,
+  "product_matches": true,
+  "nontrivial": true,
+  "sympy_factorint": {
+    "641": 1,
+    "6700417": 1
+  },
+  "cofactor_prime": true,
+  "verdict": "refuted"
+}

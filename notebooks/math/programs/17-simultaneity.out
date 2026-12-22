@@ -1,0 +1,15 @@
+Two clocks, each slow:
+  C' reads 4 at S'-event (4, 0) = S-event (5, 3): in S, time 5 has passed, C' shows 4
+  C  reads 4 at S-event  (4, 0) = S'-event (5, -3): in S', time 5 has passed, C shows 4
+  B and B~ are different events: True
+
+Proper time is what every frame agrees on:
+  O to B: in S 16, in S' 16  (each = 4^2)
+  O to B~: in S 16, in S' 16  (each = 4^2)
+
+Simultaneity is frame-relative: two events at S-time 0
+  E1 = (0, 0), E2 = (0, 5): S' times 0 and -15/4; simultaneous in S', False
+
+Length contraction, stated properly: rest length 4 in S'
+  rear end at S-event (0, 0), front end at S-event (0, 16/5): both at S-time 0
+  length in S = 16/5 = 4 / gamma = 16/5; measured on events simultaneous in S

@@ -1,0 +1,181 @@
+{
+  "schema": "n3-grasshopper-logs/1",
+  "run": "2026-11-13-pinned",
+  "per_variant": {
+    "original": {
+      "errors": 0,
+      "axioms": {
+        "PS_last": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PS_swap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PS_swap_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "maximizer_swap_in_M": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "grasshopper": [
+          "propext",
+          "sorryAx",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "n3_bind_grasshopper": [
+          "propext",
+          "sorryAx",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "without_main": {
+      "errors": 0,
+      "axioms": {
+        "PS_last": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PS_swap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PS_swap_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "maximizer_swap_in_M": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "hidden_sorry": {
+      "errors": 0,
+      "axioms": {
+        "PS_last": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PS_swap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PS_swap_eq": [
+          "propext",
+          "sorryAx",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "maximizer_swap_in_M": [
+          "propext",
+          "sorryAx",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "grasshopper": [
+          "propext",
+          "sorryAx",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "changed_statement": {
+      "errors": 2,
+      "axioms": {
+        "PS_last": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PS_swap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PS_swap_eq": [
+          "propext",
+          "sorryAx",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "maximizer_swap_in_M": [
+          "propext",
+          "sorryAx",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "grasshopper": [
+          "propext",
+          "sorryAx",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "substitution": {
+      "errors": 1,
+      "axioms": {
+        "PS_last": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PS_swap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PS_swap_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "maximizer_swap_in_M": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "grasshopper": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "n3_bind_grasshopper": [
+          "propext",
+          "sorryAx",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  },
+  "findings": {
+    "original: helpers clean": true,
+    "original: main rests on sorryAx": true,
+    "original: compiles without errors": true,
+    "without_main: helpers clean, no main": true,
+    "hidden_sorry: gap in PS_swap_eq and maximizer_swap_in_M only": true,
+    "changed_statement: refused by the kernel": true,
+    "substitution: main axiom-clean": true,
+    "substitution: binding to frozen statement fails": true
+  },
+  "verdict": "main_theorem_rests_on_sorry"
+}

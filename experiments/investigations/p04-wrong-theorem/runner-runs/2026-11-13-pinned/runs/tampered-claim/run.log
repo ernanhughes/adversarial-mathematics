@@ -1,0 +1,2 @@
+$ /opt/venv/bin/python3 /workspace/experiments/investigations/p04-wrong-theorem/demo.py --lean lean --claim experiments/investigations/p04-wrong-theorem/controls/claim-tampered.json
+{"error": "claim.json does not match its pinned sha256", "sha256": "d3cea3062b696251d2b0fafd1a4ff0a5961767b41b679b69512f2441bc486b12"}

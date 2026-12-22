@@ -1,0 +1,15 @@
+DIGEST a993a7204816b68008bbdda8d534d333
+FP7.Bind_stones_large
+R84:89 Stdlib.QArith.QArith <> <> lib
+R120:136 P7.SimpsonParadox <> <> lib
+R219:248 P7.SimpsonParadox <> stones_large thm
+R332:361 P7.SimpsonParadox <> stones_large thm
+def 375:384 <> proof_spec
+R403:405 Stdlib.QArith.QArith_base <> ::Q_scope:x_'<'_x not
+R398:400 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R409:411 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+prf 425:434 <> proof_bind
+R438:447 P7.Bind_stones_large <> proof_spec def
+R464:493 P7.SimpsonParadox <> stones_large thm
+R464:493 P7.SimpsonParadox <> stones_large thm
+R563:572 P7.Bind_stones_large <> proof_bind thm

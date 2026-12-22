@@ -1,0 +1,41 @@
+DIGEST df4e0acd600a48a1666be6373d2cfd01
+FN1.FermatEuler
+R487:492 Stdlib.ZArith.ZArith <> <> lib
+R494:503 Stdlib.ZArith.Znumtheory <> <> lib
+prf 571:581 <> fifth_value
+R600:602 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R596:598 Stdlib.ZArith.BinInt <> ::Z_scope:x_'+'_x not
+R586:589 Stdlib.ZArith.BinInt <> ::Z_scope:x_'^'_x not
+R595:595 Stdlib.ZArith.BinInt <> ::Z_scope:x_'^'_x not
+R591:593 Stdlib.ZArith.BinInt <> ::Z_scope:x_'^'_x not
+prf 691:709 <> euler_factorization
+R728:730 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R724:726 Stdlib.ZArith.BinInt <> ::Z_scope:x_'+'_x not
+R714:717 Stdlib.ZArith.BinInt <> ::Z_scope:x_'^'_x not
+R723:723 Stdlib.ZArith.BinInt <> ::Z_scope:x_'^'_x not
+R719:721 Stdlib.ZArith.BinInt <> ::Z_scope:x_'^'_x not
+R734:736 Stdlib.ZArith.BinInt <> ::Z_scope:x_'*'_x not
+prf 816:828 <> euler_divisor
+R832:832 Stdlib.ZArith.BinInt <> ::Z_scope:'('_x_'|'_x_')' not
+R836:838 Stdlib.ZArith.BinInt <> ::Z_scope:'('_x_'|'_x_')' not
+R854:854 Stdlib.ZArith.BinInt <> ::Z_scope:'('_x_'|'_x_')' not
+R850:852 Stdlib.ZArith.BinInt <> ::Z_scope:x_'+'_x not
+R840:843 Stdlib.ZArith.BinInt <> ::Z_scope:x_'^'_x not
+R849:849 Stdlib.ZArith.BinInt <> ::Z_scope:x_'^'_x not
+R845:847 Stdlib.ZArith.BinInt <> ::Z_scope:x_'^'_x not
+prf 951:968 <> fermat_claim_false
+R972:974 Corelib.Init.Logic <> ::type_scope:'~'_x not
+R1023:1023 Corelib.Init.Logic <> ::type_scope:'~'_x not
+R986:988 Corelib.Init.Datatypes <> nat ind
+binder 982:982 <> n:1
+R991:995 Stdlib.ZArith.Znumtheory <> prime ind
+R1018:1020 Stdlib.ZArith.BinInt <> ::Z_scope:x_'+'_x not
+R999:1002 Stdlib.ZArith.BinInt <> ::Z_scope:x_'^'_x not
+R1017:1017 Stdlib.ZArith.BinInt <> ::Z_scope:x_'^'_x not
+R1004:1006 Stdlib.ZArith.BinInt <> ::Z_scope:x_'^'_x not
+R1007:1014 Stdlib.ZArith.BinInt Z of_nat def
+R1016:1016 N1.FermatEuler <> n:1 var
+R1056:1069 Stdlib.ZArith.Znumtheory <> prime_divisors thm
+R1087:1099 N1.FermatEuler <> euler_divisor thm
+R1056:1069 Stdlib.ZArith.Znumtheory <> prime_divisors thm
+R1087:1099 N1.FermatEuler <> euler_divisor thm

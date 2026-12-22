@@ -1,0 +1,1 @@
+$ rocq compile -Q . P7 SimpsonParadox.v

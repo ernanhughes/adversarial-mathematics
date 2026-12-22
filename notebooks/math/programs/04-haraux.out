@@ -1,0 +1,12 @@
+E: photon emitted    S ('0', '0')     S' ('0', '0')
+A: M at S-time 0     S ('0', '1')     S' ('3/4', '5/4')
+B: photon meets M    S ('5/8', '5/8') S' ('5/4', '5/4')
+
+E and A simultaneous in M's frame? False
+photon speed in M's frame: 1
+
+T1 = D/(c+v) = 5/8, starting at E (S-time 0)
+T2 = 1 = D/c? True, starting at M's event at S-time -3/8
+the two start events differ by 3/8 in S-time; T2 - T1 = 3/8
+
+control: same start event? False -> the claim is refused

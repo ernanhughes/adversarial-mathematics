@@ -1,0 +1,56 @@
+{
+  "schema": "math-lightweight-contract/1",
+  "id": "P06-KEMPE-HEAWOOD",
+  "contract_version": 1,
+  "contract_status": "draft_pending_author_review",
+  "kind": "computational reconstruction (no kernel qualification claimed)",
+  "claim": "On Heawood's 1890 Fig. 18, Kempe's five-neighbour step fails as Heawood says: 1's red-green region and 3's red-yellow region each avoid the neighbour they must, but touch each other, so the two transpositions cannot both be made; the map itself is four-colourable.",
+  "source": {
+    "text": "P. J. Heawood, 'Map-colour theorem', Quart. J. Pure Appl. Math. 24 (1890), 332-338, plate Fig. 18; argument pp. 337-338",
+    "scan": "GDZ PPN600494829_0024, image 405 (plate), images 355-356 (pp. 337-338)"
+  },
+  "frozen_transcription": {
+    "file": "experiments/investigations/p06-kempe/heawood-fig18.json",
+    "sha256": "7607854b40d72989fd281d0dfc49f923304ff58934dab58274a84849aa2c1bb7",
+    "regions": 25,
+    "boundaries": 69,
+    "transcribed_by": "Claude (AI), 2026-11-13"
+  },
+  "operations": [
+    "red-green transposition of the Kempe chain containing Heawood's 1 (R3)",
+    "red-yellow transposition of the Kempe chain containing Heawood's 3 (R4)",
+    "both, with chains from the original colouring",
+    "both, with the second chain recomputed after the first"
+  ],
+  "computational_conclusions": [
+    "printed_colouring_proper",
+    "x_has_five_neighbours_rbrgy",
+    "two_and_five_same_blue_yellow_region",
+    "two_and_four_same_blue_green_region",
+    "one_red_green_region_avoids_four",
+    "three_red_yellow_region_avoids_five",
+    "single_red_green_swap_frees_nothing",
+    "single_red_yellow_swap_frees_nothing",
+    "both_swaps_from_original_colouring_clash (at Gout-Yout)",
+    "second_region_recomputed_frees_nothing",
+    "whole_map_is_four_colourable_anyway"
+  ],
+  "control": "--drop B3-Gout: verdict not_as_heawood_says (Heawood's premise 2-4 blue-green fails)",
+  "run": {
+    "command": "python -m math_engine.proofs.kempe_compute",
+    "module_sha256": "1daeea086fa84ec668136f2b4380e883b21a494df6588d600272c0ea564c6943",
+    "expected_verdict": "kempe_step_fails_as_heawood_says"
+  },
+  "tests": "tests/test_kempe_compute.py",
+  "principal_obligation": "SOURCE CORRESPONDENCE: does the frozen graph faithfully represent Heawood's Fig. 18? Independent human reading with the checklist in docs/research/book-proofs/P06-KEMPE-01.md §4.",
+  "other_obligations": [
+    "Locate and transcribe Kempe (1879), Amer. J. Math. 2, 193-200, so the chapter can quote Kempe's own step.",
+    "Optional, later: the eleven checks as decidable Lean/Rocq statements over the frozen graph."
+  ],
+  "does_not_establish": [
+    "That the transcription is Heawood's map (pending the human reading).",
+    "What Kempe himself wrote.",
+    "Anything kernel-checked."
+  ],
+  "approvals_note": "No approval recorded."
+}

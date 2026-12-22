@@ -1,0 +1,7 @@
+DIGEST 655e1aa020f2428fa82818f175062cc9
+FP7.SimpsonParadox
+R314:319 Stdlib.QArith.QArith <> <> lib
+prf 429:439 <> simpson_men
+R448:450 Stdlib.QArith.QArith_base <> ::Q_scope:x_'<'_x not
+R444:446 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R452:454 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not

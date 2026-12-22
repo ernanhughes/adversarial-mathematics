@@ -1,0 +1,279 @@
+{
+  "schema": "math-proof-result/1",
+  "investigation": "N2-ABEL-F1",
+  "name": "abel-f1",
+  "title": "Step 1 towards Abel's series: the finite cosine sum",
+  "run_id": "20261113T133159Z-2e4aa81c",
+  "started": "2026-11-13T13:31:59Z",
+  "finished": "2026-11-13T13:32:52Z",
+  "contract": {
+    "path": "experiments/investigations/n2-abel-f1/investigation.json",
+    "sha256": "7f9de3e565b397c59cffa61fd961f2269a11a60c622de56a3c2840afab876d4d",
+    "version": 1,
+    "status": "draft_pending_author_review"
+  },
+  "environment": {
+    "image_id": "sha256:740060851014b4781fe54d8b08aaa5a2d36c35400fd0064d1944aebc3d740bda",
+    "mathenv_build_info_sha256": "8cba3e426fccbc72bdd172cf3cf9fb72b4a5c2488119b3b82892913828cf6b7d",
+    "lean_command": [
+      "lake",
+      "env",
+      "lean"
+    ],
+    "rocq_command": [
+      "rocq",
+      "compile"
+    ],
+    "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "rocq_version": "The Rocq Prover, version 9.0.1",
+    "python": "3.13.9",
+    "sympy": "1.14.0",
+    "source_commit": "88e436aaed9e5056ff38dd77a7e0f05290093edd",
+    "source_tracked_files_modified": true,
+    "source_tracked_changes": {
+      "status_count": 5,
+      "status_sample": [
+        " M docs/research/book-proofs/BOOK-PROOF-SPECS.md",
+        " M scripts/generate_math01_case_manifest.py",
+        " M src/math_engine/proofs/notebook.py",
+        " M src/math_engine/proofs/runner.py",
+        " M tests/test_proofs_fermat.py"
+      ],
+      "content_changed_count": 4,
+      "content_changed": [
+        "docs/research/book-proofs/BOOK-PROOF-SPECS.md",
+        "src/math_engine/proofs/notebook.py",
+        "src/math_engine/proofs/runner.py",
+        "tests/test_proofs_fermat.py"
+      ]
+    },
+    "checked_files_vs_commit": {
+      "all_identical": false,
+      "files": {
+        "experiments/investigations/n2-abel-f1/investigation.json": {
+          "file_sha256": "7f9de3e565b397c59cffa61fd961f2269a11a60c622de56a3c2840afab876d4d",
+          "commit_sha256": null,
+          "identical": false
+        },
+        "formal/lean/AbelF1CosSum.lean": {
+          "file_sha256": "b4a366fa29fd874e1fcb45021635e561f61724cc7c0cadd274f7b3a78ad53222",
+          "commit_sha256": null,
+          "identical": false
+        }
+      }
+    }
+  },
+  "pinned_toolchain": true,
+  "systems_run": [
+    "lean",
+    "python",
+    "rocq"
+  ],
+  "checks": [
+    {
+      "id": "lean",
+      "kind": "kernel",
+      "system": "lean",
+      "file": "formal/lean/AbelF1CosSum.lean",
+      "source_sha256": "b4a366fa29fd874e1fcb45021635e561f61724cc7c0cadd274f7b3a78ad53222",
+      "exit_code": 0,
+      "declarations": [
+        {
+          "system": "lean4",
+          "declaration": "AbelF1.cos_sum_closed",
+          "kernel_version": "4.35.0",
+          "source_file": "formal/lean/AbelF1CosSum.lean",
+          "source_sha256": "b4a366fa29fd874e1fcb45021635e561f61724cc7c0cadd274f7b3a78ad53222",
+          "spec_sha256": "0e4b693a8e9979477425bb3ce7cd8fcaeb2ed9efceaca6ea4a858900fc97275a",
+          "source_accepted": true,
+          "present": true,
+          "structural_type": "(f d (c Nat []) (f d (c Real []) (f d (a (a (a (c Ne [(s 0)]) (c Real [])) (a (c Real.sin []) (a (a (a (a (a (a (c HDiv.hDiv [0 0 0]) (c Real [])) (c Real [])) (c Real [])) (a (a (c instHDiv [0]) (c Real [])) (a (a (c DivInvMonoid.toDiv [0]) (c Real [])) (c Real.instDivInvMonoid [])))) (b 0)) (a (a (a (c OfNat.ofNat [0]) (c Real [])) (n 2)) (a (a (a (a (c instOfNatAtLeastTwo [0]) (c Real [])) (n 2)) (c Real.instNatCast [])) (a (a (c Nat.instAtLeastTwoHAddOfNat []) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 1)) (a (c instOfNatNat []) (n 1)))) (a (c Nat.instNeZeroSucc []) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 0)) (a (c instOfNatNat []) (n 0)))))))))) (a (a (a (c OfNat.ofNat [0]) (c Real [])) (n 0)) (a (a (c Zero.toOfNat0 [0]) (c Real [])) (c Real.instZero [])))) (a (a (a (c Eq [(s 0)]) (c Real [])) (a (a (a (a (a (c Finset.sum [0 0]) (c Nat [])) (c Real [])) (c Real.instAddCommMonoid [])) (a (a (a (a (a (c Finset.Icc [0]) (c Nat [])) (c Nat.instPreorder [])) (c Nat.instLocallyFiniteOrder [])) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 1)) (a (c instOfNatNat []) (n 1)))) (b 2))) (l d (c Nat []) (a (c Real.cos []) (a (a (a (a (a (a (c HMul.hMul [0 0 0]) (c Real [])) (c Real [])) (c Real [])) (a (a (c instHMul [0]) (c Real [])) (c Real.instMul []))) (a (a (a (c Nat.cast [0]) (c Real [])) (c Real.instNatCast [])) (b 0))) (b 2)))))) (a (a (a (a (a (a (c HSub.hSub [0 0 0]) (c Real [])) (c Real [])) (c Real [])) (a (a (c instHSub [0]) (c Real [])) (c Real.instSub []))) (a (a (a (a (a (a (c HDiv.hDiv [0 0 0]) (c Real [])) (c Real [])) (c Real [])) (a (a (c instHDiv [0]) (c Real [])) (a (a (c DivInvMonoid.toDiv [0]) (c Real [])) (c Real.instDivInvMonoid [])))) (a (c Real.sin []) (a (a (a (a (a (a (c HMul.hMul [0 0 0]) (c Real [])) (c Real [])) (c Real [])) (a (a (c instHMul [0]) (c Real [])) (c Real.instMul []))) (a (a (a (a (a (a (c HAdd.hAdd [0 0 0]) (c Real [])) (c Real [])) (c Real [])) (a (a (c instHAdd [0]) (c Real [])) (c Real.instAdd []))) (a (a (a (c Nat.cast [0]) (c Real [])) (c Real.instNatCast [])) (b 2))) (a (a (a (a (a (a (c HDiv.hDiv [0 0 0]) (c Real [])) (c Real [])) (c Real [])) (a (a (c instHDiv [0]) (c Real [])) (a (a (c DivInvMonoid.toDiv [0]) (c Real [])) (c Real.instDivInvMonoid [])))) (a (a (a (c OfNat.ofNat [0]) (c Real [])) (n 1)) (a (a (c One.toOfNat1 [0]) (c Real [])) (c Real.instOne [])))) (a (a (a (c OfNat.ofNat [0]) (c Real [])) (n 2)) (a (a (a (a (c instOfNatAtLeastTwo [0]) (c Real [])) (n 2)) (c Real.instNatCast [])) (a (a (c Nat.instAtLeastTwoHAddOfNat []) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 1)) (a (c instOfNatNat []) (n 1)))) (a (c Nat.instNeZeroSucc []) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 0)) (a (c instOfNatNat []) (n 0)))))))))) (b 1)))) (a (a (a (a (a (a (c HMul.hMul [0 0 0]) (c Real [])) (c Real [])) (c Real [])) (a (a (c instHMul [0]) (c Real [])) (c Real.instMul []))) (a (a (a (c OfNat.ofNat [0]) (c Real [])) (n 2)) (a (a (a (a (c instOfNatAtLeastTwo [0]) (c Real [])) (n 2)) (c Real.instNatCast [])) (a (a (c Nat.instAtLeastTwoHAddOfNat []) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 1)) (a (c instOfNatNat []) (n 1)))) (a (c Nat.instNeZeroSucc []) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 0)) (a (c instOfNatNat []) (n 0)))))))) (a (c Real.sin []) (a (a (a (a (a (a (c HDiv.hDiv [0 0 0]) (c Real [])) (c Real [])) (c Real [])) (a (a (c instHDiv [0]) (c Real [])) (a (a (c DivInvMonoid.toDiv [0]) (c Real [])) (c Real.instDivInvMonoid [])))) (b 1)) (a (a (a (c OfNat.ofNat [0]) (c Real [])) (n 2)) (a (a (a (a (c instOfNatAtLeastTwo [0]) (c Real [])) (n 2)) (c Real.instNatCast [])) (a (a (c Nat.instAtLeastTwoHAddOfNat []) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 1)) (a (c instOfNatNat []) (n 1)))) (a (c Nat.instNeZeroSucc []) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 0)) (a (c instOfNatNat []) (n 0)))))))))))) (a (a (a (a (a (a (c HDiv.hDiv [0 0 0]) (c Real [])) (c Real [])) (c Real [])) (a (a (c instHDiv [0]) (c Real [])) (a (a (c DivInvMonoid.toDiv [0]) (c Real [])) (c Real.instDivInvMonoid [])))) (a (a (a (c OfNat.ofNat [0]) (c Real [])) (n 1)) (a (a (c One.toOfNat1 [0]) (c Real [])) (c Real.instOne [])))) (a (a (a (c OfNat.ofNat [0]) (c Real [])) (n 2)) (a (a (a (a (c instOfNatAtLeastTwo [0]) (c Real [])) (n 2)) (c Real.instNatCast [])) (a (a (c Nat.instAtLeastTwoHAddOfNat []) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 1)) (a (c instOfNatNat []) (n 1)))) (a (c Nat.instNeZeroSucc []) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 0)) (a (c instOfNatNat []) (n 0)))))))))))))",
+          "type_fingerprint": "3bb92419067842e0d08ca3148872aa1b6d10f15569ba6363a270bb2e3390e61a",
+          "local_type_dependencies": [],
+          "binding_accepted": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "binding_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "diagnostics": [],
+          "proposition": "N2-F1-P01",
+          "accepted": true,
+          "reasons": []
+        },
+        {
+          "system": "lean4",
+          "declaration": "AbelF1.two_sin_mul_cos_sum",
+          "kernel_version": "4.35.0",
+          "source_file": "formal/lean/AbelF1CosSum.lean",
+          "source_sha256": "b4a366fa29fd874e1fcb45021635e561f61724cc7c0cadd274f7b3a78ad53222",
+          "spec_sha256": "a1c24f80135b0548d16152248019cb727678666ef83dea7ec27e069099568d72",
+          "source_accepted": true,
+          "present": true,
+          "structural_type": "(f d (c Nat []) (f d (c Real []) (a (a (a (c Eq [(s 0)]) (c Real [])) (a (a (a (a (a (a (c HMul.hMul [0 0 0]) (c Real [])) (c Real [])) (c Real [])) (a (a (c instHMul [0]) (c Real [])) (c Real.instMul []))) (a (a (a (a (a (a (c HMul.hMul [0 0 0]) (c Real [])) (c Real [])) (c Real [])) (a (a (c instHMul [0]) (c Real [])) (c Real.instMul []))) (a (a (a (c OfNat.ofNat [0]) (c Real [])) (n 2)) (a (a (a (a (c instOfNatAtLeastTwo [0]) (c Real [])) (n 2)) (c Real.instNatCast [])) (a (a (c Nat.instAtLeastTwoHAddOfNat []) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 1)) (a (c instOfNatNat []) (n 1)))) (a (c Nat.instNeZeroSucc []) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 0)) (a (c instOfNatNat []) (n 0)))))))) (a (c Real.sin []) (a (a (a (a (a (a (c HDiv.hDiv [0 0 0]) (c Real [])) (c Real [])) (c Real [])) (a (a (c instHDiv [0]) (c Real [])) (a (a (c DivInvMonoid.toDiv [0]) (c Real [])) (c Real.instDivInvMonoid [])))) (b 0)) (a (a (a (c OfNat.ofNat [0]) (c Real [])) (n 2)) (a (a (a (a (c instOfNatAtLeastTwo [0]) (c Real [])) (n 2)) (c Real.instNatCast [])) (a (a (c Nat.instAtLeastTwoHAddOfNat []) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 1)) (a (c instOfNatNat []) (n 1)))) (a (c Nat.instNeZeroSucc []) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 0)) (a (c instOfNatNat []) (n 0))))))))))) (a (a (a (a (a (c Finset.sum [0 0]) (c Nat [])) (c Real [])) (c Real.instAddCommMonoid [])) (a (a (a (a (a (c Finset.Icc [0]) (c Nat [])) (c Nat.instPreorder [])) (c Nat.instLocallyFiniteOrder [])) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 1)) (a (c instOfNatNat []) (n 1)))) (b 1))) (l d (c Nat []) (a (c Real.cos []) (a (a (a (a (a (a (c HMul.hMul [0 0 0]) (c Real [])) (c Real [])) (c Real [])) (a (a (c instHMul [0]) (c Real [])) (c Real.instMul []))) (a (a (a (c Nat.cast [0]) (c Real [])) (c Real.instNatCast [])) (b 0))) (b 1))))))) (a (a (a (a (a (a (c HSub.hSub [0 0 0]) (c Real [])) (c Real [])) (c Real [])) (a (a (c instHSub [0]) (c Real [])) (c Real.instSub []))) (a (c Real.sin []) (a (a (a (a (a (a (c HMul.hMul [0 0 0]) (c Real [])) (c Real [])) (c Real [])) (a (a (c instHMul [0]) (c Real [])) (c Real.instMul []))) (a (a (a (a (a (a (c HAdd.hAdd [0 0 0]) (c Real [])) (c Real [])) (c Real [])) (a (a (c instHAdd [0]) (c Real [])) (c Real.instAdd []))) (a (a (a (c Nat.cast [0]) (c Real [])) (c Real.instNatCast [])) (b 1))) (a (a (a (a (a (a (c HDiv.hDiv [0 0 0]) (c Real [])) (c Real [])) (c Real [])) (a (a (c instHDiv [0]) (c Real [])) (a (a (c DivInvMonoid.toDiv [0]) (c Real [])) (c Real.instDivInvMonoid [])))) (a (a (a (c OfNat.ofNat [0]) (c Real [])) (n 1)) (a (a (c One.toOfNat1 [0]) (c Real [])) (c Real.instOne [])))) (a (a (a (c OfNat.ofNat [0]) (c Real [])) (n 2)) (a (a (a (a (c instOfNatAtLeastTwo [0]) (c Real [])) (n 2)) (c Real.instNatCast [])) (a (a (c Nat.instAtLeastTwoHAddOfNat []) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 1)) (a (c instOfNatNat []) (n 1)))) (a (c Nat.instNeZeroSucc []) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 0)) (a (c instOfNatNat []) (n 0)))))))))) (b 0)))) (a (c Real.sin []) (a (a (a (a (a (a (c HDiv.hDiv [0 0 0]) (c Real [])) (c Real [])) (c Real [])) (a (a (c instHDiv [0]) (c Real [])) (a (a (c DivInvMonoid.toDiv [0]) (c Real [])) (c Real.instDivInvMonoid [])))) (b 0)) (a (a (a (c OfNat.ofNat [0]) (c Real [])) (n 2)) (a (a (a (a (c instOfNatAtLeastTwo [0]) (c Real [])) (n 2)) (c Real.instNatCast [])) (a (a (c Nat.instAtLeastTwoHAddOfNat []) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 1)) (a (c instOfNatNat []) (n 1)))) (a (c Nat.instNeZeroSucc []) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 0)) (a (c instOfNatNat []) (n 0)))))))))))))",
+          "type_fingerprint": "a3bf885ecbf0860670c01eb9f00d99e6e5cc3dea2d66f72e4f0bd6e90626ef37",
+          "local_type_dependencies": [],
+          "binding_accepted": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "binding_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "diagnostics": [],
+          "proposition": "N2-F1-P02",
+          "accepted": true,
+          "reasons": []
+        }
+      ],
+      "status": "passed",
+      "logs": {
+        "lean/accept.log": "0ab461f127c7845d1a034eabbdd7c4e77a27b217758604a7a39b391763641248",
+        "lean/export.log": "8031aa3f24adc2bca2f8e6cb1c4d3f7413601690a443ce3b37a9a9c72ac07831"
+      }
+    },
+    {
+      "id": "compute",
+      "kind": "computation",
+      "observed": "exit 0, verdict identity_holds",
+      "system": "python",
+      "command": [
+        "math_engine.proofs.abel_f1_compute",
+        "--constant",
+        "1/2"
+      ],
+      "exit_code": 0,
+      "expect_exit": 0,
+      "missing_stdout": [],
+      "record": {
+        "schema": "n2-abel-f1-compute/1",
+        "mpmath": "1.3.0",
+        "digits": 50,
+        "constant": "1/2",
+        "points": 5246,
+        "max_abs_difference": "2.4723e-48",
+        "verdict": "identity_holds"
+      },
+      "status": "passed",
+      "logs": {
+        "compute/record.json": "019d0881788812c6daf54e1680127328fdf16dadea0ad57058e0506058c328ba",
+        "compute/run.log": "79ef7e9cd483c6200485c2b20c5c059feaae692ee82a3b0760ca813406cfd30e"
+      }
+    }
+  ],
+  "controls": [
+    {
+      "id": "lean-wrong-coefficient",
+      "kind": "mutation",
+      "system": "lean",
+      "why": "With constant 1/3 instead of 1/2 the identity is false; the kernel must refuse it.",
+      "change": {
+        "find": "(2 * Real.sin (t / 2)) - 1 / 2 := by",
+        "replace": "(2 * Real.sin (t / 2)) - 1 / 3 := by",
+        "line": 42
+      },
+      "exit_code": 1,
+      "first_error_line": 46,
+      "observed": "rejected at the mutation",
+      "status": "passed",
+      "logs": {
+        "lean-wrong-coefficient/run.log": "aa139b5cf79e7ac57fc053e7a92df60f5ef67fab45e5b6f88a19ba2dcca6d412"
+      }
+    },
+    {
+      "id": "lean-wrong-lower-bound",
+      "kind": "mutation",
+      "system": "lean",
+      "why": "Starting the sum at n = 0 adds cos 0 = 1; the identity is then false.",
+      "change": {
+        "find": "∑ n ∈ Finset.Icc 1 N, Real.cos ((n : ℝ) * t) =\n",
+        "replace": "∑ n ∈ Finset.Icc 0 N, Real.cos ((n : ℝ) * t) =\n",
+        "line": 41
+      },
+      "exit_code": 1,
+      "first_error_line": 46,
+      "observed": "rejected at the mutation",
+      "status": "passed",
+      "logs": {
+        "lean-wrong-lower-bound/run.log": "0c88baac706b04dd3951340a152710cc78cb3308d2ea42eb6786f278f7d0931e"
+      }
+    },
+    {
+      "id": "lean-wrong-upper-bound",
+      "kind": "mutation",
+      "system": "lean",
+      "why": "N + 3/2 is the closed form for the sum up to N + 1, not N; the kernel must refuse the shifted bound.",
+      "change": {
+        "find": "Real.sin (((N : ℝ) + 1 / 2) * t) / (2 * Real.sin",
+        "replace": "Real.sin (((N : ℝ) + 3 / 2) * t) / (2 * Real.sin",
+        "line": 42
+      },
+      "exit_code": 1,
+      "first_error_line": 46,
+      "observed": "rejected at the mutation",
+      "status": "passed",
+      "logs": {
+        "lean-wrong-upper-bound/run.log": "300767ff7997120723536b9c94bd1c20d72467fa7c7197555c8dec89a89d4a4c"
+      }
+    },
+    {
+      "id": "lean-binding-wrong-statement",
+      "kind": "binding",
+      "system": "lean",
+      "why": "The identity check must refuse to attach the theorem to a different statement.",
+      "decl": "cos_sum_closed",
+      "statement": "∀ (N : ℕ) (t : ℝ) (ht : Real.sin (t / 2) ≠ 0), ∑ n ∈ Finset.Icc 1 N, Real.cos ((n : ℝ) * t) = Real.sin (((N : ℝ) + 1 / 2) * t) / (2 * Real.sin (t / 2)) - 1 / 3",
+      "observed": "binding refused",
+      "status": "passed",
+      "logs": {
+        "lean-binding-wrong-statement/export.log": "c3c11ffb59a9d6c7a7bd342720fd613b3ff76659e93c78abec936c9975aba616"
+      }
+    },
+    {
+      "id": "compute-wrong-constant",
+      "kind": "computation",
+      "observed": "exit 1, verdict identity_fails",
+      "system": "python",
+      "command": [
+        "math_engine.proofs.abel_f1_compute",
+        "--constant",
+        "1/3"
+      ],
+      "exit_code": 1,
+      "expect_exit": 1,
+      "missing_stdout": [],
+      "record": {
+        "schema": "n2-abel-f1-compute/1",
+        "mpmath": "1.3.0",
+        "digits": 50,
+        "constant": "1/3",
+        "points": 5246,
+        "max_abs_difference": "0.16667",
+        "verdict": "identity_fails",
+        "message": "identity fails with constant 1/3"
+      },
+      "status": "passed",
+      "logs": {
+        "compute-wrong-constant/record.json": "0c0edc6109625469352e66f39f6febbe82dc4dbf1a8bebaeb0d46ca20637d5be",
+        "compute-wrong-constant/run.log": "212e710c2bd1b376248003521db775c098c5882b1bf3bdb9fbd5f0f597bcf177"
+      },
+      "why": "The numerical check must detect the wrong constant."
+    }
+  ],
+  "approvals": {
+    "correspondence": "N2-F1-CORR-01",
+    "valid": 0,
+    "records": []
+  },
+  "status": "kernel_checked_correspondence_pending",
+  "status_text": "Kernel-checked on the pinned toolchain. The Lean/Rocq correspondence awaits the author's approval, so no formal finding is attached yet."
+}

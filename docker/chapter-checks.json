@@ -1,0 +1,841 @@
+{
+  "schema": "math-env-chapter-checks/1",
+  "description": "What `mathenv check NN` runs for each chapter. Each chapter runs in its own fresh scratch copy of the book, from its root, so nothing here can change the accepted evidence. `needs` names the tools a check uses: python, lean, rocq, isabelle, sage, p8, network. A check passes when its exit code is `expect_exit` (default 0) and every `expect_stdout` string appears in its output.",
+  "chapters": {
+    "01": {
+      "title": "The Claim Before the Proof",
+      "checks": [
+        {
+          "id": "claim-model-tests",
+          "needs": [
+            "python"
+          ],
+          "run": "uv run pytest -q tests/test_models.py"
+        },
+        {
+          "id": "docker-environment-pins",
+          "needs": [
+            "python"
+          ],
+          "run": "uv run python scripts/check_docker_environment.py"
+        }
+      ]
+    },
+    "02": {
+      "title": "Definitions and Assumptions",
+      "checks": [
+        {
+          "id": "equivalence-audit",
+          "needs": [
+            "python"
+          ],
+          "run": "uv run python scripts/ci_equivalence_audit.py"
+        },
+        {
+          "id": "lean-sqrt-convention",
+          "needs": [
+            "lean"
+          ],
+          "run": "cd formal/lean && lake env lean ../../content/examples/math/tool-chapters/ch02_lean_sqrt_demo.lean"
+        }
+      ]
+    },
+    "03": {
+      "title": "What Counts as Proof?",
+      "checks": [
+        {
+          "id": "negative-controls",
+          "needs": [
+            "python",
+            "lean",
+            "rocq"
+          ],
+          "run": "uv run python scripts/ci_negative_controls.py"
+        },
+        {
+          "id": "kernel-rejection",
+          "needs": [
+            "python",
+            "lean",
+            "rocq"
+          ],
+          "run": "uv run python scripts/ci_kernel_rejection.py"
+        },
+        {
+          "id": "formal-audit",
+          "needs": [
+            "python",
+            "lean",
+            "rocq"
+          ],
+          "run": "uv run python scripts/ci_formal_audit.py"
+        }
+      ]
+    },
+    "04": {
+      "title": "Mathematical Models and Physical Theories",
+      "checks": [
+        {
+          "id": "empirical-statuses-in-source",
+          "needs": [],
+          "run": "grep -rn EMPIRICALLY_ src/"
+        }
+      ]
+    },
+    "05": {
+      "title": "Counterexamples",
+      "checks": [
+        {
+          "id": "negative-controls",
+          "needs": [
+            "python",
+            "lean",
+            "rocq"
+          ],
+          "run": "uv run python scripts/ci_negative_controls.py"
+        },
+        {
+          "id": "seeded-witness",
+          "needs": [
+            "python"
+          ],
+          "run": "uv run python content/examples/math/tool-chapters/ch05_10_18_22_24_checks.py",
+          "expect_stdout": [
+            "ch05 seeded residual: 0",
+            "ch05 seeded witness valid: False"
+          ]
+        }
+      ]
+    },
+    "06": {
+      "title": "Uncertainty Without Confidence Theatre",
+      "checks": [
+        {
+          "id": "case-run",
+          "needs": [
+            "python",
+            "lean",
+            "rocq"
+          ],
+          "run": "uv run math-engine case run experiments/relativity/math01.case.json --clean --output .ci/math-val01-p2"
+        },
+        {
+          "id": "dossier-build",
+          "needs": [
+            "python"
+          ],
+          "run": "uv run math-engine dossier build experiments/relativity/dossiers/math01.dossier-plan.json --case-bundle .ci/math-val01-p2 --clean --output .ci/math-val01-p3"
+        },
+        {
+          "id": "dossier-verify",
+          "needs": [
+            "python"
+          ],
+          "run": "uv run math-engine dossier verify .ci/math-val01-p3"
+        }
+      ]
+    },
+    "07": {
+      "title": "AI as Proposer, Not Authority",
+      "checks": [
+        {
+          "id": "agent-boundary",
+          "needs": [
+            "python"
+          ],
+          "run": "uv run pytest -q tests/test_agent_boundary.py"
+        }
+      ]
+    },
+    "08": {
+      "title": "Provenance and Reproducibility",
+      "checks": [
+        {
+          "id": "math01-rerun",
+          "needs": [
+            "python",
+            "lean",
+            "rocq"
+          ],
+          "run": "uv run math-engine math01 run --clean --output .ci/math01-rerun"
+        },
+        {
+          "id": "rerun-consistency",
+          "needs": [
+            "python"
+          ],
+          "run": "uv run python scripts/ci_report_consistency.py --validate-only .ci/math01-rerun/report.json"
+        },
+        {
+          "id": "rerun-matches-accepted",
+          "needs": [
+            "python"
+          ],
+          "run": "uv run python scripts/compare_math01_rerun.py .ci/math01-rerun/report.json",
+          "expect_stdout": [
+            "rerun matches the accepted report"
+          ]
+        },
+        {
+          "id": "p10a-bundle",
+          "needs": [
+            "python",
+            "lean",
+            "rocq"
+          ],
+          "run": "uv run math-engine p10a build experiments/cross-kernel/p10a/p10a.plan.json --clean --output .ci/math-val01-p10a",
+          "note": "The P10-A tests read this local bundle, and their file is hash-pinned by P10-B, so the bundle is built first."
+        },
+        {
+          "id": "test-suite",
+          "needs": [
+            "python",
+            "lean",
+            "rocq"
+          ],
+          "run": "uv run pytest -q --deselect tests/test_math_val01_p10b.py::test_p10a_reference_binding_against_real_bundle",
+          "note": "One test deselected: it checks that the local P10-A bundle is the accepted one. The accepted bundle was built on Windows, and its source-manifest identity hashes host details (lake.exe vs lake, Python 3.13.3 vs 3.13.9, tool output bytes), so a Linux rebuild cannot match it even when the certificate, mapping, vector and controls are identical (math-env run, 2026-11-12)."
+        },
+        {
+          "id": "lint",
+          "needs": [
+            "python"
+          ],
+          "run": "uv run ruff check ."
+        },
+        {
+          "id": "negative-controls",
+          "needs": [
+            "python",
+            "lean",
+            "rocq"
+          ],
+          "run": "uv run python scripts/ci_negative_controls.py"
+        },
+        {
+          "id": "accepted-report-consistency",
+          "needs": [
+            "python"
+          ],
+          "run": "uv run python scripts/ci_report_consistency.py --validate-only artifacts/math01/report.json"
+        }
+      ],
+      "note": "The chapter's own command writes the re-run over artifacts/math01, the accepted report. Here it goes to .ci/math01-rerun and is compared with the accepted report instead. The P10-A bundle is built before the test suite, because the P10-A tests read it."
+    },
+    "09": {
+      "title": "Symbolic Algebra with SymPy",
+      "checks": [
+        {
+          "id": "sympy-z3-demo",
+          "needs": [
+            "python"
+          ],
+          "run": "uv run python content/examples/math/tool-chapters/ch09_10_sympy_z3_demo.py"
+        },
+        {
+          "id": "negative-controls",
+          "needs": [
+            "python",
+            "lean",
+            "rocq"
+          ],
+          "run": "uv run python scripts/ci_negative_controls.py"
+        }
+      ]
+    },
+    "10": {
+      "title": "Constraints and Models with Z3",
+      "checks": [
+        {
+          "id": "sympy-z3-demo",
+          "needs": [
+            "python"
+          ],
+          "run": "uv run python content/examples/math/tool-chapters/ch09_10_sympy_z3_demo.py"
+        },
+        {
+          "id": "weakened-hypothesis",
+          "needs": [
+            "python"
+          ],
+          "run": "uv run python content/examples/math/tool-chapters/ch05_10_18_22_24_checks.py",
+          "expect_stdout": [
+            "ch10 weakened hypothesis negation: sat"
+          ]
+        }
+      ]
+    },
+    "11": {
+      "title": "Lean 4 and Mathlib",
+      "checks": [
+        {
+          "id": "lorentz-interval",
+          "needs": [
+            "lean"
+          ],
+          "run": "cd formal/lean && lake env lean LorentzInterval.lean"
+        },
+        {
+          "id": "axiom-audit",
+          "needs": [
+            "lean"
+          ],
+          "run": "cd formal/lean && lake env lean AxiomAudit.lean"
+        },
+        {
+          "id": "chapter-demo",
+          "needs": [
+            "lean"
+          ],
+          "run": "cd formal/lean && lake env lean ../../content/examples/math/tool-chapters/ch11_lean_demo.lean",
+          "expect_exit": 1,
+          "expect_stdout": [
+            "declaration uses `sorry`",
+            "'withSorry' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+            "is not definitionally equal to the right-hand side"
+          ],
+          "note": "Fails on purpose: the chapter's deliberate rfl control must be rejected."
+        }
+      ]
+    },
+    "12": {
+      "title": "Rocq as an Independent Kernel",
+      "checks": [
+        {
+          "id": "rocq-compile",
+          "needs": [
+            "rocq"
+          ],
+          "run": "cd formal/rocq && for f in LorentzInterval GammaBridge PhysicalComposition EuclidI47Coordinate PythagoreanRepair PrintAssumptionsAlgebraic PrintAssumptionsBridge PrintAssumptionsPhysical; do echo \"== $f.v\"; rocq compile \"$f.v\" || exit 1; done"
+        }
+      ]
+    },
+    "13": {
+      "title": "Isabelle/HOL and Countermodels",
+      "checks": [
+        {
+          "id": "repaired-theory",
+          "needs": [
+            "isabelle"
+          ],
+          "run": "isabelle build -v -D content/examples/math/tool-chapters/ch13-isabelle"
+        },
+        {
+          "id": "nitpick-countermodel",
+          "needs": [
+            "isabelle"
+          ],
+          "run": "isabelle build -v -D content/examples/math/tool-chapters/ch13-nitpick"
+        }
+      ],
+      "note": "The accepted Isabelle source (formal/isabelle/) is deliberately not built here; Chapter 13 explains why. These are the chapter's illustrative builds."
+    },
+    "14": {
+      "title": "SageMath and Scientific Computation",
+      "checks": [
+        {
+          "id": "sage-demo",
+          "needs": [
+            "sage"
+          ],
+          "run": "sage content/examples/math/tool-chapters/ch14_sagemath_demo.sage"
+        },
+        {
+          "id": "probe-and-audit",
+          "needs": [
+            "python"
+          ],
+          "run": "PYTHONPATH=src uv run python content/examples/math/tool-chapters/ch13_16_probe_and_audit_demo.py"
+        }
+      ],
+      "note": "Chapter 14 ran sagemath/sagemath:10.9. This environment has Sage 10.9 from conda-forge, a different build of the same release."
+    },
+    "15": {
+      "title": "The Cross-System Claim Contract",
+      "checks": [
+        {
+          "id": "probe-and-audit",
+          "needs": [
+            "python"
+          ],
+          "run": "PYTHONPATH=src uv run python content/examples/math/tool-chapters/ch13_16_probe_and_audit_demo.py"
+        },
+        {
+          "id": "equivalence-audit",
+          "needs": [
+            "python"
+          ],
+          "run": "uv run python scripts/ci_equivalence_audit.py"
+        },
+        {
+          "id": "equivalence-audit-kernel",
+          "needs": [
+            "python",
+            "lean",
+            "rocq"
+          ],
+          "run": "uv run python scripts/ci_equivalence_audit.py --kernel"
+        },
+        {
+          "id": "interface-audit",
+          "needs": [
+            "python",
+            "lean",
+            "rocq"
+          ],
+          "run": "uv run python scripts/ci_interface_audit.py"
+        }
+      ]
+    },
+    "16": {
+      "title": "The Investigation Engine",
+      "checks": [
+        {
+          "id": "adapters-list",
+          "needs": [
+            "python"
+          ],
+          "run": "uv run math-engine adapters list"
+        },
+        {
+          "id": "case-validate",
+          "needs": [
+            "python"
+          ],
+          "run": "uv run math-engine case validate experiments/relativity/math01.case.json"
+        },
+        {
+          "id": "case-run",
+          "needs": [
+            "python",
+            "lean",
+            "rocq"
+          ],
+          "run": "uv run math-engine case run experiments/relativity/math01.case.json --clean --output .ci/math-val01-p2"
+        },
+        {
+          "id": "p2-parity",
+          "needs": [
+            "python"
+          ],
+          "run": "uv run python scripts/ci_math_val01_p2_parity.py"
+        },
+        {
+          "id": "invalid-manifest-rejected",
+          "needs": [
+            "python"
+          ],
+          "run": "uv run python content/examples/math/tool-chapters/ch16_invalid_manifest.py"
+        }
+      ]
+    },
+    "17": {
+      "title": "Events and Reference Frames",
+      "checks": [
+        {
+          "id": "kinematics-demo",
+          "needs": [
+            "python"
+          ],
+          "run": "uv run python content/examples/math/part3/part3_kinematics_demo.py"
+        }
+      ]
+    },
+    "18": {
+      "title": "The Postulates and Their Roles",
+      "checks": [
+        {
+          "id": "kinematics-demo",
+          "needs": [
+            "python"
+          ],
+          "run": "uv run python content/examples/math/part3/part3_kinematics_demo.py"
+        },
+        {
+          "id": "boundary-checks",
+          "needs": [
+            "python"
+          ],
+          "run": "uv run python content/examples/math/tool-chapters/ch05_10_18_22_24_checks.py"
+        }
+      ]
+    },
+    "19": {
+      "title": "The Lorentz Transformation",
+      "checks": [
+        {
+          "id": "kinematics-demo",
+          "needs": [
+            "python"
+          ],
+          "run": "uv run python content/examples/math/part3/part3_kinematics_demo.py"
+        },
+        {
+          "id": "lean-demo",
+          "needs": [
+            "lean"
+          ],
+          "run": "cd formal/lean && lake env lean ../../content/examples/math/part3/part3_lean_demo.lean"
+        }
+      ]
+    },
+    "20": {
+      "title": "The Invariant Interval",
+      "checks": [
+        {
+          "id": "lorentz-interval",
+          "needs": [
+            "lean"
+          ],
+          "run": "cd formal/lean && lake env lean LorentzInterval.lean"
+        },
+        {
+          "id": "gamma-bridge",
+          "needs": [
+            "lean"
+          ],
+          "run": "cd formal/lean && lake env lean GammaBridge.lean"
+        },
+        {
+          "id": "physical-composition",
+          "needs": [
+            "lean"
+          ],
+          "run": "cd formal/lean && lake env lean PhysicalComposition.lean"
+        },
+        {
+          "id": "rocq-counterparts",
+          "needs": [
+            "rocq"
+          ],
+          "run": "cd formal/rocq && rocq compile LorentzInterval.v && rocq compile GammaBridge.v && rocq compile PhysicalComposition.v"
+        }
+      ]
+    },
+    "21": {
+      "title": "Time Dilation and Length Contraction",
+      "checks": [
+        {
+          "id": "kinematics-demo",
+          "needs": [
+            "python"
+          ],
+          "run": "uv run python content/examples/math/part3/part3_kinematics_demo.py"
+        },
+        {
+          "id": "lean-demo",
+          "needs": [
+            "lean"
+          ],
+          "run": "cd formal/lean && lake env lean ../../content/examples/math/part3/part3_lean_demo.lean"
+        }
+      ]
+    },
+    "22": {
+      "title": "Velocity, Light Cones, and Causality",
+      "checks": [
+        {
+          "id": "kinematics-demo",
+          "needs": [
+            "python"
+          ],
+          "run": "uv run python content/examples/math/part3/part3_kinematics_demo.py"
+        },
+        {
+          "id": "lean-demo",
+          "needs": [
+            "lean"
+          ],
+          "run": "cd formal/lean && lake env lean ../../content/examples/math/part3/part3_lean_demo.lean"
+        },
+        {
+          "id": "boundary-checks",
+          "needs": [
+            "python"
+          ],
+          "run": "uv run python content/examples/math/tool-chapters/ch05_10_18_22_24_checks.py"
+        }
+      ]
+    },
+    "23": {
+      "title": "Anatomy of a Challenge",
+      "checks": [
+        {
+          "id": "contract-fixtures",
+          "needs": [
+            "python"
+          ],
+          "run": "uv run python scripts/generate_math_val01_contract_fixtures.py --check"
+        },
+        {
+          "id": "contract-tests",
+          "needs": [
+            "python"
+          ],
+          "run": "uv run pytest -q tests/test_math_val01_contracts.py"
+        }
+      ]
+    },
+    "24": {
+      "title": "Hidden-Assumption Audits",
+      "checks": [
+        {
+          "id": "assumption-deletion",
+          "needs": [
+            "python"
+          ],
+          "run": "uv run python content/examples/math/part4/part4_assumption_deletion_demo.py"
+        },
+        {
+          "id": "boundary-checks",
+          "needs": [
+            "python"
+          ],
+          "run": "uv run python content/examples/math/tool-chapters/ch05_10_18_22_24_checks.py"
+        }
+      ]
+    },
+    "25": {
+      "title": "From a Source Page to a Checked Theorem",
+      "checks": [
+        {
+          "id": "p5-fixtures",
+          "needs": [
+            "python"
+          ],
+          "run": "uv run python scripts/generate_math_val01_p5_fixtures.py --check"
+        },
+        {
+          "id": "p5-validate",
+          "needs": [
+            "python"
+          ],
+          "run": "uv run math-engine external validate experiments/external/euclid-i47/pilot-plan.json"
+        },
+        {
+          "id": "p5-build",
+          "needs": [
+            "python"
+          ],
+          "run": "uv run math-engine external build experiments/external/euclid-i47/pilot-plan.json --clean --output .ci/math-val01-p5"
+        },
+        {
+          "id": "p5-verify",
+          "needs": [
+            "python"
+          ],
+          "run": "uv run math-engine external verify .ci/math-val01-p5 --plan experiments/external/euclid-i47/pilot-plan.json"
+        },
+        {
+          "id": "p6-fixtures",
+          "needs": [
+            "python"
+          ],
+          "run": "uv run python scripts/generate_math_val01_p6_fixtures.py --check"
+        },
+        {
+          "id": "p6-validate",
+          "needs": [
+            "python"
+          ],
+          "run": "uv run math-engine reconstruction validate experiments/external/euclid-i47/reconstruction/qualification-plan.json"
+        },
+        {
+          "id": "p6-build",
+          "needs": [
+            "python",
+            "lean",
+            "rocq"
+          ],
+          "run": "uv run math-engine reconstruction build experiments/external/euclid-i47/reconstruction/qualification-plan.json --clean --output .ci/math-val01-p6"
+        },
+        {
+          "id": "p6-verify",
+          "needs": [
+            "python"
+          ],
+          "run": "uv run math-engine reconstruction verify .ci/math-val01-p6 --plan experiments/external/euclid-i47/reconstruction/qualification-plan.json"
+        },
+        {
+          "id": "p6-consistency",
+          "needs": [
+            "python"
+          ],
+          "run": "uv run python scripts/check_math_val01_p6_consistency.py --plan experiments/external/euclid-i47/reconstruction/qualification-plan.json --bundle .ci/math-val01-p6"
+        }
+      ]
+    },
+    "26": {
+      "title": "Alternative Formulations",
+      "checks": [
+        {
+          "id": "assumption-deletion",
+          "needs": [
+            "python"
+          ],
+          "run": "uv run python content/examples/math/part4/part4_assumption_deletion_demo.py"
+        }
+      ]
+    },
+    "27": {
+      "title": "Repairing a Refuted Claim",
+      "checks": [
+        {
+          "id": "p6-build",
+          "needs": [
+            "python",
+            "lean",
+            "rocq"
+          ],
+          "run": "uv run math-engine reconstruction build experiments/external/euclid-i47/reconstruction/qualification-plan.json --clean --output .ci/math-val01-p6"
+        },
+        {
+          "id": "p7-fixtures",
+          "needs": [
+            "python"
+          ],
+          "run": "uv run python scripts/generate_math_val01_p7_fixtures.py --check"
+        },
+        {
+          "id": "p7-validate",
+          "needs": [
+            "python"
+          ],
+          "run": "uv run math-engine repair validate experiments/repairs/pythagorean-negative-control/qualification-plan.json"
+        },
+        {
+          "id": "p7-build",
+          "needs": [
+            "python",
+            "lean",
+            "rocq"
+          ],
+          "run": "uv run math-engine repair build experiments/repairs/pythagorean-negative-control/qualification-plan.json --p6-bundle .ci/math-val01-p6 --clean --output .ci/math-val01-p7"
+        },
+        {
+          "id": "p7-verify",
+          "needs": [
+            "python"
+          ],
+          "run": "uv run math-engine repair verify .ci/math-val01-p7 --plan experiments/repairs/pythagorean-negative-control/qualification-plan.json --p6-bundle .ci/math-val01-p6"
+        },
+        {
+          "id": "p7-consistency",
+          "needs": [
+            "python"
+          ],
+          "run": "uv run python scripts/check_math_val01_p7_consistency.py --plan experiments/repairs/pythagorean-negative-control/qualification-plan.json --p6-bundle .ci/math-val01-p6 --bundle .ci/math-val01-p7"
+        }
+      ]
+    },
+    "28": {
+      "title": "The `sorry` That Wasn't the Proof",
+      "checks": [
+        {
+          "id": "p8-fixtures",
+          "needs": [
+            "python"
+          ],
+          "run": "uv run python scripts/check_math_val01_p8_fixtures.py"
+        },
+        {
+          "id": "p8-validate",
+          "needs": [
+            "python"
+          ],
+          "run": "uv run math-engine p8 validate experiments/external/oai-cannon/p8.plan.json"
+        },
+        {
+          "id": "p8-acquire",
+          "needs": [
+            "python",
+            "network"
+          ],
+          "run": "uv run math-engine p8 acquire experiments/external/oai-cannon/p8.plan.json --source-cache .ci/p8-source-cache --clean --output .ci/math-val01-p8/acquisition"
+        },
+        {
+          "id": "p8-qualify",
+          "needs": [
+            "python",
+            "p8"
+          ],
+          "run": "uv run math-engine p8 qualify experiments/external/oai-cannon/p8.plan.json --sources .ci/math-val01-p8/acquisition --lean-root /opt/p8/oai --comparator /opt/p8/bin/comparator --lean4export /opt/p8/bin/lean4export --landrun /opt/p8/bin/landrun --lake /opt/p8/bin/lake-p8 --lean /opt/p8/bin/lean-p8 --clean --output .ci/math-val01-p8/execution"
+        },
+        {
+          "id": "p8-dossier",
+          "needs": [
+            "python"
+          ],
+          "run": "uv run math-engine p8 dossier experiments/external/oai-cannon/p8.plan.json --sources .ci/math-val01-p8/acquisition --execution .ci/math-val01-p8/execution --clean --output .ci/math-val01-p8/bundle"
+        },
+        {
+          "id": "p8-verify",
+          "needs": [
+            "python"
+          ],
+          "run": "uv run math-engine p8 verify .ci/math-val01-p8/bundle --plan experiments/external/oai-cannon/p8.plan.json"
+        },
+        {
+          "id": "p8-consistency",
+          "needs": [
+            "python"
+          ],
+          "run": "uv run python scripts/check_math_val01_p8_consistency.py --plan experiments/external/oai-cannon/p8.plan.json --bundle .ci/math-val01-p8/bundle"
+        }
+      ],
+      "note": "The external solution build takes a long time and the acquisition step needs network access. landrun runs in best-effort mode; inside Docker it may fall back further than it did on WSL, and the execution log records what it actually got."
+    },
+    "29": {
+      "title": "Independent Reproduction",
+      "checks": [
+        {
+          "id": "math01-rerun",
+          "needs": [
+            "python",
+            "lean",
+            "rocq"
+          ],
+          "run": "uv run math-engine math01 run --clean --output .ci/math01-rerun"
+        },
+        {
+          "id": "rerun-consistency",
+          "needs": [
+            "python"
+          ],
+          "run": "uv run python scripts/ci_report_consistency.py --validate-only .ci/math01-rerun/report.json"
+        },
+        {
+          "id": "rerun-matches-accepted",
+          "needs": [
+            "python"
+          ],
+          "run": "uv run python scripts/compare_math01_rerun.py .ci/math01-rerun/report.json",
+          "expect_stdout": [
+            "rerun matches the accepted report"
+          ]
+        },
+        {
+          "id": "accepted-report-consistency",
+          "needs": [
+            "python"
+          ],
+          "run": "uv run python scripts/ci_report_consistency.py --validate-only artifacts/math01/report.json"
+        }
+      ],
+      "note": "The chapter's own command writes the re-run over artifacts/math01, the accepted report. Here it goes to .ci/math01-rerun and is compared with the accepted report instead."
+    },
+    "30": {
+      "title": "What We Can Conclude",
+      "checks": [
+        {
+          "id": "accepted-report-consistency",
+          "needs": [
+            "python"
+          ],
+          "run": "uv run python scripts/ci_report_consistency.py --validate-only artifacts/math01/report.json"
+        }
+      ],
+      "note": "Chapter 30 has no new executions. This validates the accepted report, unmodified, that its tables are read from."
+    }
+  }
+}

@@ -1,0 +1,15 @@
+DIGEST 1821ea9735814667d2ed4787e635a6ab
+FP7.Bind_simpson_men
+R84:89 Stdlib.QArith.QArith <> <> lib
+R120:136 P7.SimpsonParadox <> <> lib
+R218:246 P7.SimpsonParadox <> simpson_men thm
+R329:357 P7.SimpsonParadox <> simpson_men thm
+def 371:380 <> proof_spec
+R397:399 Stdlib.QArith.QArith_base <> ::Q_scope:x_'<'_x not
+R393:395 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R401:403 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+prf 416:425 <> proof_bind
+R429:438 P7.Bind_simpson_men <> proof_spec def
+R455:483 P7.SimpsonParadox <> simpson_men thm
+R455:483 P7.SimpsonParadox <> simpson_men thm
+R552:561 P7.Bind_simpson_men <> proof_bind thm

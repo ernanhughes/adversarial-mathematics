@@ -1,0 +1,358 @@
+{
+  "schema": "math-proof-result/1",
+  "investigation": "T1-CUBE-TUTORIAL",
+  "name": "cube-tutorial",
+  "title": "Tutorial: n³ − n is divisible by 6, and a generalization that fails",
+  "run_id": "20261114T001509Z-429adb22",
+  "started": "2026-11-14T00:15:09Z",
+  "finished": "2026-11-14T00:15:26Z",
+  "contract": {
+    "path": "experiments/investigations/t1-cube-tutorial/investigation.json",
+    "sha256": "3d4099443b4aeffebbb7ec8a5cc8c969cf4f5edd946e408e5a68551c4f18b8d4",
+    "version": 1,
+    "status": "tutorial_demonstration"
+  },
+  "environment": {
+    "image_id": "sha256:740060851014b4781fe54d8b08aaa5a2d36c35400fd0064d1944aebc3d740bda",
+    "mathenv_build_info_sha256": "8cba3e426fccbc72bdd172cf3cf9fb72b4a5c2488119b3b82892913828cf6b7d",
+    "lean_command": [
+      "lake",
+      "env",
+      "lean"
+    ],
+    "rocq_command": [
+      "rocq",
+      "compile"
+    ],
+    "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "rocq_version": "The Rocq Prover, version 9.0.1",
+    "core_lean_command": "lean",
+    "core_lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "python": "3.13.9",
+    "sympy": "1.14.0",
+    "source_commit": "17d01d5bfbfba79acf75ef6199ae7d45c9cb51c4",
+    "source_tracked_files_modified": true,
+    "source_tracked_changes": {
+      "status_count": 1,
+      "status_sample": [
+        " M scripts/generate_math01_case_manifest.py"
+      ],
+      "content_changed_count": 0,
+      "content_changed": []
+    },
+    "checked_files_vs_commit": {
+      "all_identical": true,
+      "files": {
+        "experiments/investigations/t1-cube-tutorial/investigation.json": {
+          "file_sha256": "3d4099443b4aeffebbb7ec8a5cc8c969cf4f5edd946e408e5a68551c4f18b8d4",
+          "commit_sha256": "3d4099443b4aeffebbb7ec8a5cc8c969cf4f5edd946e408e5a68551c4f18b8d4",
+          "identical": true
+        },
+        "formal/lean/CubeTutorial.lean": {
+          "file_sha256": "d7ed78957514dc30dda128af1fb2fdfca28191ecc6b5e2c75807df10388b3be5",
+          "commit_sha256": "d7ed78957514dc30dda128af1fb2fdfca28191ecc6b5e2c75807df10388b3be5",
+          "identical": true
+        }
+      }
+    }
+  },
+  "evidence_kind": "kernel",
+  "tutorial": true,
+  "pinned_toolchain": true,
+  "systems_run": [
+    "lean",
+    "python"
+  ],
+  "checks": [
+    {
+      "id": "lean",
+      "kind": "kernel",
+      "system": "lean",
+      "label": "Lean (core)",
+      "file": "formal/lean/CubeTutorial.lean",
+      "source_sha256": "d7ed78957514dc30dda128af1fb2fdfca28191ecc6b5e2c75807df10388b3be5",
+      "exit_code": 0,
+      "declarations": [
+        {
+          "system": "lean4",
+          "declaration": "CubeTutorial.six_dvd_cube_sub",
+          "kernel_version": "4.35.0",
+          "source_file": "formal/lean/CubeTutorial.lean",
+          "source_sha256": "d7ed78957514dc30dda128af1fb2fdfca28191ecc6b5e2c75807df10388b3be5",
+          "spec_sha256": "97529aaeacaa9fa768ebb16089d0f5c1f9c95afb136207d165043a04b36184d4",
+          "source_accepted": true,
+          "present": true,
+          "structural_type": "(f d (c Nat []) (a (a (a (a (c Dvd.dvd [0]) (c Nat [])) (c Nat.instDvd [])) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 6)) (a (c instOfNatNat []) (n 6)))) (a (a (a (a (a (a (c HSub.hSub [0 0 0]) (c Nat [])) (c Nat [])) (c Nat [])) (a (a (c instHSub [0]) (c Nat [])) (c instSubNat []))) (a (a (a (a (a (a (c HPow.hPow [0 0 0]) (c Nat [])) (c Nat [])) (c Nat [])) (a (a (a (c instHPow [0 0]) (c Nat [])) (c Nat [])) (a (a (c instPowNat [0]) (c Nat [])) (c instNatPowNat [])))) (b 0)) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 3)) (a (c instOfNatNat []) (n 3))))) (b 0))))",
+          "type_fingerprint": "1b1854ad83db4ee39260d70f0b76511a2469ac3feda27fe47ab9a5f8c946d988",
+          "local_type_dependencies": [],
+          "binding_accepted": true,
+          "axioms": [
+            "propext"
+          ],
+          "binding_axioms": [
+            "propext"
+          ],
+          "diagnostics": [],
+          "proposition": "T1-P01",
+          "accepted": true,
+          "reasons": []
+        },
+        {
+          "system": "lean4",
+          "declaration": "CubeTutorial.four_not_dvd",
+          "kernel_version": "4.35.0",
+          "source_file": "formal/lean/CubeTutorial.lean",
+          "source_sha256": "d7ed78957514dc30dda128af1fb2fdfca28191ecc6b5e2c75807df10388b3be5",
+          "spec_sha256": "34521e9f8ea013f1c88ee1bfa60d5ea927b89ad407035d0b3b428f9bbcbcfa40",
+          "source_accepted": true,
+          "present": true,
+          "structural_type": "(a (c Not []) (a (a (a (a (c Dvd.dvd [0]) (c Nat [])) (c Nat.instDvd [])) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 4)) (a (c instOfNatNat []) (n 4)))) (a (a (a (a (a (a (c HSub.hSub [0 0 0]) (c Nat [])) (c Nat [])) (c Nat [])) (a (a (c instHSub [0]) (c Nat [])) (c instSubNat []))) (a (a (a (a (a (a (c HPow.hPow [0 0 0]) (c Nat [])) (c Nat [])) (c Nat [])) (a (a (a (c instHPow [0 0]) (c Nat [])) (c Nat [])) (a (a (c instPowNat [0]) (c Nat [])) (c instNatPowNat [])))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 2)) (a (c instOfNatNat []) (n 2)))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 4)) (a (c instOfNatNat []) (n 4))))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 2)) (a (c instOfNatNat []) (n 2))))))",
+          "type_fingerprint": "37414551e64d5158bae8fff4128b2c256feeb73f9fdb76e270a12f4630d93522",
+          "local_type_dependencies": [],
+          "binding_accepted": true,
+          "axioms": [
+            "propext"
+          ],
+          "binding_axioms": [
+            "propext"
+          ],
+          "diagnostics": [],
+          "proposition": "T1-P02",
+          "accepted": true,
+          "reasons": []
+        },
+        {
+          "system": "lean4",
+          "declaration": "CubeTutorial.generalization_false",
+          "kernel_version": "4.35.0",
+          "source_file": "formal/lean/CubeTutorial.lean",
+          "source_sha256": "d7ed78957514dc30dda128af1fb2fdfca28191ecc6b5e2c75807df10388b3be5",
+          "spec_sha256": "c25fda69a592384816d86c923a2902a7c0db5a003dafa16ba24fe223512dd641",
+          "source_accepted": true,
+          "present": true,
+          "structural_type": "(a (c Not []) (f d (c Nat []) (f d (c Nat []) (f d (a (a (a (a (c LE.le [0]) (c Nat [])) (c instLENat [])) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 1)) (a (c instOfNatNat []) (n 1)))) (b 1)) (a (a (a (a (c Dvd.dvd [0]) (c Nat [])) (c Nat.instDvd [])) (b 2)) (a (a (a (a (a (a (c HSub.hSub [0 0 0]) (c Nat [])) (c Nat [])) (c Nat [])) (a (a (c instHSub [0]) (c Nat [])) (c instSubNat []))) (a (a (a (a (a (a (c HPow.hPow [0 0 0]) (c Nat [])) (c Nat [])) (c Nat [])) (a (a (a (c instHPow [0 0]) (c Nat [])) (c Nat [])) (a (a (c instPowNat [0]) (c Nat [])) (c instNatPowNat [])))) (b 1)) (b 2))) (b 1)))))))",
+          "type_fingerprint": "415582ed999e57d7f4d5fc507da94ea56beb748e62d9dc14b936aebccd3ccd6e",
+          "local_type_dependencies": [],
+          "binding_accepted": true,
+          "axioms": [
+            "propext"
+          ],
+          "binding_axioms": [
+            "propext"
+          ],
+          "diagnostics": [],
+          "proposition": "T1-P03",
+          "accepted": true,
+          "reasons": []
+        },
+        {
+          "system": "lean4",
+          "declaration": "CubeTutorial.three_dvd_cube_sub",
+          "kernel_version": "4.35.0",
+          "source_file": "formal/lean/CubeTutorial.lean",
+          "source_sha256": "d7ed78957514dc30dda128af1fb2fdfca28191ecc6b5e2c75807df10388b3be5",
+          "spec_sha256": "9a50f5f900e7ec7dceae384d607e53d57c95b9de4fb38a6b4a05d5f5e523d1a0",
+          "source_accepted": true,
+          "present": true,
+          "structural_type": "(f d (c Nat []) (a (a (a (a (c Dvd.dvd [0]) (c Nat [])) (c Nat.instDvd [])) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 3)) (a (c instOfNatNat []) (n 3)))) (a (a (a (a (a (a (c HSub.hSub [0 0 0]) (c Nat [])) (c Nat [])) (c Nat [])) (a (a (c instHSub [0]) (c Nat [])) (c instSubNat []))) (a (a (a (a (a (a (c HPow.hPow [0 0 0]) (c Nat [])) (c Nat [])) (c Nat [])) (a (a (a (c instHPow [0 0]) (c Nat [])) (c Nat [])) (a (a (c instPowNat [0]) (c Nat [])) (c instNatPowNat [])))) (b 0)) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 3)) (a (c instOfNatNat []) (n 3))))) (b 0))))",
+          "type_fingerprint": "2ac15c57188fbba3c66bb9a9e2a2012910ee42d4c8d14e7cb12391cd22f45fd8",
+          "local_type_dependencies": [],
+          "binding_accepted": true,
+          "axioms": [
+            "propext"
+          ],
+          "binding_axioms": [
+            "propext"
+          ],
+          "diagnostics": [],
+          "proposition": "T1-P04",
+          "accepted": true,
+          "reasons": []
+        }
+      ],
+      "status": "passed",
+      "logs": {
+        "lean/accept.log": "435ae3f867337cd429b2d6f654db584faa826137e8209a8223aa537174923c06",
+        "lean/export.log": "2cf9b07c69f5006f6310c014cac731160817fa04394e8f7978b58e890527ea77"
+      }
+    },
+    {
+      "id": "compute",
+      "kind": "computation",
+      "label": "Python (exact integer arithmetic)",
+      "observed": "exit 0, verdict claim_holds_generalization_refuted",
+      "system": "python",
+      "command": [
+        "math_engine.proofs.cube_compute",
+        "--up-to",
+        "10000"
+      ],
+      "exit_code": 0,
+      "expect_exit": 0,
+      "missing_stdout": [],
+      "record": {
+        "schema": "t1-cube-compute/1",
+        "claim": "6 divides n^3 - n",
+        "checked_n": "0..10000",
+        "claim_failures": [],
+        "generalization": "k divides n^k - n",
+        "checked_k": "1..12",
+        "checked_generalization_n": "0..12",
+        "k_that_hold_on_this_range": [
+          1,
+          2,
+          3,
+          5,
+          7,
+          11
+        ],
+        "k_that_fail": [
+          4,
+          6,
+          8,
+          9,
+          10,
+          12
+        ],
+        "first_counterexample": {
+          "k": 4,
+          "n": 2
+        },
+        "witness_value": 14,
+        "verdict": "claim_holds_generalization_refuted"
+      },
+      "status": "passed",
+      "logs": {
+        "compute/record.json": "d633bf3daf01e46b1d4318098707e22db79bebd3196c0d83f6e7f6af85ac0dec",
+        "compute/run.log": "40ae4b8e61e8c1e115eb36c42768db7244c90d20d61e582df9591fbfb0a0e768"
+      }
+    }
+  ],
+  "controls": [
+    {
+      "id": "lean-wrong-modulus",
+      "kind": "mutation",
+      "system": "lean",
+      "why": "12 does not divide 2³ − 2 = 6; the proof must not go through. Lean reports the failure where the case analysis stops working, a few lines below the statement, hence the window of 8.",
+      "change": {
+        "find": "theorem six_dvd_cube_sub (n : Nat) : 6 ∣ n ^ 3 - n",
+        "replace": "theorem six_dvd_cube_sub (n : Nat) : 12 ∣ n ^ 3 - n",
+        "line": 15
+      },
+      "exit_code": 1,
+      "first_error_line": 22,
+      "observed": "rejected at the mutation",
+      "status": "passed",
+      "logs": {
+        "lean-wrong-modulus/run.log": "dc0ce8fbd81b0843d7e637cb1dd00a85a169db212e2ac90066de4ec85097e471"
+      }
+    },
+    {
+      "id": "lean-wrong-witness",
+      "kind": "mutation",
+      "system": "lean",
+      "why": "7 does divide 14, so the claim that it does not is false; the kernel must refuse it.",
+      "change": {
+        "find": "theorem four_not_dvd : ¬ 4 ∣ 2 ^ 4 - 2",
+        "replace": "theorem four_not_dvd : ¬ 7 ∣ 2 ^ 4 - 2",
+        "line": 25
+      },
+      "exit_code": 1,
+      "first_error_line": 25,
+      "observed": "rejected at the mutation",
+      "status": "passed",
+      "logs": {
+        "lean-wrong-witness/run.log": "be28228882a8f67338d9a68878864278dfde399ec99d3ebbad08e800d2de67c8"
+      }
+    },
+    {
+      "id": "lean-prime-witness",
+      "kind": "mutation",
+      "system": "lean",
+      "why": "k = 3 is prime and 3 divides 2³ − 2 = 6, so it is no counterexample; the refutation must not go through.",
+      "change": {
+        "find": "(h 4 2 (by decide))",
+        "replace": "(h 3 2 (by decide))",
+        "line": 29
+      },
+      "exit_code": 1,
+      "first_error_line": 29,
+      "observed": "rejected at the mutation",
+      "status": "passed",
+      "logs": {
+        "lean-prime-witness/run.log": "b021ce0226b21c2ff0b928c3714fde8930009f864b5de1a4a56b522831120340"
+      }
+    },
+    {
+      "id": "lean-binding-wrong-statement",
+      "kind": "binding",
+      "system": "lean",
+      "why": "The identity check must refuse to attach the theorem to a stronger statement.",
+      "decl": "six_dvd_cube_sub",
+      "statement": "∀ n : Nat, 12 ∣ n ^ 3 - n",
+      "observed": "binding refused",
+      "status": "passed",
+      "logs": {
+        "lean-binding-wrong-statement/export.log": "93e7dd531eed13cf13c6c78408d19d82592db592de769621e3388e16b087e47c"
+      }
+    },
+    {
+      "id": "compute-claim-all-k",
+      "kind": "computation",
+      "label": "Python (exact integer arithmetic)",
+      "observed": "exit 1, verdict claim_holds_generalization_refuted",
+      "system": "python",
+      "command": [
+        "math_engine.proofs.cube_compute",
+        "--claim-all-k"
+      ],
+      "exit_code": 1,
+      "expect_exit": 1,
+      "missing_stdout": [],
+      "record": {
+        "schema": "t1-cube-compute/1",
+        "claim": "6 divides n^3 - n",
+        "checked_n": "0..10000",
+        "claim_failures": [],
+        "generalization": "k divides n^k - n",
+        "checked_k": "1..12",
+        "checked_generalization_n": "0..12",
+        "k_that_hold_on_this_range": [
+          1,
+          2,
+          3,
+          5,
+          7,
+          11
+        ],
+        "k_that_fail": [
+          4,
+          6,
+          8,
+          9,
+          10,
+          12
+        ],
+        "first_counterexample": {
+          "k": 4,
+          "n": 2
+        },
+        "witness_value": 14,
+        "verdict": "claim_holds_generalization_refuted"
+      },
+      "status": "passed",
+      "logs": {
+        "compute-claim-all-k/record.json": "d633bf3daf01e46b1d4318098707e22db79bebd3196c0d83f6e7f6af85ac0dec",
+        "compute-claim-all-k/run.log": "63cc6d2e1b95d72ecb629be2eafebd4b312b603dc0d50299f2857fb627bbe3cc"
+      },
+      "why": "Assert the generalization: the computation must refuse it and name the counterexample."
+    }
+  ],
+  "approvals": {
+    "correspondence": "T1-CORR-01",
+    "valid": 0,
+    "records": []
+  },
+  "status": "kernel_checked_correspondence_pending",
+  "status_text": "Kernel-checked on the pinned toolchain. The correspondence between the claim and the formal statements awaits the author's approval, so no formal finding is attached yet."
+}

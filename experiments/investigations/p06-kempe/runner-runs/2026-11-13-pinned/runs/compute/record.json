@@ -1,0 +1,93 @@
+{
+  "schema": "p06-kempe-compute/1",
+  "regions": 25,
+  "boundaries": 69,
+  "dropped": [],
+  "x_neighbours_in_heawood_order": [
+    "R3",
+    "B3",
+    "R4",
+    "G3",
+    "Y3"
+  ],
+  "red_green_region_of_1": [
+    "G1",
+    "G2",
+    "Gout",
+    "R1",
+    "R2",
+    "R3"
+  ],
+  "red_yellow_region_of_3": [
+    "R4",
+    "R5",
+    "R6",
+    "Y4",
+    "Y5",
+    "Yout"
+  ],
+  "both_swaps_clash": [
+    [
+      "Gout",
+      "Yout"
+    ]
+  ],
+  "both_swaps_free": [
+    "r"
+  ],
+  "red_yellow_region_of_3_after_first_swap": [
+    "G1",
+    "G2",
+    "Gout",
+    "R4",
+    "R5",
+    "R6",
+    "Y1",
+    "Y2",
+    "Y3",
+    "Y4",
+    "Y5",
+    "Yout"
+  ],
+  "a_four_colouring_of_the_whole_map": {
+    "Gout": "r",
+    "Yout": "b",
+    "B3": "y",
+    "Y3": "b",
+    "G3": "y",
+    "Bout": "g",
+    "R3": "r",
+    "R4": "r",
+    "Y1": "b",
+    "B1": "g",
+    "R1": "r",
+    "G1": "b",
+    "Y2": "y",
+    "G2": "g",
+    "R2": "y",
+    "B2": "g",
+    "X": "g",
+    "B4": "b",
+    "G4": "y",
+    "Y4": "r",
+    "R5": "g",
+    "G5": "b",
+    "Y5": "r",
+    "R6": "y",
+    "B5": "g"
+  },
+  "steps": {
+    "printed_colouring_proper": true,
+    "x_has_five_neighbours_rbrgy": true,
+    "two_and_five_same_blue_yellow_region": true,
+    "two_and_four_same_blue_green_region": true,
+    "one_red_green_region_avoids_four": true,
+    "three_red_yellow_region_avoids_five": true,
+    "single_red_green_swap_frees_nothing": true,
+    "single_red_yellow_swap_frees_nothing": true,
+    "both_swaps_from_original_colouring_clash": true,
+    "second_region_recomputed_frees_nothing": true,
+    "whole_map_is_four_colourable_anyway": true
+  },
+  "verdict": "kempe_step_fails_as_heawood_says"
+}

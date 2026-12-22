@@ -1,0 +1,597 @@
+{
+  "schema": "math-proof-result/1",
+  "investigation": "N1-FERMAT-01",
+  "name": "fermat",
+  "title": "Fermat's primes and Euler's 641",
+  "run_id": "20261113T121659Z-e91fdfcd",
+  "started": "2026-11-13T12:16:59Z",
+  "finished": "2026-11-13T12:17:55Z",
+  "contract": {
+    "path": "experiments/investigations/n1-fermat/investigation.json",
+    "sha256": "ef384bbfd65f8bdaca0f466cb252a855dc3b9e2578fcb24b83a69eb4d71d0704",
+    "version": 1,
+    "status": "draft_pending_author_review"
+  },
+  "environment": {
+    "image_id": "sha256:740060851014b4781fe54d8b08aaa5a2d36c35400fd0064d1944aebc3d740bda",
+    "mathenv_build_info_sha256": "8cba3e426fccbc72bdd172cf3cf9fb72b4a5c2488119b3b82892913828cf6b7d",
+    "lean_command": [
+      "lake",
+      "env",
+      "lean"
+    ],
+    "rocq_command": [
+      "rocq",
+      "compile"
+    ],
+    "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "rocq_version": "The Rocq Prover, version 9.0.1",
+    "python": "3.13.9",
+    "sympy": "1.14.0",
+    "source_commit": "d4189aca3ca41b354f996b6d8db70aaed2ba8305",
+    "source_tracked_files_modified": true
+  },
+  "pinned_toolchain": true,
+  "systems_run": [
+    "lean",
+    "python",
+    "rocq"
+  ],
+  "checks": [
+    {
+      "id": "lean",
+      "kind": "kernel",
+      "system": "lean",
+      "file": "formal/lean/FermatEuler.lean",
+      "source_sha256": "bd5d3cd6fc8c9b66b6689651a9bfc59ab3b192f7d801434e74fcccdbdf3b3b6d",
+      "exit_code": 0,
+      "declarations": [
+        {
+          "system": "lean4",
+          "declaration": "FermatEuler.fermat_claim_false",
+          "kernel_version": "4.35.0",
+          "source_file": "formal/lean/FermatEuler.lean",
+          "source_sha256": "bd5d3cd6fc8c9b66b6689651a9bfc59ab3b192f7d801434e74fcccdbdf3b3b6d",
+          "spec_sha256": "ecd47584f7f18646a4b79cdc4511f8e5eb10050196b6ba944c65542c58540e54",
+          "source_accepted": true,
+          "present": true,
+          "structural_type": "(a (c Not []) (f d (c Nat []) (a (c Nat.Prime []) (a (a (a (a (a (a (c HAdd.hAdd [0 0 0]) (c Nat [])) (c Nat [])) (c Nat [])) (a (a (c instHAdd [0]) (c Nat [])) (c instAddNat []))) (a (a (a (a (a (a (c HPow.hPow [0 0 0]) (c Nat [])) (c Nat [])) (c Nat [])) (a (a (a (c instHPow [0 0]) (c Nat [])) (c Nat [])) (a (a (c NPow.toPow [0]) (c Nat [])) (a (a (c Monoid.toNPow [0]) (c Nat [])) (c Nat.instMonoid []))))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 2)) (a (c instOfNatNat []) (n 2)))) (a (a (a (a (a (a (c HPow.hPow [0 0 0]) (c Nat [])) (c Nat [])) (c Nat [])) (a (a (a (c instHPow [0 0]) (c Nat [])) (c Nat [])) (a (a (c NPow.toPow [0]) (c Nat [])) (a (a (c Monoid.toNPow [0]) (c Nat [])) (c Nat.instMonoid []))))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 2)) (a (c instOfNatNat []) (n 2)))) (b 0)))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 1)) (a (c instOfNatNat []) (n 1)))))))",
+          "type_fingerprint": "3d1126e3fda7b7a8e6057b1b209f71718d6832df7e06c6aac2dfba02f90aeebf",
+          "local_type_dependencies": [],
+          "binding_accepted": true,
+          "axioms": [
+            "propext"
+          ],
+          "binding_axioms": [
+            "propext"
+          ],
+          "diagnostics": [],
+          "proposition": "N1-P01",
+          "accepted": true,
+          "reasons": []
+        },
+        {
+          "system": "lean4",
+          "declaration": "FermatEuler.euler_divisor",
+          "kernel_version": "4.35.0",
+          "source_file": "formal/lean/FermatEuler.lean",
+          "source_sha256": "bd5d3cd6fc8c9b66b6689651a9bfc59ab3b192f7d801434e74fcccdbdf3b3b6d",
+          "spec_sha256": "5dd95f0ddf2b1c9aad7258aac8548f5422a501462916055d06bd0a74fe2ae66e",
+          "source_accepted": true,
+          "present": true,
+          "structural_type": "(a (a (a (a (c Dvd.dvd [0]) (c Nat [])) (c Nat.instDvd [])) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 641)) (a (c instOfNatNat []) (n 641)))) (a (a (a (a (a (a (c HAdd.hAdd [0 0 0]) (c Nat [])) (c Nat [])) (c Nat [])) (a (a (c instHAdd [0]) (c Nat [])) (c instAddNat []))) (a (a (a (a (a (a (c HPow.hPow [0 0 0]) (c Nat [])) (c Nat [])) (c Nat [])) (a (a (a (c instHPow [0 0]) (c Nat [])) (c Nat [])) (a (a (c NPow.toPow [0]) (c Nat [])) (a (a (c Monoid.toNPow [0]) (c Nat [])) (c Nat.instMonoid []))))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 2)) (a (c instOfNatNat []) (n 2)))) (a (a (a (a (a (a (c HPow.hPow [0 0 0]) (c Nat [])) (c Nat [])) (c Nat [])) (a (a (a (c instHPow [0 0]) (c Nat [])) (c Nat [])) (a (a (c NPow.toPow [0]) (c Nat [])) (a (a (c Monoid.toNPow [0]) (c Nat [])) (c Nat.instMonoid []))))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 2)) (a (c instOfNatNat []) (n 2)))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 5)) (a (c instOfNatNat []) (n 5)))))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 1)) (a (c instOfNatNat []) (n 1)))))",
+          "type_fingerprint": "f3fe7e0294e8b90f3026df45746318af3185c6399b9374df5b0d1e4d96332342",
+          "local_type_dependencies": [],
+          "binding_accepted": true,
+          "axioms": [
+            "propext"
+          ],
+          "binding_axioms": [
+            "propext"
+          ],
+          "diagnostics": [],
+          "proposition": "N1-P02",
+          "accepted": true,
+          "reasons": []
+        },
+        {
+          "system": "lean4",
+          "declaration": "FermatEuler.euler_factorization",
+          "kernel_version": "4.35.0",
+          "source_file": "formal/lean/FermatEuler.lean",
+          "source_sha256": "bd5d3cd6fc8c9b66b6689651a9bfc59ab3b192f7d801434e74fcccdbdf3b3b6d",
+          "spec_sha256": "8f324ab97b86138bc92eacdff7d5c41d2c5a94f13e50637219098fac73fac6f5",
+          "source_accepted": true,
+          "present": true,
+          "structural_type": "(a (a (a (c Eq [(s 0)]) (c Nat [])) (a (a (a (a (a (a (c HAdd.hAdd [0 0 0]) (c Nat [])) (c Nat [])) (c Nat [])) (a (a (c instHAdd [0]) (c Nat [])) (c instAddNat []))) (a (a (a (a (a (a (c HPow.hPow [0 0 0]) (c Nat [])) (c Nat [])) (c Nat [])) (a (a (a (c instHPow [0 0]) (c Nat [])) (c Nat [])) (a (a (c NPow.toPow [0]) (c Nat [])) (a (a (c Monoid.toNPow [0]) (c Nat [])) (c Nat.instMonoid []))))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 2)) (a (c instOfNatNat []) (n 2)))) (a (a (a (a (a (a (c HPow.hPow [0 0 0]) (c Nat [])) (c Nat [])) (c Nat [])) (a (a (a (c instHPow [0 0]) (c Nat [])) (c Nat [])) (a (a (c NPow.toPow [0]) (c Nat [])) (a (a (c Monoid.toNPow [0]) (c Nat [])) (c Nat.instMonoid []))))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 2)) (a (c instOfNatNat []) (n 2)))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 5)) (a (c instOfNatNat []) (n 5)))))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 1)) (a (c instOfNatNat []) (n 1))))) (a (a (a (a (a (a (c HMul.hMul [0 0 0]) (c Nat [])) (c Nat [])) (c Nat [])) (a (a (c instHMul [0]) (c Nat [])) (c instMulNat []))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 641)) (a (c instOfNatNat []) (n 641)))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 6700417)) (a (c instOfNatNat []) (n 6700417)))))",
+          "type_fingerprint": "67d7c33753788f952e82af1f17897c7d20dfddb521c28b19cad709a7b296d3f7",
+          "local_type_dependencies": [],
+          "binding_accepted": true,
+          "axioms": [
+            "propext"
+          ],
+          "binding_axioms": [
+            "propext"
+          ],
+          "diagnostics": [],
+          "proposition": "N1-P03",
+          "accepted": true,
+          "reasons": []
+        },
+        {
+          "system": "lean4",
+          "declaration": "FermatEuler.fifth_value",
+          "kernel_version": "4.35.0",
+          "source_file": "formal/lean/FermatEuler.lean",
+          "source_sha256": "bd5d3cd6fc8c9b66b6689651a9bfc59ab3b192f7d801434e74fcccdbdf3b3b6d",
+          "spec_sha256": "8e6a4a2de35de6af7c0230ccb28b29a19af254bbc0deb4f0f0c471772b8cc289",
+          "source_accepted": true,
+          "present": true,
+          "structural_type": "(a (a (a (c Eq [(s 0)]) (c Nat [])) (a (a (a (a (a (a (c HAdd.hAdd [0 0 0]) (c Nat [])) (c Nat [])) (c Nat [])) (a (a (c instHAdd [0]) (c Nat [])) (c instAddNat []))) (a (a (a (a (a (a (c HPow.hPow [0 0 0]) (c Nat [])) (c Nat [])) (c Nat [])) (a (a (a (c instHPow [0 0]) (c Nat [])) (c Nat [])) (a (a (c NPow.toPow [0]) (c Nat [])) (a (a (c Monoid.toNPow [0]) (c Nat [])) (c Nat.instMonoid []))))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 2)) (a (c instOfNatNat []) (n 2)))) (a (a (a (a (a (a (c HPow.hPow [0 0 0]) (c Nat [])) (c Nat [])) (c Nat [])) (a (a (a (c instHPow [0 0]) (c Nat [])) (c Nat [])) (a (a (c NPow.toPow [0]) (c Nat [])) (a (a (c Monoid.toNPow [0]) (c Nat [])) (c Nat.instMonoid []))))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 2)) (a (c instOfNatNat []) (n 2)))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 5)) (a (c instOfNatNat []) (n 5)))))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 1)) (a (c instOfNatNat []) (n 1))))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 4294967297)) (a (c instOfNatNat []) (n 4294967297))))",
+          "type_fingerprint": "74f0b07301e13496a21a23f6a975b9b0ab836c565654fdb2ea2210c8b500b5d5",
+          "local_type_dependencies": [],
+          "binding_accepted": true,
+          "axioms": [
+            "propext"
+          ],
+          "binding_axioms": [
+            "propext"
+          ],
+          "diagnostics": [],
+          "proposition": "N1-P04",
+          "accepted": true,
+          "reasons": []
+        },
+        {
+          "system": "lean4",
+          "declaration": "FermatEuler.first_five_prime",
+          "kernel_version": "4.35.0",
+          "source_file": "formal/lean/FermatEuler.lean",
+          "source_sha256": "bd5d3cd6fc8c9b66b6689651a9bfc59ab3b192f7d801434e74fcccdbdf3b3b6d",
+          "spec_sha256": "3e1e21b4653e67d04ef65515383994d94c11c6990e09f525f7f981bcf93f9847",
+          "source_accepted": true,
+          "present": true,
+          "structural_type": "(a (a (c And []) (a (c Nat.Prime []) (a (a (a (a (a (a (c HAdd.hAdd [0 0 0]) (c Nat [])) (c Nat [])) (c Nat [])) (a (a (c instHAdd [0]) (c Nat [])) (c instAddNat []))) (a (a (a (a (a (a (c HPow.hPow [0 0 0]) (c Nat [])) (c Nat [])) (c Nat [])) (a (a (a (c instHPow [0 0]) (c Nat [])) (c Nat [])) (a (a (c NPow.toPow [0]) (c Nat [])) (a (a (c Monoid.toNPow [0]) (c Nat [])) (c Nat.instMonoid []))))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 2)) (a (c instOfNatNat []) (n 2)))) (a (a (a (a (a (a (c HPow.hPow [0 0 0]) (c Nat [])) (c Nat [])) (c Nat [])) (a (a (a (c instHPow [0 0]) (c Nat [])) (c Nat [])) (a (a (c NPow.toPow [0]) (c Nat [])) (a (a (c Monoid.toNPow [0]) (c Nat [])) (c Nat.instMonoid []))))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 2)) (a (c instOfNatNat []) (n 2)))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 0)) (a (c instOfNatNat []) (n 0)))))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 1)) (a (c instOfNatNat []) (n 1)))))) (a (a (c And []) (a (c Nat.Prime []) (a (a (a (a (a (a (c HAdd.hAdd [0 0 0]) (c Nat [])) (c Nat [])) (c Nat [])) (a (a (c instHAdd [0]) (c Nat [])) (c instAddNat []))) (a (a (a (a (a (a (c HPow.hPow [0 0 0]) (c Nat [])) (c Nat [])) (c Nat [])) (a (a (a (c instHPow [0 0]) (c Nat [])) (c Nat [])) (a (a (c NPow.toPow [0]) (c Nat [])) (a (a (c Monoid.toNPow [0]) (c Nat [])) (c Nat.instMonoid []))))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 2)) (a (c instOfNatNat []) (n 2)))) (a (a (a (a (a (a (c HPow.hPow [0 0 0]) (c Nat [])) (c Nat [])) (c Nat [])) (a (a (a (c instHPow [0 0]) (c Nat [])) (c Nat [])) (a (a (c NPow.toPow [0]) (c Nat [])) (a (a (c Monoid.toNPow [0]) (c Nat [])) (c Nat.instMonoid []))))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 2)) (a (c instOfNatNat []) (n 2)))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 1)) (a (c instOfNatNat []) (n 1)))))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 1)) (a (c instOfNatNat []) (n 1)))))) (a (a (c And []) (a (c Nat.Prime []) (a (a (a (a (a (a (c HAdd.hAdd [0 0 0]) (c Nat [])) (c Nat [])) (c Nat [])) (a (a (c instHAdd [0]) (c Nat [])) (c instAddNat []))) (a (a (a (a (a (a (c HPow.hPow [0 0 0]) (c Nat [])) (c Nat [])) (c Nat [])) (a (a (a (c instHPow [0 0]) (c Nat [])) (c Nat [])) (a (a (c NPow.toPow [0]) (c Nat [])) (a (a (c Monoid.toNPow [0]) (c Nat [])) (c Nat.instMonoid []))))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 2)) (a (c instOfNatNat []) (n 2)))) (a (a (a (a (a (a (c HPow.hPow [0 0 0]) (c Nat [])) (c Nat [])) (c Nat [])) (a (a (a (c instHPow [0 0]) (c Nat [])) (c Nat [])) (a (a (c NPow.toPow [0]) (c Nat [])) (a (a (c Monoid.toNPow [0]) (c Nat [])) (c Nat.instMonoid []))))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 2)) (a (c instOfNatNat []) (n 2)))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 2)) (a (c instOfNatNat []) (n 2)))))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 1)) (a (c instOfNatNat []) (n 1)))))) (a (a (c And []) (a (c Nat.Prime []) (a (a (a (a (a (a (c HAdd.hAdd [0 0 0]) (c Nat [])) (c Nat [])) (c Nat [])) (a (a (c instHAdd [0]) (c Nat [])) (c instAddNat []))) (a (a (a (a (a (a (c HPow.hPow [0 0 0]) (c Nat [])) (c Nat [])) (c Nat [])) (a (a (a (c instHPow [0 0]) (c Nat [])) (c Nat [])) (a (a (c NPow.toPow [0]) (c Nat [])) (a (a (c Monoid.toNPow [0]) (c Nat [])) (c Nat.instMonoid []))))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 2)) (a (c instOfNatNat []) (n 2)))) (a (a (a (a (a (a (c HPow.hPow [0 0 0]) (c Nat [])) (c Nat [])) (c Nat [])) (a (a (a (c instHPow [0 0]) (c Nat [])) (c Nat [])) (a (a (c NPow.toPow [0]) (c Nat [])) (a (a (c Monoid.toNPow [0]) (c Nat [])) (c Nat.instMonoid []))))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 2)) (a (c instOfNatNat []) (n 2)))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 3)) (a (c instOfNatNat []) (n 3)))))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 1)) (a (c instOfNatNat []) (n 1)))))) (a (c Nat.Prime []) (a (a (a (a (a (a (c HAdd.hAdd [0 0 0]) (c Nat [])) (c Nat [])) (c Nat [])) (a (a (c instHAdd [0]) (c Nat [])) (c instAddNat []))) (a (a (a (a (a (a (c HPow.hPow [0 0 0]) (c Nat [])) (c Nat [])) (c Nat [])) (a (a (a (c instHPow [0 0]) (c Nat [])) (c Nat [])) (a (a (c NPow.toPow [0]) (c Nat [])) (a (a (c Monoid.toNPow [0]) (c Nat [])) (c Nat.instMonoid []))))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 2)) (a (c instOfNatNat []) (n 2)))) (a (a (a (a (a (a (c HPow.hPow [0 0 0]) (c Nat [])) (c Nat [])) (c Nat [])) (a (a (a (c instHPow [0 0]) (c Nat [])) (c Nat [])) (a (a (c NPow.toPow [0]) (c Nat [])) (a (a (c Monoid.toNPow [0]) (c Nat [])) (c Nat.instMonoid []))))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 2)) (a (c instOfNatNat []) (n 2)))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 4)) (a (c instOfNatNat []) (n 4)))))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 1)) (a (c instOfNatNat []) (n 1)))))))))",
+          "type_fingerprint": "b814b1695a1e4090554a11f7e1a9dfd899032b2105a54af038aa4455f8f36644",
+          "local_type_dependencies": [],
+          "binding_accepted": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "binding_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "diagnostics": [],
+          "proposition": "N1-P05",
+          "accepted": true,
+          "reasons": []
+        },
+        {
+          "system": "lean4",
+          "declaration": "FermatEuler.cofactor_prime",
+          "kernel_version": "4.35.0",
+          "source_file": "formal/lean/FermatEuler.lean",
+          "source_sha256": "bd5d3cd6fc8c9b66b6689651a9bfc59ab3b192f7d801434e74fcccdbdf3b3b6d",
+          "spec_sha256": "2c62bc789d12df4040f6ee6326c59e6b3d3fbfb638b85f8d5043a6dc2cbb15e7",
+          "source_accepted": true,
+          "present": true,
+          "structural_type": "(a (c Nat.Prime []) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 6700417)) (a (c instOfNatNat []) (n 6700417))))",
+          "type_fingerprint": "6be247331558e537ae310755cb4d04f4272ba94e82501e014a7853abcf747738",
+          "local_type_dependencies": [],
+          "binding_accepted": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "binding_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "diagnostics": [],
+          "proposition": "N1-P06",
+          "accepted": true,
+          "reasons": []
+        },
+        {
+          "system": "lean4",
+          "declaration": "FermatEuler.fermat_number_def",
+          "kernel_version": "4.35.0",
+          "source_file": "formal/lean/FermatEuler.lean",
+          "source_sha256": "bd5d3cd6fc8c9b66b6689651a9bfc59ab3b192f7d801434e74fcccdbdf3b3b6d",
+          "spec_sha256": "3499cb81b8a2ab31d32564c19068dbca53b55d6f14411885f073b933d79af652",
+          "source_accepted": true,
+          "present": true,
+          "structural_type": "(f d (c Nat []) (a (a (a (c Eq [(s 0)]) (c Nat [])) (a (c Nat.fermatNumber []) (b 0))) (a (a (a (a (a (a (c HAdd.hAdd [0 0 0]) (c Nat [])) (c Nat [])) (c Nat [])) (a (a (c instHAdd [0]) (c Nat [])) (c instAddNat []))) (a (a (a (a (a (a (c HPow.hPow [0 0 0]) (c Nat [])) (c Nat [])) (c Nat [])) (a (a (a (c instHPow [0 0]) (c Nat [])) (c Nat [])) (a (a (c NPow.toPow [0]) (c Nat [])) (a (a (c Monoid.toNPow [0]) (c Nat [])) (c Nat.instMonoid []))))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 2)) (a (c instOfNatNat []) (n 2)))) (a (a (a (a (a (a (c HPow.hPow [0 0 0]) (c Nat [])) (c Nat [])) (c Nat [])) (a (a (a (c instHPow [0 0]) (c Nat [])) (c Nat [])) (a (a (c NPow.toPow [0]) (c Nat [])) (a (a (c Monoid.toNPow [0]) (c Nat [])) (c Nat.instMonoid []))))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 2)) (a (c instOfNatNat []) (n 2)))) (b 0)))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 1)) (a (c instOfNatNat []) (n 1))))))",
+          "type_fingerprint": "1f4b0a4f7acbed31dc75b2351d30daf8ab0ace79d007754c816c5488e1378dc0",
+          "local_type_dependencies": [],
+          "binding_accepted": true,
+          "axioms": [
+            "propext"
+          ],
+          "binding_axioms": [
+            "propext"
+          ],
+          "diagnostics": [],
+          "proposition": "N1-P07",
+          "accepted": true,
+          "reasons": []
+        }
+      ],
+      "status": "passed",
+      "logs": {
+        "lean/accept.log": "61895036034ca90a4f2dfb640d9a70e1fe4c8fa38212e17005233ef4af1d210a",
+        "lean/export.log": "dac456fdbbc6bd488df38e798ca3d1e39be2e45ed5e02c7a97372b5b78b8b277"
+      }
+    },
+    {
+      "id": "rocq",
+      "kind": "kernel",
+      "system": "rocq",
+      "file": "formal/rocq/FermatEuler.v",
+      "source_sha256": "209fd73536c72064db8f6c304896124495b85e9fe463951e6dda01c168906027",
+      "exit_code": 0,
+      "declarations": [
+        {
+          "system": "rocq",
+          "declaration": "N1.FermatEuler.fermat_claim_false",
+          "kernel_version": "The Rocq Prover, version 9.0.1",
+          "source_file": "formal/rocq/FermatEuler.v",
+          "source_sha256": "209fd73536c72064db8f6c304896124495b85e9fe463951e6dda01c168906027",
+          "spec_sha256": "8c8b5b2b185cd6f6f80b2418528ba4f67ce7d01ae770c817d329b3ca226a7a02",
+          "source_accepted": true,
+          "present": true,
+          "structural_type": "not (forall n : nat, prime (Z.add (Z.pow (Zpos (xO xH)) (Z.pow (Zpos (xO xH)) (Z.of_nat n))) (Zpos xH)))",
+          "type_fingerprint": "c1c2b33dd20f00c86f4f15a1fba1f76a2573735110c738c534f5cb75a104e3e2",
+          "local_type_dependencies": [],
+          "binding_accepted": true,
+          "axioms": [],
+          "binding_axioms": [],
+          "diagnostics": [],
+          "proposition": "N1-P01",
+          "accepted": true,
+          "reasons": []
+        },
+        {
+          "system": "rocq",
+          "declaration": "N1.FermatEuler.euler_divisor",
+          "kernel_version": "The Rocq Prover, version 9.0.1",
+          "source_file": "formal/rocq/FermatEuler.v",
+          "source_sha256": "209fd73536c72064db8f6c304896124495b85e9fe463951e6dda01c168906027",
+          "spec_sha256": "5a9aed4af458cfd2b9dc5684048c70e8dce1eae5c2fedc5dc3fdb98dea3ff818",
+          "source_accepted": true,
+          "present": true,
+          "structural_type": "Z.divide (Zpos (xI (xO (xO (xO (xO (xO (xO (xI (xO xH)))))))))) (Z.add (Z.pow (Zpos (xO xH)) (Z.pow (Zpos (xO xH)) (Zpos (xI (xO xH))))) (Zpos xH))",
+          "type_fingerprint": "f1979d8beeb47588f7ef44ade351b2d4746804e7b4fca39aebe3fd8a818de0fa",
+          "local_type_dependencies": [],
+          "binding_accepted": true,
+          "axioms": [],
+          "binding_axioms": [],
+          "diagnostics": [],
+          "proposition": "N1-P02",
+          "accepted": true,
+          "reasons": []
+        },
+        {
+          "system": "rocq",
+          "declaration": "N1.FermatEuler.euler_factorization",
+          "kernel_version": "The Rocq Prover, version 9.0.1",
+          "source_file": "formal/rocq/FermatEuler.v",
+          "source_sha256": "209fd73536c72064db8f6c304896124495b85e9fe463951e6dda01c168906027",
+          "spec_sha256": "1f810d52b26278a8049f5fba7f425c725925ceb3cd322e29d5333acd812a4337",
+          "source_accepted": true,
+          "present": true,
+          "structural_type": "@eq Z (Z.add (Z.pow (Zpos (xO xH)) (Z.pow (Zpos (xO xH)) (Zpos (xI (xO xH))))) (Zpos xH)) (Z.mul (Zpos (xI (xO (xO (xO (xO (xO (xO (xI (xO xH)))))))))) (Zpos (xI (xO (xO (xO (xO (xO (xO (xI (xI (xO (xI (xI (xI (xI (xO (xO (xO (xI (xI (xO (xO ...)))))))))))))))))))))))",
+          "type_fingerprint": "7934da992569afaec882e2c0b75b62040fb1073f2796b8aff4f1aa516786171d",
+          "local_type_dependencies": [],
+          "binding_accepted": true,
+          "axioms": [],
+          "binding_axioms": [],
+          "diagnostics": [],
+          "proposition": "N1-P03",
+          "accepted": true,
+          "reasons": []
+        },
+        {
+          "system": "rocq",
+          "declaration": "N1.FermatEuler.fifth_value",
+          "kernel_version": "The Rocq Prover, version 9.0.1",
+          "source_file": "formal/rocq/FermatEuler.v",
+          "source_sha256": "209fd73536c72064db8f6c304896124495b85e9fe463951e6dda01c168906027",
+          "spec_sha256": "e8d8ef4eb3300bd8db2e21b122545ab985fad13d6bbaa9d0d545b922fd18bdcf",
+          "source_accepted": true,
+          "present": true,
+          "structural_type": "@eq Z (Z.add (Z.pow (Zpos (xO xH)) (Z.pow (Zpos (xO xH)) (Zpos (xI (xO xH))))) (Zpos xH)) (Zpos (xI (xO (xO (xO (xO (xO (xO (xO (xO (xO (xO (xO (xO (xO (xO (xO (xO (xO (xO (xO (xO (xO ...)))))))))))))))))))))))",
+          "type_fingerprint": "4e969de577810ff98134a3e93e89f977ebbbc156a51768e69ce8d4f8a57ede4e",
+          "local_type_dependencies": [],
+          "binding_accepted": true,
+          "axioms": [],
+          "binding_axioms": [],
+          "diagnostics": [],
+          "proposition": "N1-P04",
+          "accepted": true,
+          "reasons": []
+        }
+      ],
+      "status": "passed",
+      "logs": {
+        "rocq/Bind_euler_divisor.log": "20c72b55ff9c98cd4cfdb46a7ddaa9b38a8f8fb74a0d770a0ab743d2d174c80f",
+        "rocq/Bind_euler_factorization.log": "522f8b26b363c7856fd004da85ae7d0dd828e4a17867ced51d8abb77b2d8dd8f",
+        "rocq/Bind_fermat_claim_false.log": "349684d47fdff8b7c0d329ae66fd087d945b499f5a8589c0240083cc7064546f",
+        "rocq/Bind_fifth_value.log": "1d1f5d6e255a002d390beca9e7294465018b85855849aab983485089ca31887f",
+        "rocq/euler_divisor.binding-assumptions.out": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+        "rocq/euler_divisor.check.out": "d239c94d6cd44e5132bd3e3c1353f9888da7ddcbf9195d603fa6b709457f5962",
+        "rocq/euler_divisor.source-assumptions.out": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+        "rocq/euler_factorization.binding-assumptions.out": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+        "rocq/euler_factorization.check.out": "f0a3822157f75cb1f1105f6e1b833e7e8369b0d0485ba77ea07ecb686bd327d1",
+        "rocq/euler_factorization.source-assumptions.out": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+        "rocq/fermat_claim_false.binding-assumptions.out": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+        "rocq/fermat_claim_false.check.out": "69de791c44f6850c83be979a0fe3c05feb7b657fd01757e48db8bba5d3926962",
+        "rocq/fermat_claim_false.source-assumptions.out": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+        "rocq/fifth_value.binding-assumptions.out": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+        "rocq/fifth_value.check.out": "d7929f93d1fcb450d14001ae2bfdc33e275c9b25b56a0f38b678ef8776b93b1e",
+        "rocq/fifth_value.source-assumptions.out": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+        "rocq/source.log": "fcbd89bca25c39e2a5c0c1e56e8a124184b5cf057f056c2ee6bd95345080c87c"
+      }
+    },
+    {
+      "id": "compute",
+      "kind": "computation",
+      "observed": "exit 0, verdict refuted",
+      "system": "python",
+      "command": [
+        "math_engine.proofs.fermat_compute",
+        "--divisor",
+        "641",
+        "--cofactor",
+        "6700417"
+      ],
+      "exit_code": 0,
+      "expect_exit": 0,
+      "missing_stdout": [],
+      "record": {
+        "schema": "n1-fermat-compute/1",
+        "sympy": "1.14.0",
+        "python": "3.13.9",
+        "values": {
+          "0": 3,
+          "1": 5,
+          "2": 17,
+          "3": 257,
+          "4": 65537,
+          "5": 4294967297
+        },
+        "first_five_prime": {
+          "0": true,
+          "1": true,
+          "2": true,
+          "3": true,
+          "4": true
+        },
+        "f5": 4294967297,
+        "divisor": 641,
+        "cofactor": 6700417,
+        "remainder": 0,
+        "product_matches": true,
+        "nontrivial": true,
+        "sympy_factorint": {
+          "641": 1,
+          "6700417": 1
+        },
+        "cofactor_prime": true,
+        "verdict": "refuted"
+      },
+      "status": "passed",
+      "logs": {
+        "compute/record.json": "93e764ae2e8e96206697c889ef21e30c67a273675e56886787b79e0f0c418ba4",
+        "compute/run.log": "516299eadc9bb3966f8dcaf8df312da4a4550d15a7ed587b161a6fa49b141f59"
+      }
+    }
+  ],
+  "controls": [
+    {
+      "id": "lean-wrong-divisor",
+      "kind": "mutation",
+      "system": "lean",
+      "why": "643 is not a divisor; the kernel must refuse the claim that it is.",
+      "change": {
+        "find": "641 ∣ (2 : ℕ) ^ (2 ^ 5) + 1 := ⟨6700417,",
+        "replace": "643 ∣ (2 : ℕ) ^ (2 ^ 5) + 1 := ⟨6679575,",
+        "line": 36
+      },
+      "exit_code": 1,
+      "first_error_line": 36,
+      "observed": "rejected at the mutation",
+      "status": "passed",
+      "logs": {
+        "lean-wrong-divisor/run.log": "1d1087c8c3da78c4514305b355ea1faedb57bfa20c98d1ec18725cafcc218ba7"
+      }
+    },
+    {
+      "id": "lean-wrong-cofactor",
+      "kind": "mutation",
+      "system": "lean",
+      "why": "A factorization off by 2 must be refused.",
+      "change": {
+        "find": "= 641 * 6700417 := by decide",
+        "replace": "= 641 * 6700419 := by decide",
+        "line": 33
+      },
+      "exit_code": 1,
+      "first_error_line": 33,
+      "observed": "rejected at the mutation",
+      "status": "passed",
+      "logs": {
+        "lean-wrong-cofactor/run.log": "8381d4a4b064d51ccb4680ae8b9df214f00dcc5475aca758a6a18372ba439c7e"
+      }
+    },
+    {
+      "id": "lean-wrong-index",
+      "kind": "mutation",
+      "system": "lean",
+      "why": "Euler's witness works for n = 5, not n = 4 (65537 is prime).",
+      "change": {
+        "find": "(h 5).eq_one_or_self_of_dvd",
+        "replace": "(h 4).eq_one_or_self_of_dvd",
+        "line": 44
+      },
+      "exit_code": 1,
+      "first_error_line": 44,
+      "observed": "rejected at the mutation",
+      "status": "passed",
+      "logs": {
+        "lean-wrong-index/run.log": "ec3d5e3521699d4902789a7c972e395ddc2471e90ecc040cf3e9271bdc301200"
+      }
+    },
+    {
+      "id": "rocq-wrong-divisor",
+      "kind": "mutation",
+      "system": "rocq",
+      "why": "643 is not a divisor; the kernel must refuse the claim that it is.",
+      "change": {
+        "find": "Theorem euler_divisor : (641 |",
+        "replace": "Theorem euler_divisor : (643 |",
+        "line": 22
+      },
+      "exit_code": 1,
+      "first_error_line": 23,
+      "observed": "rejected at the mutation",
+      "status": "passed",
+      "logs": {
+        "rocq-wrong-divisor/run.log": "cdb0f43044277dc258ed0b18d4beac147c72eedd8946e48fe2445edf68686217"
+      }
+    },
+    {
+      "id": "rocq-wrong-cofactor",
+      "kind": "mutation",
+      "system": "rocq",
+      "why": "A factorization off by 2 must be refused.",
+      "change": {
+        "find": "= 641 * 6700417.",
+        "replace": "= 641 * 6700419.",
+        "line": 18
+      },
+      "exit_code": 1,
+      "first_error_line": 19,
+      "observed": "rejected at the mutation",
+      "status": "passed",
+      "logs": {
+        "rocq-wrong-cofactor/run.log": "8f78af2b8b7750feaabcd9d6fab03f1d16f8c14d5558dcff3d6fc6e098413689"
+      }
+    },
+    {
+      "id": "rocq-wrong-index",
+      "kind": "mutation",
+      "system": "rocq",
+      "why": "Euler's witness works for n = 5, not n = 4.",
+      "change": {
+        "find": "(H 5%nat)",
+        "replace": "(H 4%nat)",
+        "line": 29
+      },
+      "exit_code": 1,
+      "first_error_line": 29,
+      "observed": "rejected at the mutation",
+      "status": "passed",
+      "logs": {
+        "rocq-wrong-index/run.log": "d54381f4d504d3a69e5add5a84d21aad9b557eba3f4eb5b0f63235ea8e5b7a2f"
+      }
+    },
+    {
+      "id": "lean-binding-wrong-statement",
+      "kind": "binding",
+      "system": "lean",
+      "why": "The identity check must refuse to attach the theorem to a different statement.",
+      "decl": "fermat_claim_false",
+      "statement": "¬ ∀ n : ℕ, Nat.Prime (2 ^ (2 ^ n) + 3)",
+      "observed": "binding refused",
+      "status": "passed",
+      "logs": {
+        "lean-binding-wrong-statement/export.log": "c1f4a71f61e5484e789622594e4d2fb5c4092607b1ac1d74308bd2ebd04f4983"
+      }
+    },
+    {
+      "id": "rocq-binding-wrong-statement",
+      "kind": "binding",
+      "system": "rocq",
+      "why": "The identity check must refuse to attach the theorem to a different statement.",
+      "decl": "fermat_claim_false",
+      "statement": "~ (forall n : nat, prime (2 ^ (2 ^ Z.of_nat n) + 3))",
+      "observed": "binding refused",
+      "status": "passed",
+      "logs": {
+        "rocq-binding-wrong-statement/Bind_fermat_claim_false.log": "5610bf146f57e6983d95c13966535e2ff896e97da5a9d7983cb449147edf4c20",
+        "rocq-binding-wrong-statement/fermat_claim_false.check.out": "69de791c44f6850c83be979a0fe3c05feb7b657fd01757e48db8bba5d3926962",
+        "rocq-binding-wrong-statement/fermat_claim_false.source-assumptions.out": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+        "rocq-binding-wrong-statement/source.log": "fcbd89bca25c39e2a5c0c1e56e8a124184b5cf057f056c2ee6bd95345080c87c"
+      }
+    },
+    {
+      "id": "compute-wrong-divisor",
+      "kind": "computation",
+      "observed": "exit 1, verdict not_established",
+      "system": "python",
+      "command": [
+        "math_engine.proofs.fermat_compute",
+        "--divisor",
+        "643",
+        "--cofactor",
+        "6679575"
+      ],
+      "exit_code": 1,
+      "expect_exit": 1,
+      "missing_stdout": [],
+      "record": {
+        "schema": "n1-fermat-compute/1",
+        "sympy": "1.14.0",
+        "python": "3.13.9",
+        "values": {
+          "0": 3,
+          "1": 5,
+          "2": 17,
+          "3": 257,
+          "4": 65537,
+          "5": 4294967297
+        },
+        "first_five_prime": {
+          "0": true,
+          "1": true,
+          "2": true,
+          "3": true,
+          "4": true
+        },
+        "f5": 4294967297,
+        "divisor": 643,
+        "cofactor": 6679575,
+        "remainder": 572,
+        "product_matches": false,
+        "nontrivial": true,
+        "sympy_factorint": {
+          "641": 1,
+          "6700417": 1
+        },
+        "cofactor_prime": false,
+        "verdict": "not_established",
+        "message": "643 does not divide 2^(2^5) + 1 (remainder 572)"
+      },
+      "status": "passed",
+      "logs": {
+        "compute-wrong-divisor/record.json": "d61a658a7942fb8fa6715cb7fba2f8575f28637b7b07e9d0d15d2920e49cc996",
+        "compute-wrong-divisor/run.log": "1a27116cd1f1485aebad891a70ba510867fc5514b44e7f1f6b850251c95b681d"
+      },
+      "why": "The computation must report a non-divisor as one."
+    }
+  ],
+  "approvals": {
+    "correspondence": "N1-CORR-01",
+    "valid": 0,
+    "records": []
+  },
+  "status": "kernel_checked_correspondence_pending",
+  "status_text": "Kernel-checked on the pinned toolchain. The Lean/Rocq correspondence awaits the author's approval, so no formal finding is attached yet."
+}

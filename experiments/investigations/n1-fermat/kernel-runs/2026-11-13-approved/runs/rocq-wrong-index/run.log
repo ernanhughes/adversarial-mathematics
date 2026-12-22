@@ -1,0 +1,8 @@
+$ rocq compile -Q . N1 FermatEuler.v
+File "./FermatEuler.v", line 29, characters 43-56:
+Error:
+In environment
+H : forall n : nat, prime (2 ^ 2 ^ Z.of_nat n + 1)
+The term "euler_divisor" has type "(641 | 2 ^ 2 ^ 5 + 1)"
+while it is expected to have type "(641 | 2 ^ 2 ^ Z.of_nat 4 + 1)".
+

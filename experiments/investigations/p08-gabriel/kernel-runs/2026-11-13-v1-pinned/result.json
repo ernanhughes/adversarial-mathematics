@@ -1,0 +1,458 @@
+{
+  "schema": "math-proof-result/1",
+  "investigation": "P08-GABRIEL-01",
+  "name": "gabriel",
+  "title": "Gabriel's horn: a finite volume inside an infinite surface",
+  "run_id": "20261113T183654Z-8979732c",
+  "started": "2026-11-13T18:36:54Z",
+  "finished": "2026-11-13T18:37:51Z",
+  "contract": {
+    "path": "experiments/investigations/p08-gabriel/investigation.json",
+    "sha256": "8817fd376079a8ee1c8814aad6ab8abf0035782afc7fc1864daef18284db5e53",
+    "version": 1,
+    "status": "draft_pending_author_review"
+  },
+  "environment": {
+    "image_id": "sha256:740060851014b4781fe54d8b08aaa5a2d36c35400fd0064d1944aebc3d740bda",
+    "mathenv_build_info_sha256": "8cba3e426fccbc72bdd172cf3cf9fb72b4a5c2488119b3b82892913828cf6b7d",
+    "lean_command": [
+      "lake",
+      "env",
+      "lean"
+    ],
+    "rocq_command": [
+      "rocq",
+      "compile"
+    ],
+    "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "rocq_version": "The Rocq Prover, version 9.0.1",
+    "python": "3.13.9",
+    "sympy": "1.14.0",
+    "source_commit": "a9acc88cc29511c1de165c0036db171508029d86",
+    "source_tracked_files_modified": true,
+    "source_tracked_changes": {
+      "status_count": 1,
+      "status_sample": [
+        " M scripts/generate_math01_case_manifest.py"
+      ],
+      "content_changed_count": 0,
+      "content_changed": []
+    },
+    "checked_files_vs_commit": {
+      "all_identical": true,
+      "files": {
+        "experiments/investigations/p08-gabriel/investigation.json": {
+          "file_sha256": "8817fd376079a8ee1c8814aad6ab8abf0035782afc7fc1864daef18284db5e53",
+          "commit_sha256": "8817fd376079a8ee1c8814aad6ab8abf0035782afc7fc1864daef18284db5e53",
+          "identical": true
+        },
+        "formal/lean/GabrielHorn.lean": {
+          "file_sha256": "cf45439217f727f1b0091058ad3d6c3be5bdf91bd31179c90aed0898bed928b5",
+          "commit_sha256": "cf45439217f727f1b0091058ad3d6c3be5bdf91bd31179c90aed0898bed928b5",
+          "identical": true
+        }
+      }
+    }
+  },
+  "pinned_toolchain": true,
+  "systems_run": [
+    "lean",
+    "python",
+    "rocq"
+  ],
+  "checks": [
+    {
+      "id": "lean",
+      "kind": "kernel",
+      "system": "lean",
+      "file": "formal/lean/GabrielHorn.lean",
+      "source_sha256": "cf45439217f727f1b0091058ad3d6c3be5bdf91bd31179c90aed0898bed928b5",
+      "exit_code": 0,
+      "declarations": [
+        {
+          "system": "lean4",
+          "declaration": "GabrielHorn.volume_eq_pi",
+          "kernel_version": "4.35.0",
+          "source_file": "formal/lean/GabrielHorn.lean",
+          "source_sha256": "cf45439217f727f1b0091058ad3d6c3be5bdf91bd31179c90aed0898bed928b5",
+          "spec_sha256": "c9fc30951017ea237b98802dfbcab5e2109c95f15f3ea1324d6dc09309f90d1b",
+          "source_accepted": true,
+          "present": true,
+          "structural_type": "(a (a (a (c Eq [(s 0)]) (c Real [])) (a (a (a (a (a (a (a (c MeasureTheory.integral [0 0]) (c Real [])) (c Real [])) (c Real.normedAddCommGroup [])) (a (a (a (a (a (c InnerProductSpace.toNormedSpace [0 0]) (c Real [])) (c Real [])) (c Real.instRCLike [])) (a (a (c NormedAddCommGroup.toSeminormedAddCommGroup [0]) (c Real [])) (c Real.normedAddCommGroup []))) (a (a (c RCLike.toInnerProductSpaceReal [0]) (c Real [])) (c Real.instRCLike [])))) (a (a (c MeasureTheory.MeasureSpace.toMeasurableSpace [0]) (c Real [])) (c Real.measureSpace []))) (a (a (a (a (c MeasureTheory.Measure.restrict [0]) (c Real [])) (a (a (c MeasureTheory.MeasureSpace.toMeasurableSpace [0]) (c Real [])) (c Real.measureSpace []))) (a (a (c MeasureTheory.MeasureSpace.volume [0]) (c Real [])) (c Real.measureSpace []))) (a (a (a (c Set.Ioi [0]) (c Real [])) (c Real.instPreorder [])) (a (a (a (c OfNat.ofNat [0]) (c Real [])) (n 1)) (a (a (c One.toOfNat1 [0]) (c Real [])) (c Real.instOne [])))))) (l d (c Real []) (a (a (a (a (a (a (c HMul.hMul [0 0 0]) (c Real [])) (c Real [])) (c Real [])) (a (a (c instHMul [0]) (c Real [])) (c Real.instMul []))) (c Real.pi [])) (a (a (a (a (a (a (c HPow.hPow [0 0 0]) (c Real [])) (c Nat [])) (c Real [])) (a (a (a (c instHPow [0 0]) (c Real [])) (c Nat [])) (a (a (c NPow.toPow [0]) (c Real [])) (a (a (c Monoid.toNPow [0]) (c Real [])) (c Real.instMonoid []))))) (a (a (a (c Inv.inv [0]) (c Real [])) (c Real.instInv [])) (b 0))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 2)) (a (c instOfNatNat []) (n 2)))))))) (c Real.pi []))",
+          "type_fingerprint": "2545983e6d34446b75d3c88168e66fbf95346cbd1f149d9b5e6965fba484ee97",
+          "local_type_dependencies": [],
+          "binding_accepted": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "binding_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "diagnostics": [],
+          "proposition": "P08-P01",
+          "accepted": true,
+          "reasons": []
+        },
+        {
+          "system": "lean4",
+          "declaration": "GabrielHorn.volume_integrable",
+          "kernel_version": "4.35.0",
+          "source_file": "formal/lean/GabrielHorn.lean",
+          "source_sha256": "cf45439217f727f1b0091058ad3d6c3be5bdf91bd31179c90aed0898bed928b5",
+          "spec_sha256": "f37565b476049db3b9e7509e5b4382009c228d32dfbce4a14be1fc95d17283cf",
+          "source_accepted": true,
+          "present": true,
+          "structural_type": "(a (a (a (a (a (a (a (a (c MeasureTheory.IntegrableOn [0 0]) (c Real [])) (c Real [])) (a (a (c MeasureTheory.MeasureSpace.toMeasurableSpace [0]) (c Real [])) (c Real.measureSpace []))) (a (a (c UniformSpace.toTopologicalSpace [0]) (c Real [])) (a (a (c PseudoMetricSpace.toUniformSpace [0]) (c Real [])) (c Real.pseudoMetricSpace [])))) (a (a (a (c ESeminormedAddMonoid.toContinuousENorm [0]) (c Real [])) (a (a (c UniformSpace.toTopologicalSpace [0]) (c Real [])) (a (a (c PseudoMetricSpace.toUniformSpace [0]) (c Real [])) (c Real.pseudoMetricSpace [])))) (a (a (c SeminormedAddGroup.toESeminormedAddMonoid [0]) (c Real [])) (a (a (c SeminormedAddCommGroup.toSeminormedAddGroup [0]) (c Real [])) (a (a (c NonUnitalSeminormedRing.toSeminormedAddCommGroup [0]) (c Real [])) (a (a (c NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing [0]) (c Real [])) (a (a (c SeminormedCommRing.toNonUnitalSeminormedCommRing [0]) (c Real [])) (a (a (c NormedCommRing.toSeminormedCommRing [0]) (c Real [])) (c Real.normedCommRing []))))))))) (l d (c Real []) (a (a (a (a (a (a (c HMul.hMul [0 0 0]) (c Real [])) (c Real [])) (c Real [])) (a (a (c instHMul [0]) (c Real [])) (c Real.instMul []))) (c Real.pi [])) (a (a (a (a (a (a (c HPow.hPow [0 0 0]) (c Real [])) (c Nat [])) (c Real [])) (a (a (a (c instHPow [0 0]) (c Real [])) (c Nat [])) (a (a (c NPow.toPow [0]) (c Real [])) (a (a (c Monoid.toNPow [0]) (c Real [])) (c Real.instMonoid []))))) (a (a (a (c Inv.inv [0]) (c Real [])) (c Real.instInv [])) (b 0))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 2)) (a (c instOfNatNat []) (n 2))))))) (a (a (a (c Set.Ioi [0]) (c Real [])) (c Real.instPreorder [])) (a (a (a (c OfNat.ofNat [0]) (c Real [])) (n 1)) (a (a (c One.toOfNat1 [0]) (c Real [])) (c Real.instOne []))))) (a (a (c MeasureTheory.MeasureSpace.volume [0]) (c Real [])) (c Real.measureSpace [])))",
+          "type_fingerprint": "9754efacf85d10702d39ed7c214310413a34633813b7d23f1097724cd1481cb1",
+          "local_type_dependencies": [],
+          "binding_accepted": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "binding_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "diagnostics": [],
+          "proposition": "P08-P02",
+          "accepted": true,
+          "reasons": []
+        },
+        {
+          "system": "lean4",
+          "declaration": "GabrielHorn.truncated_volume",
+          "kernel_version": "4.35.0",
+          "source_file": "formal/lean/GabrielHorn.lean",
+          "source_sha256": "cf45439217f727f1b0091058ad3d6c3be5bdf91bd31179c90aed0898bed928b5",
+          "spec_sha256": "32b4ea2ea4124486a1a717ad4227af7249c9b04e463ff76204abc17bd173a8db",
+          "source_accepted": true,
+          "present": true,
+          "structural_type": "(f d (c Real []) (f d (a (a (a (a (c LE.le [0]) (c Real [])) (c Real.instLE [])) (a (a (a (c OfNat.ofNat [0]) (c Real [])) (n 1)) (a (a (c One.toOfNat1 [0]) (c Real [])) (c Real.instOne [])))) (b 0)) (a (a (a (c Eq [(s 0)]) (c Real [])) (a (a (a (a (a (a (a (c intervalIntegral [0]) (c Real [])) (c Real.normedAddCommGroup [])) (a (a (a (a (a (c InnerProductSpace.toNormedSpace [0 0]) (c Real [])) (c Real [])) (c Real.instRCLike [])) (a (a (c NormedAddCommGroup.toSeminormedAddCommGroup [0]) (c Real [])) (c Real.normedAddCommGroup []))) (a (a (c RCLike.toInnerProductSpaceReal [0]) (c Real [])) (c Real.instRCLike [])))) (l d (c Real []) (a (a (a (a (a (a (c HMul.hMul [0 0 0]) (c Real [])) (c Real [])) (c Real [])) (a (a (c instHMul [0]) (c Real [])) (c Real.instMul []))) (c Real.pi [])) (a (a (a (a (a (a (c HPow.hPow [0 0 0]) (c Real [])) (c Nat [])) (c Real [])) (a (a (a (c instHPow [0 0]) (c Real [])) (c Nat [])) (a (a (c NPow.toPow [0]) (c Real [])) (a (a (c Monoid.toNPow [0]) (c Real [])) (c Real.instMonoid []))))) (a (a (a (c Inv.inv [0]) (c Real [])) (c Real.instInv [])) (b 0))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 2)) (a (c instOfNatNat []) (n 2))))))) (a (a (a (c OfNat.ofNat [0]) (c Real [])) (n 1)) (a (a (c One.toOfNat1 [0]) (c Real [])) (c Real.instOne [])))) (b 1)) (a (a (c MeasureTheory.MeasureSpace.volume [0]) (c Real [])) (c Real.measureSpace [])))) (a (a (a (a (a (a (c HMul.hMul [0 0 0]) (c Real [])) (c Real [])) (c Real [])) (a (a (c instHMul [0]) (c Real [])) (c Real.instMul []))) (c Real.pi [])) (a (a (a (a (a (a (c HSub.hSub [0 0 0]) (c Real [])) (c Real [])) (c Real [])) (a (a (c instHSub [0]) (c Real [])) (c Real.instSub []))) (a (a (a (c OfNat.ofNat [0]) (c Real [])) (n 1)) (a (a (c One.toOfNat1 [0]) (c Real [])) (c Real.instOne [])))) (a (a (a (c Inv.inv [0]) (c Real [])) (c Real.instInv [])) (b 1)))))))",
+          "type_fingerprint": "e961b4a2c84f100a4f1d2d983ee13edc58c9721327191b4c330e3caf78394759",
+          "local_type_dependencies": [],
+          "binding_accepted": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "binding_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "diagnostics": [],
+          "proposition": "P08-P03",
+          "accepted": true,
+          "reasons": []
+        },
+        {
+          "system": "lean4",
+          "declaration": "GabrielHorn.area_lower_bound",
+          "kernel_version": "4.35.0",
+          "source_file": "formal/lean/GabrielHorn.lean",
+          "source_sha256": "cf45439217f727f1b0091058ad3d6c3be5bdf91bd31179c90aed0898bed928b5",
+          "spec_sha256": "b5b57bac55f5a5dfc41f64a6e19907cde673f3c2b46ce692f4f67fde68da5014",
+          "source_accepted": true,
+          "present": true,
+          "structural_type": "(f d (c Real []) (f d (a (a (a (a (c LE.le [0]) (c Real [])) (c Real.instLE [])) (a (a (a (c OfNat.ofNat [0]) (c Real [])) (n 1)) (a (a (c One.toOfNat1 [0]) (c Real [])) (c Real.instOne [])))) (b 0)) (a (a (a (a (c LE.le [0]) (c Real [])) (c Real.instLE [])) (a (a (a (a (a (a (c HMul.hMul [0 0 0]) (c Real [])) (c Real [])) (c Real [])) (a (a (c instHMul [0]) (c Real [])) (c Real.instMul []))) (a (a (a (a (a (a (c HMul.hMul [0 0 0]) (c Real [])) (c Real [])) (c Real [])) (a (a (c instHMul [0]) (c Real [])) (c Real.instMul []))) (a (a (a (c OfNat.ofNat [0]) (c Real [])) (n 2)) (a (a (a (a (c instOfNatAtLeastTwo [0]) (c Real [])) (n 2)) (c Real.instNatCast [])) (a (a (c Nat.instAtLeastTwoHAddOfNat []) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 1)) (a (c instOfNatNat []) (n 1)))) (a (c Nat.instNeZeroSucc []) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 0)) (a (c instOfNatNat []) (n 0)))))))) (c Real.pi []))) (a (c Real.log []) (b 1)))) (a (a (a (a (a (a (a (c intervalIntegral [0]) (c Real [])) (c Real.normedAddCommGroup [])) (a (a (a (a (a (c InnerProductSpace.toNormedSpace [0 0]) (c Real [])) (c Real [])) (c Real.instRCLike [])) (a (a (c NormedAddCommGroup.toSeminormedAddCommGroup [0]) (c Real [])) (c Real.normedAddCommGroup []))) (a (a (c RCLike.toInnerProductSpaceReal [0]) (c Real [])) (c Real.instRCLike [])))) (l d (c Real []) (a (a (a (a (a (a (c HMul.hMul [0 0 0]) (c Real [])) (c Real [])) (c Real [])) (a (a (c instHMul [0]) (c Real [])) (c Real.instMul []))) (a (a (a (a (a (a (c HMul.hMul [0 0 0]) (c Real [])) (c Real [])) (c Real [])) (a (a (c instHMul [0]) (c Real [])) (c Real.instMul []))) (a (a (a (a (a (a (c HMul.hMul [0 0 0]) (c Real [])) (c Real [])) (c Real [])) (a (a (c instHMul [0]) (c Real [])) (c Real.instMul []))) (a (a (a (c OfNat.ofNat [0]) (c Real [])) (n 2)) (a (a (a (a (c instOfNatAtLeastTwo [0]) (c Real [])) (n 2)) (c Real.instNatCast [])) (a (a (c Nat.instAtLeastTwoHAddOfNat []) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 1)) (a (c instOfNatNat []) (n 1)))) (a (c Nat.instNeZeroSucc []) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 0)) (a (c instOfNatNat []) (n 0)))))))) (c Real.pi []))) (a (a (a (c Inv.inv [0]) (c Real [])) (c Real.instInv [])) (b 0)))) (a (c Real.sqrt []) (a (a (a (a (a (a (c HAdd.hAdd [0 0 0]) (c Real [])) (c Real [])) (c Real [])) (a (a (c instHAdd [0]) (c Real [])) (c Real.instAdd []))) (a (a (a (c OfNat.ofNat [0]) (c Real [])) (n 1)) (a (a (c One.toOfNat1 [0]) (c Real [])) (c Real.instOne [])))) (a (a (a (a (a (a (c HPow.hPow [0 0 0]) (c Real [])) (c Nat [])) (c Real [])) (a (a (a (c instHPow [0 0]) (c Real [])) (c Nat [])) (a (a (c NPow.toPow [0]) (c Real [])) (a (a (c Monoid.toNPow [0]) (c Real [])) (c Real.instMonoid []))))) (a (a (a (a (a (a (c HPow.hPow [0 0 0]) (c Real [])) (c Nat [])) (c Real [])) (a (a (a (c instHPow [0 0]) (c Real [])) (c Nat [])) (a (a (c NPow.toPow [0]) (c Real [])) (a (a (c Monoid.toNPow [0]) (c Real [])) (c Real.instMonoid []))))) (a (a (a (c Inv.inv [0]) (c Real [])) (c Real.instInv [])) (b 0))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 2)) (a (c instOfNatNat []) (n 2))))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 2)) (a (c instOfNatNat []) (n 2))))))))) (a (a (a (c OfNat.ofNat [0]) (c Real [])) (n 1)) (a (a (c One.toOfNat1 [0]) (c Real [])) (c Real.instOne [])))) (b 1)) (a (a (c MeasureTheory.MeasureSpace.volume [0]) (c Real [])) (c Real.measureSpace []))))))",
+          "type_fingerprint": "10a65c13a103b049cbf873a5e44725db2ae3ae48f115ae8126d8bdc807abed17",
+          "local_type_dependencies": [],
+          "binding_accepted": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "binding_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "diagnostics": [],
+          "proposition": "P08-P04",
+          "accepted": true,
+          "reasons": []
+        },
+        {
+          "system": "lean4",
+          "declaration": "GabrielHorn.area_unbounded",
+          "kernel_version": "4.35.0",
+          "source_file": "formal/lean/GabrielHorn.lean",
+          "source_sha256": "cf45439217f727f1b0091058ad3d6c3be5bdf91bd31179c90aed0898bed928b5",
+          "spec_sha256": "4adc6309c4e6724d706f9d5fcaf7f361da30f5c1ef63feffd489587fd409e0c6",
+          "source_accepted": true,
+          "present": true,
+          "structural_type": "(a (a (a (a (a (c Filter.Tendsto [0 0]) (c Real [])) (c Real [])) (l d (c Real []) (a (a (a (a (a (a (a (c intervalIntegral [0]) (c Real [])) (c Real.normedAddCommGroup [])) (a (a (a (a (a (c InnerProductSpace.toNormedSpace [0 0]) (c Real [])) (c Real [])) (c Real.instRCLike [])) (a (a (c NormedAddCommGroup.toSeminormedAddCommGroup [0]) (c Real [])) (c Real.normedAddCommGroup []))) (a (a (c RCLike.toInnerProductSpaceReal [0]) (c Real [])) (c Real.instRCLike [])))) (l d (c Real []) (a (a (a (a (a (a (c HMul.hMul [0 0 0]) (c Real [])) (c Real [])) (c Real [])) (a (a (c instHMul [0]) (c Real [])) (c Real.instMul []))) (a (a (a (a (a (a (c HMul.hMul [0 0 0]) (c Real [])) (c Real [])) (c Real [])) (a (a (c instHMul [0]) (c Real [])) (c Real.instMul []))) (a (a (a (a (a (a (c HMul.hMul [0 0 0]) (c Real [])) (c Real [])) (c Real [])) (a (a (c instHMul [0]) (c Real [])) (c Real.instMul []))) (a (a (a (c OfNat.ofNat [0]) (c Real [])) (n 2)) (a (a (a (a (c instOfNatAtLeastTwo [0]) (c Real [])) (n 2)) (c Real.instNatCast [])) (a (a (c Nat.instAtLeastTwoHAddOfNat []) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 1)) (a (c instOfNatNat []) (n 1)))) (a (c Nat.instNeZeroSucc []) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 0)) (a (c instOfNatNat []) (n 0)))))))) (c Real.pi []))) (a (a (a (c Inv.inv [0]) (c Real [])) (c Real.instInv [])) (b 0)))) (a (c Real.sqrt []) (a (a (a (a (a (a (c HAdd.hAdd [0 0 0]) (c Real [])) (c Real [])) (c Real [])) (a (a (c instHAdd [0]) (c Real [])) (c Real.instAdd []))) (a (a (a (c OfNat.ofNat [0]) (c Real [])) (n 1)) (a (a (c One.toOfNat1 [0]) (c Real [])) (c Real.instOne [])))) (a (a (a (a (a (a (c HPow.hPow [0 0 0]) (c Real [])) (c Nat [])) (c Real [])) (a (a (a (c instHPow [0 0]) (c Real [])) (c Nat [])) (a (a (c NPow.toPow [0]) (c Real [])) (a (a (c Monoid.toNPow [0]) (c Real [])) (c Real.instMonoid []))))) (a (a (a (a (a (a (c HPow.hPow [0 0 0]) (c Real [])) (c Nat [])) (c Real [])) (a (a (a (c instHPow [0 0]) (c Real [])) (c Nat [])) (a (a (c NPow.toPow [0]) (c Real [])) (a (a (c Monoid.toNPow [0]) (c Real [])) (c Real.instMonoid []))))) (a (a (a (c Inv.inv [0]) (c Real [])) (c Real.instInv [])) (b 0))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 2)) (a (c instOfNatNat []) (n 2))))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 2)) (a (c instOfNatNat []) (n 2))))))))) (a (a (a (c OfNat.ofNat [0]) (c Real [])) (n 1)) (a (a (c One.toOfNat1 [0]) (c Real [])) (c Real.instOne [])))) (b 0)) (a (a (c MeasureTheory.MeasureSpace.volume [0]) (c Real [])) (c Real.measureSpace []))))) (a (a (c Filter.atTop [0]) (c Real [])) (c Real.instPreorder []))) (a (a (c Filter.atTop [0]) (c Real [])) (c Real.instPreorder [])))",
+          "type_fingerprint": "c58c4151bf6bffae6b37a97fa59516621bb98590b9956c650be3373eb2e2e946",
+          "local_type_dependencies": [],
+          "binding_accepted": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "binding_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "diagnostics": [],
+          "proposition": "P08-P05",
+          "accepted": true,
+          "reasons": []
+        },
+        {
+          "system": "lean4",
+          "declaration": "GabrielHorn.slope_sq",
+          "kernel_version": "4.35.0",
+          "source_file": "formal/lean/GabrielHorn.lean",
+          "source_sha256": "cf45439217f727f1b0091058ad3d6c3be5bdf91bd31179c90aed0898bed928b5",
+          "spec_sha256": "81641ce8353e8c55362d0369b99977d59d5a8849f9717676b4ec3a753bba01f6",
+          "source_accepted": true,
+          "present": true,
+          "structural_type": "(f d (c Real []) (a (a (a (c Eq [(s 0)]) (c Real [])) (a (a (a (a (a (a (c HPow.hPow [0 0 0]) (c Real [])) (c Nat [])) (c Real [])) (a (a (a (c instHPow [0 0]) (c Real [])) (c Nat [])) (a (a (c NPow.toPow [0]) (c Real [])) (a (a (c Monoid.toNPow [0]) (c Real [])) (c Real.instMonoid []))))) (a (a (a (a (a (a (a (a (c deriv [0 0]) (c Real [])) (a (a (c DenselyNormedField.toNontriviallyNormedField [0]) (c Real [])) (c Real.denselyNormedField []))) (c Real [])) (c Real.instAddCommGroup [])) (a (a (c Semiring.toModule [0]) (c Real [])) (a (a (c CommSemiring.toSemiring [0]) (c Real [])) (a (a (c Semifield.toCommSemiring [0]) (c Real [])) (a (a (c Field.toSemifield [0]) (c Real [])) (a (a (c NormedField.toField [0]) (c Real [])) (a (a (c NontriviallyNormedField.toNormedField [0]) (c Real [])) (a (a (c DenselyNormedField.toNontriviallyNormedField [0]) (c Real [])) (c Real.denselyNormedField []))))))))) (a (a (c UniformSpace.toTopologicalSpace [0]) (c Real [])) (a (a (c PseudoMetricSpace.toUniformSpace [0]) (c Real [])) (c Real.pseudoMetricSpace [])))) (l d (c Real []) (a (a (a (c Inv.inv [0]) (c Real [])) (c Real.instInv [])) (b 0)))) (b 0))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 2)) (a (c instOfNatNat []) (n 2))))) (a (a (a (a (a (a (c HPow.hPow [0 0 0]) (c Real [])) (c Nat [])) (c Real [])) (a (a (a (c instHPow [0 0]) (c Real [])) (c Nat [])) (a (a (c NPow.toPow [0]) (c Real [])) (a (a (c Monoid.toNPow [0]) (c Real [])) (c Real.instMonoid []))))) (a (a (a (a (a (a (c HPow.hPow [0 0 0]) (c Real [])) (c Nat [])) (c Real [])) (a (a (a (c instHPow [0 0]) (c Real [])) (c Nat [])) (a (a (c NPow.toPow [0]) (c Real [])) (a (a (c Monoid.toNPow [0]) (c Real [])) (c Real.instMonoid []))))) (a (a (a (c Inv.inv [0]) (c Real [])) (c Real.instInv [])) (b 0))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 2)) (a (c instOfNatNat []) (n 2))))) (a (a (a (c OfNat.ofNat [0]) (c Nat [])) (n 2)) (a (c instOfNatNat []) (n 2))))))",
+          "type_fingerprint": "ebde658f582dfd816ad35864e70d6889c466c49181ba6c115ada718d0f7d0b72",
+          "local_type_dependencies": [],
+          "binding_accepted": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "binding_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "diagnostics": [],
+          "proposition": "P08-P06",
+          "accepted": true,
+          "reasons": []
+        }
+      ],
+      "status": "passed",
+      "logs": {
+        "lean/accept.log": "d42a9506ba929eea3bc1e0a069915833ad36f8f8cc9aea355e0092573587771e",
+        "lean/export.log": "de114ac685703c80cd20773a50c9c5cfd6098e37eb893e16dec36cbcab39ea6a"
+      }
+    },
+    {
+      "id": "compute",
+      "kind": "computation",
+      "label": "Python + SymPy (symbolic integration) and mpmath (numerical check)",
+      "observed": "exit 0, verdict horn_as_claimed",
+      "system": "python",
+      "command": [
+        "math_engine.proofs.gabriel_compute",
+        "--volume",
+        "pi"
+      ],
+      "exit_code": 0,
+      "expect_exit": 0,
+      "missing_stdout": [],
+      "record": {
+        "schema": "p08-gabriel-compute/1",
+        "sympy": "1.14.0",
+        "mpmath": "1.3.0",
+        "claimed_volume": "pi",
+        "volume_symbolic": "pi",
+        "volume_matches_claim": true,
+        "truncated_volume_symbolic": "pi - pi/b",
+        "truncated_matches_pi_1_minus_1_over_b": true,
+        "lower_bound_integral": "oo",
+        "area_rows": [
+          {
+            "b": "1e1",
+            "area": "15.1774498748",
+            "two_pi_log_b": "14.4675688248"
+          },
+          {
+            "b": "1e2",
+            "area": "29.6450972306",
+            "two_pi_log_b": "28.9351376497"
+          },
+          {
+            "b": "1e3",
+            "area": "44.1126660633",
+            "two_pi_log_b": "43.4027064745"
+          },
+          {
+            "b": "1e4",
+            "area": "58.5802348881",
+            "two_pi_log_b": "57.8702752993"
+          },
+          {
+            "b": "1e5",
+            "area": "73.047803713",
+            "two_pi_log_b": "72.3378441242"
+          },
+          {
+            "b": "1e6",
+            "area": "87.5153725378",
+            "two_pi_log_b": "86.805412949"
+          }
+        ],
+        "area_at_least_2_pi_log_b": true,
+        "area_increasing": true,
+        "verdict": "horn_as_claimed"
+      },
+      "status": "passed",
+      "logs": {
+        "compute/record.json": "8e849e08bd81666ddf26a6846db0b495be15084102c0a8cbe3f17f24bd53d70f",
+        "compute/run.log": "f12e4a15a541a31f0d3a06f08be2e3f4ff409b1fc138670a692872f4bad4c9c4"
+      }
+    }
+  ],
+  "controls": [
+    {
+      "id": "lean-wrong-volume",
+      "kind": "mutation",
+      "system": "lean",
+      "why": "The volume is π, not 2π; the kernel must refuse the doubled value.",
+      "change": {
+        "find": "    ∫ x in Ioi (1 : ℝ), Real.pi * x⁻¹ ^ 2 = Real.pi := by\n",
+        "replace": "    ∫ x in Ioi (1 : ℝ), Real.pi * x⁻¹ ^ 2 = 2 * Real.pi := by\n",
+        "line": 55
+      },
+      "exit_code": 1,
+      "first_error_line": 55,
+      "observed": "rejected at the mutation",
+      "status": "passed",
+      "logs": {
+        "lean-wrong-volume/run.log": "b14c2e01effe26d5f441c07be35a408dce864e327a57ffed402d4d9b8ac93f75"
+      }
+    },
+    {
+      "id": "lean-wrong-truncation",
+      "kind": "mutation",
+      "system": "lean",
+      "why": "The truncated volume is π(1 − 1/b), not π(1 − 1/b²); the kernel must refuse the wrong antiderivative.",
+      "change": {
+        "find": "Real.pi * x⁻¹ ^ 2 = Real.pi * (1 - b⁻¹) := by",
+        "replace": "Real.pi * x⁻¹ ^ 2 = Real.pi * (1 - b⁻¹ ^ 2) := by",
+        "line": 76
+      },
+      "exit_code": 1,
+      "first_error_line": 76,
+      "observed": "rejected at the mutation",
+      "status": "passed",
+      "logs": {
+        "lean-wrong-truncation/run.log": "2e8ddeae2da9b257b1ecd52715d6315cf504c3c6a3defff4f351010ae4a2d82a"
+      }
+    },
+    {
+      "id": "lean-area-bound-too-large",
+      "kind": "mutation",
+      "system": "lean",
+      "why": "The area up to b exceeds 2π log b by a bounded amount, so 3π log b is eventually too large; the proof must not go through.",
+      "change": {
+        "find": "    2 * Real.pi * Real.log b ≤\n",
+        "replace": "    3 * Real.pi * Real.log b ≤\n",
+        "line": 100
+      },
+      "exit_code": 1,
+      "first_error_line": 112,
+      "observed": "rejected at the mutation",
+      "status": "passed",
+      "logs": {
+        "lean-area-bound-too-large/run.log": "4fdf8f4f2ea34266a10935962eea1955330b8a95a11a0e043656aff3925cab97"
+      }
+    },
+    {
+      "id": "lean-binding-wrong-statement",
+      "kind": "binding",
+      "system": "lean",
+      "why": "The identity check must refuse to attach the volume theorem to a different value.",
+      "decl": "volume_eq_pi",
+      "statement": "∫ x in Ioi (1 : ℝ), Real.pi * x⁻¹ ^ 2 = 2 * Real.pi",
+      "observed": "binding refused",
+      "status": "passed",
+      "logs": {
+        "lean-binding-wrong-statement/export.log": "728319bcd1759ac3c7a08f24fe85e37484ce399154d3028a982c54d703c50d58"
+      }
+    },
+    {
+      "id": "compute-wrong-volume",
+      "kind": "computation",
+      "label": "Python + SymPy (symbolic integration) and mpmath (numerical check)",
+      "observed": "exit 1, verdict claim_fails",
+      "system": "python",
+      "command": [
+        "math_engine.proofs.gabriel_compute",
+        "--volume",
+        "2*pi"
+      ],
+      "exit_code": 1,
+      "expect_exit": 1,
+      "missing_stdout": [],
+      "record": {
+        "schema": "p08-gabriel-compute/1",
+        "sympy": "1.14.0",
+        "mpmath": "1.3.0",
+        "claimed_volume": "2*pi",
+        "volume_symbolic": "pi",
+        "volume_matches_claim": false,
+        "truncated_volume_symbolic": "pi - pi/b",
+        "truncated_matches_pi_1_minus_1_over_b": true,
+        "lower_bound_integral": "oo",
+        "area_rows": [
+          {
+            "b": "1e1",
+            "area": "15.1774498748",
+            "two_pi_log_b": "14.4675688248"
+          },
+          {
+            "b": "1e2",
+            "area": "29.6450972306",
+            "two_pi_log_b": "28.9351376497"
+          },
+          {
+            "b": "1e3",
+            "area": "44.1126660633",
+            "two_pi_log_b": "43.4027064745"
+          },
+          {
+            "b": "1e4",
+            "area": "58.5802348881",
+            "two_pi_log_b": "57.8702752993"
+          },
+          {
+            "b": "1e5",
+            "area": "73.047803713",
+            "two_pi_log_b": "72.3378441242"
+          },
+          {
+            "b": "1e6",
+            "area": "87.5153725378",
+            "two_pi_log_b": "86.805412949"
+          }
+        ],
+        "area_at_least_2_pi_log_b": true,
+        "area_increasing": true,
+        "verdict": "claim_fails",
+        "message": "volume claim fails: the integral is pi, not 2*pi"
+      },
+      "status": "passed",
+      "logs": {
+        "compute-wrong-volume/record.json": "424f992c58828d91f4707f59f9acd648feccf1f128e539d03fb66a718e0cf37e",
+        "compute-wrong-volume/run.log": "cc507aaf2872033d270125d14b1a0ef971916d2c7c584d4543577e2cdc9a2f37"
+      },
+      "why": "The symbolic integration must detect the wrong volume."
+    }
+  ],
+  "approvals": {
+    "correspondence": "P08-CORR-01",
+    "valid": 0,
+    "records": []
+  },
+  "status": "kernel_checked_correspondence_pending",
+  "status_text": "Kernel-checked on the pinned toolchain. The correspondence between the claim and the formal statements awaits the author's approval, so no formal finding is attached yet."
+}

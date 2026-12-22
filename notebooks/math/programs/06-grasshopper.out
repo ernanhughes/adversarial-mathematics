@@ -1,0 +1,13 @@
+original           errors 0  resting on sorryAx: grasshopper, n3_bind_grasshopper
+without_main       errors 0  resting on sorryAx: none
+hidden_sorry       errors 0  resting on sorryAx: PS_swap_eq, maximizer_swap_in_M, grasshopper
+changed_statement  errors 2  resting on sorryAx: PS_swap_eq, maximizer_swap_in_M, grasshopper
+substitution       errors 1  resting on sorryAx: n3_bind_grasshopper
+
+  yes  original: the four helpers are axiom-clean
+  yes  original: the main theorem rests on sorryAx
+  yes  hidden gap reaches PS_swap_eq and maximizer_swap_in_M only
+  yes  changed helper statement is refused by the kernel
+  yes  substituted main theorem is clean but does not bind
+
+control: main theorem axiom-clean in the original? False -> claim refused

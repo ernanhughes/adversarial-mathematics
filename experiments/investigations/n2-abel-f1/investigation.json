@@ -1,0 +1,164 @@
+{
+  "schema": "math-proof-investigation/1",
+  "id": "N2-ABEL-F1",
+  "name": "abel-f1",
+  "title": "Step 1 towards Abel's series: the finite cosine sum",
+  "contract_version": 1,
+  "contract_status": "draft_pending_author_review",
+  "claim": {
+    "id": "N2-F1-C01",
+    "attribution": "the classical proof in N2-CAUCHY-01 §4, Step 1 (a standard identity; not attributed to Abel or Cauchy)",
+    "source_wording": {
+      "status": "not_applicable",
+      "note": "This is a modern finite identity used as a building block, not a historical claim; there is no source wording to transcribe."
+    },
+    "mathematical_statement": "For every natural number N and real t with sin(t/2) ≠ 0: cos t + cos 2t + … + cos Nt = sin((N + 1/2) t) / (2 sin(t/2)) − 1/2.",
+    "reading": [
+      "The sum is over n = 1, …, N; for N = 0 it is empty and both sides are 0.",
+      "The domain condition sin(t/2) ≠ 0 excludes exactly t ∈ 2πℤ, where the right-hand side is undefined.",
+      "Finite identity only: nothing about limits, integrals or convergence is claimed."
+    ],
+    "verdict_under_test": "established"
+  },
+  "propositions": [
+    {
+      "id": "N2-F1-P01",
+      "role": "main",
+      "text": "Closed form of the finite cosine sum, for sin(t/2) ≠ 0.",
+      "lean": {
+        "decl": "cos_sum_closed",
+        "statement": "∀ (N : ℕ) (t : ℝ) (ht : Real.sin (t / 2) ≠ 0), ∑ n ∈ Finset.Icc 1 N, Real.cos ((n : ℝ) * t) = Real.sin (((N : ℝ) + 1 / 2) * t) / (2 * Real.sin (t / 2)) - 1 / 2"
+      },
+      "rocq": null,
+      "computation": "compute"
+    },
+    {
+      "id": "N2-F1-P02",
+      "role": "lemma",
+      "text": "The same identity multiplied by 2 sin(t/2): valid for every real t.",
+      "lean": {
+        "decl": "two_sin_mul_cos_sum",
+        "statement": "∀ (N : ℕ) (t : ℝ), 2 * Real.sin (t / 2) * ∑ n ∈ Finset.Icc 1 N, Real.cos ((n : ℝ) * t) = Real.sin (((N : ℝ) + 1 / 2) * t) - Real.sin (t / 2)"
+      },
+      "rocq": null,
+      "computation": null
+    }
+  ],
+  "correspondence": {
+    "id": "N2-F1-CORR-01",
+    "claim_to_formal": "N2-F1-P01 is the mathematical statement verbatim: Finset.Icc 1 N is {1, …, N}, the casts are the inclusion ℕ → ℝ, and the hypothesis is the stated domain condition.",
+    "summary": "Single kernel (Lean + Mathlib). No Rocq counterpart is claimed for this stage.",
+    "lean_rocq": [],
+    "single_kernel": [
+      "N2-F1-P01",
+      "N2-F1-P02"
+    ],
+    "status": "pending_author_approval",
+    "note": "Approval is recorded only in approvals.json, only by a 'user' or 'human' reviewer. A machine run never approves."
+  },
+  "bridges": [],
+  "checks": [
+    {
+      "id": "lean",
+      "kind": "kernel",
+      "system": "lean",
+      "file": "formal/lean/AbelF1CosSum.lean",
+      "namespace": "AbelF1",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "id": "compute",
+      "kind": "computation",
+      "system": "python",
+      "module": "math_engine.proofs.abel_f1_compute",
+      "args": [
+        "--constant",
+        "1/2"
+      ],
+      "expect_exit": 0,
+      "expect_stdout": [
+        "\"verdict\": \"identity_holds\""
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "id": "lean-wrong-coefficient",
+      "kind": "mutation",
+      "system": "lean",
+      "file": "formal/lean/AbelF1CosSum.lean",
+      "find": "(2 * Real.sin (t / 2)) - 1 / 2 := by",
+      "replace": "(2 * Real.sin (t / 2)) - 1 / 3 := by",
+      "error_window": 8,
+      "why": "With constant 1/3 instead of 1/2 the identity is false; the kernel must refuse it."
+    },
+    {
+      "id": "lean-wrong-lower-bound",
+      "kind": "mutation",
+      "system": "lean",
+      "file": "formal/lean/AbelF1CosSum.lean",
+      "find": "∑ n ∈ Finset.Icc 1 N, Real.cos ((n : ℝ) * t) =\n",
+      "replace": "∑ n ∈ Finset.Icc 0 N, Real.cos ((n : ℝ) * t) =\n",
+      "error_window": 8,
+      "why": "Starting the sum at n = 0 adds cos 0 = 1; the identity is then false."
+    },
+    {
+      "id": "lean-wrong-upper-bound",
+      "kind": "mutation",
+      "system": "lean",
+      "file": "formal/lean/AbelF1CosSum.lean",
+      "find": "Real.sin (((N : ℝ) + 1 / 2) * t) / (2 * Real.sin",
+      "replace": "Real.sin (((N : ℝ) + 3 / 2) * t) / (2 * Real.sin",
+      "error_window": 8,
+      "why": "N + 3/2 is the closed form for the sum up to N + 1, not N; the kernel must refuse the shifted bound."
+    },
+    {
+      "id": "lean-binding-wrong-statement",
+      "kind": "binding",
+      "system": "lean",
+      "file": "formal/lean/AbelF1CosSum.lean",
+      "namespace": "AbelF1",
+      "decl": "cos_sum_closed",
+      "statement": "∀ (N : ℕ) (t : ℝ) (ht : Real.sin (t / 2) ≠ 0), ∑ n ∈ Finset.Icc 1 N, Real.cos ((n : ℝ) * t) = Real.sin (((N : ℝ) + 1 / 2) * t) / (2 * Real.sin (t / 2)) - 1 / 3",
+      "why": "The identity check must refuse to attach the theorem to a different statement."
+    },
+    {
+      "id": "compute-wrong-constant",
+      "kind": "computation",
+      "system": "python",
+      "module": "math_engine.proofs.abel_f1_compute",
+      "args": [
+        "--constant",
+        "1/3"
+      ],
+      "expect_exit": 1,
+      "expect_stdout": [
+        "identity fails"
+      ],
+      "why": "The numerical check must detect the wrong constant."
+    }
+  ],
+  "toolchain_expected": {
+    "lean": "4.35.0",
+    "rocq": "9.0.1"
+  },
+  "establishes": [
+    "The finite cosine-sum identity (Step 1 of the classical proof of Abel's series), kernel-checked in Lean with Mathlib, with its exact domain; independently confirmed numerically at 50 digits."
+  ],
+  "does_not_establish": [
+    "Anything about the infinite series: Steps 2–5 (integration, the oscillating-integral estimate, convergence, the discontinuity) are not formalized.",
+    "Anything historical: Abel did not state this identity; it belongs to the modern reconstruction.",
+    "A Rocq check: this stage is single-kernel."
+  ],
+  "sources": [
+    {
+      "key": "n2-cauchy-01",
+      "text": "docs/research/book-proofs/N2-CAUCHY-01.md, §4 Step 1 and §6 stage F1.",
+      "status": "internal"
+    }
+  ]
+}

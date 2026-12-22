@@ -1,0 +1,23 @@
+1. True under its assumptions: the two integrals (exact forms)
+  up to x = 1e+01    volume pi(1 - 1/b) = 2.827433388   area > 2 pi ln b =    14.47
+  up to x = 1e+03    volume pi(1 - 1/b) = 3.138451061   area > 2 pi ln b =    43.40
+  up to x = 1e+06    volume pi(1 - 1/b) = 3.141589512   area > 2 pi ln b =    86.81
+  up to x = 1e+09    volume pi(1 - 1/b) = 3.141592650   area > 2 pi ln b =   130.21
+
+2. Painting the outside with a coat of fixed thickness d needs at least d * area:
+  d = 0.001 m, up to x = 1e+03 : paint > 4.340e-02 m^3
+  d = 0.001 m, up to x = 1e+09 : paint > 1.302e-01 m^3
+  d = 0.001 m, up to x = 1e+100: paint > 1.447e+00 m^3
+  d = 1e-06 m, up to x = 1e+03 : paint > 4.340e-05 m^3
+  d = 1e-06 m, up to x = 1e+09 : paint > 1.302e-04 m^3
+  d = 1e-06 m, up to x = 1e+100: paint > 1.447e-03 m^3
+  As b grows without bound, so does the paint: any fixed thickness needs infinite paint.
+
+3. 'Filling it' coats the inside with paint whose thickness is the radius 1/x:
+  the tube is narrower than a molecule beyond x = 1e+09 m
+  real paint fills at most the volume up to there: 3.141592650 m^3 (< pi)
+  and cannot reach the rest of the horn, which is infinitely long.
+
+4. Mathematical paint: a coat of thickness 1/x over the whole horn has volume pi, finite;
+   a coat of any fixed thickness has infinite volume. No contradiction: the slogan's
+   'paint' meant two different things.

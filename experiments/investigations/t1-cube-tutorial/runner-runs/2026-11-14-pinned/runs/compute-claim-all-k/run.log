@@ -1,0 +1,33 @@
+$ /opt/venv/bin/python3 -m math_engine.proofs.cube_compute --claim-all-k
+{
+  "schema": "t1-cube-compute/1",
+  "claim": "6 divides n^3 - n",
+  "checked_n": "0..10000",
+  "claim_failures": [],
+  "generalization": "k divides n^k - n",
+  "checked_k": "1..12",
+  "checked_generalization_n": "0..12",
+  "k_that_hold_on_this_range": [
+    1,
+    2,
+    3,
+    5,
+    7,
+    11
+  ],
+  "k_that_fail": [
+    4,
+    6,
+    8,
+    9,
+    10,
+    12
+  ],
+  "first_counterexample": {
+    "k": 4,
+    "n": 2
+  },
+  "witness_value": 14,
+  "verdict": "claim_holds_generalization_refuted"
+}
+claim fails: k = 4, n = 2: 4 does not divide 2^4 - 2 = 14

@@ -1,0 +1,9 @@
+$ lake env lean /out/proof-fermat-approved-2/runs/lean-wrong-index/FermatEuler.lean
+/out/proof-fermat-approved-2/runs/lean-wrong-index/FermatEuler.lean:44:41: error: Application type mismatch: The argument
+  euler_divisor
+has type
+  641 ∣ 2 ^ 2 ^ 5 + 1
+but is expected to have type
+  641 ∣ 2 ^ 2 ^ 4 + 1
+in the application
+  Nat.Prime.eq_one_or_self_of_dvd (h 4) 641 euler_divisor

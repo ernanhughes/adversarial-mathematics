@@ -1,0 +1,15 @@
+25 regions, 69 boundaries
+  yes  printed colouring is proper
+  yes  X's neighbours are r, b, r, g, y
+  yes  2 and 5 in one blue-yellow chain
+  yes  2 and 4 in one blue-green chain
+  yes  1's red-green chain avoids 4
+  yes  3's red-yellow chain avoids 5
+  yes  red-green swap alone frees nothing
+  yes  red-yellow swap alone frees nothing
+  yes  both swaps together clash
+  yes  the map is four-colourable anyway
+after both swaps, neighbouring regions with the same colour: [('Gout', 'Yout')]
+Kempe's step fails as Heawood says: True
+
+control, without the B3-Gout boundary: Heawood's account holds? False

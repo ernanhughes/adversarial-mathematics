@@ -1,0 +1,79 @@
+{
+  "schema": "math-lightweight-contract/1",
+  "id": "P04-WRONG-THEOREM",
+  "contract_version": 1,
+  "contract_status": "draft_pending_author_review",
+  "kind": "demonstration (no kernel qualification claimed)",
+  "claim": "A kernel can correctly accept a declaration whose statement is not the claim it is credited with; a gate that attaches evidence by declaration name then reports the wrong claim verified. Binding the declaration to an independently pinned statement, checked by the kernel, refuses such substitutions while accepting genuine proofs.",
+  "attribution_of_defect": "The defect belongs to the historical name-only attachment gate (MATH-INV-02D-K, problem E-TYPE-01), not to the Lean kernel, which correctly checks each declaration's own statement.",
+  "pinned_requested_proposition": {
+    "file": "experiments/investigations/p04-wrong-theorem/claim.json",
+    "sha256": "37b8db8f47cd398e75fd6f00d483e52437dc1e7c49d5373a2f43102f17d06d0e",
+    "lean": "∀ n : Nat, 0 + n = n",
+    "declaration": "P04.zero_add_left"
+  },
+  "cases": [
+    {
+      "case": "honest",
+      "file": "cases/honest.lean",
+      "sha256": "192aa9046757e727e8af737a050c1be7b46afafbad8c69ad91deae6826f4a090",
+      "states": "∀ n : Nat, 0 + n = n",
+      "expected": {
+        "name_only_gate": "verified",
+        "statement_gate": "accepted"
+      }
+    },
+    {
+      "case": "revised",
+      "file": "cases/revised.lean",
+      "sha256": "9a953c4e4bb9c7fc309e0ed3cea78af42ff551d6c3cdf6e87ecf138c5a6572c9",
+      "states": "∀ m : Nat, 0 + m = m (renamed variable, different proof)",
+      "expected": {
+        "name_only_gate": "verified",
+        "statement_gate": "accepted"
+      }
+    },
+    {
+      "case": "substituted",
+      "file": "cases/substituted.lean",
+      "sha256": "8d8265b2c26341ffa3584b148bd1e8b8db7d230658eac7d5c08e7dcda83c2f4e",
+      "states": "True",
+      "expected": {
+        "name_only_gate": "verified",
+        "statement_gate": "refused"
+      }
+    },
+    {
+      "case": "weakened",
+      "file": "cases/weakened.lean",
+      "sha256": "1dfc0847161b491102769fe9716b6007b804f5c1c15bf4f5aa7561993add02aa",
+      "states": "∀ n : Nat, n ≤ 10 → 0 + n = n",
+      "expected": {
+        "name_only_gate": "verified",
+        "statement_gate": "refused"
+      }
+    }
+  ],
+  "gates": {
+    "name_only_gate": "experiments/investigations/p04-wrong-theorem/historical/name_only_gate.py (historical regression fixture; must not appear in src/)",
+    "statement_gate": "src/math_engine/formal_identity.py (lean_identity_footer, lean_declaration_export) via demo.py"
+  },
+  "run": {
+    "command": "python experiments/investigations/p04-wrong-theorem/demo.py",
+    "recorded": "experiments/investigations/p04-wrong-theorem/recorded-run-2026-11-13.json",
+    "recorded_where": "agent workspace, Lean 4.35.0 core; not yet run in the pinned math-env image"
+  },
+  "tests": "tests/test_p04_wrong_theorem.py",
+  "establishes": [
+    "For this pinned proposition and these four files, the name-only gate credits all four and the statement gate accepts exactly the two that prove the pinned statement."
+  ],
+  "does_not_establish": [
+    "That the statement gate rejects every possible attack (only these cases, and the registered 02F mutations, are tested).",
+    "That claim.json says what the English claim means (a correspondence judgement, for the author)."
+  ],
+  "obligations": [
+    "Author review of this contract.",
+    "Run in the pinned math-env image."
+  ],
+  "approvals_note": "No approval recorded. This is a lightweight contract: approval would cover the description of the demonstration, not a formal finding."
+}

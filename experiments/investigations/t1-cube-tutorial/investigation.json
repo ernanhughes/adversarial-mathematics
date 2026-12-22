@@ -1,0 +1,186 @@
+{
+  "schema": "math-proof-investigation/1",
+  "id": "T1-CUBE-TUTORIAL",
+  "name": "cube-tutorial",
+  "title": "Tutorial: n³ − n is divisible by 6, and a generalization that fails",
+  "tutorial": true,
+  "contract_version": 1,
+  "contract_status": "tutorial_demonstration",
+  "evidence_kind": "kernel",
+  "claim": {
+    "id": "T1-C01",
+    "attribution": "A standard exercise in elementary number theory, chosen for Part III, chapter 9. Not a historical claim: no source is being checked.",
+    "source_wording": {
+      "status": "not_applicable",
+      "note": "The tutorial checks a textbook fact; there is no historical wording to transcribe."
+    },
+    "mathematical_statement": "For every natural number n, 6 divides n³ − n. The tempting generalization, that k divides nᵏ − n for every k ≥ 1 and every n, is false.",
+    "reading": [
+      "n and k range over the natural numbers 0, 1, 2, …; n³ − n is never negative, since n³ ≥ n.",
+      "'Divides' has its usual meaning: a divides b when b = a·c for some natural number c.",
+      "The generalization holds when k is prime (Fermat's little theorem) and fails for some composite k; one counterexample refutes it."
+    ],
+    "verdict_under_test": "established"
+  },
+  "propositions": [
+    {
+      "id": "T1-P01",
+      "role": "main",
+      "text": "6 divides n³ − n for every natural number n.",
+      "lean": {
+        "decl": "six_dvd_cube_sub",
+        "statement": "∀ n : Nat, 6 ∣ n ^ 3 - n"
+      },
+      "rocq": null,
+      "computation": "compute"
+    },
+    {
+      "id": "T1-P02",
+      "role": "witness",
+      "text": "4 does not divide 2⁴ − 2 = 14.",
+      "lean": {
+        "decl": "four_not_dvd",
+        "statement": "¬ 4 ∣ 2 ^ 4 - 2"
+      },
+      "rocq": null,
+      "computation": "compute"
+    },
+    {
+      "id": "T1-P03",
+      "role": "refutation",
+      "text": "Not every k ≥ 1 divides nᵏ − n for every n.",
+      "lean": {
+        "decl": "generalization_false",
+        "statement": "¬ ∀ k n : Nat, 1 ≤ k → k ∣ n ^ k - n"
+      },
+      "rocq": null,
+      "computation": "compute"
+    },
+    {
+      "id": "T1-P04",
+      "role": "context",
+      "text": "3 divides n³ − n for every n: a prime case, one reason the generalization is tempting.",
+      "lean": {
+        "decl": "three_dvd_cube_sub",
+        "statement": "∀ n : Nat, 3 ∣ n ^ 3 - n"
+      },
+      "rocq": null,
+      "computation": null
+    }
+  ],
+  "correspondence": {
+    "id": "T1-CORR-01",
+    "claim_to_formal": "T1-P01 is the claim, with n over ℕ and Lean's truncated subtraction, which agrees with ordinary subtraction here because n³ ≥ n. T1-P03 is the negation of the generalization (with k ≥ 1), and T1-P02 is its witness k = 4, n = 2.",
+    "summary": "Single kernel (core Lean 4.35, no Mathlib). This is a tutorial: its correspondence is for the reader to judge, and no approval is sought.",
+    "lean_rocq": [],
+    "single_kernel": [
+      "T1-P01",
+      "T1-P02",
+      "T1-P03",
+      "T1-P04"
+    ],
+    "status": "pending_author_approval",
+    "note": "Approval is recorded only in approvals.json, only by a 'user' or 'human' reviewer. A machine run never approves."
+  },
+  "bridges": [],
+  "checks": [
+    {
+      "id": "lean",
+      "kind": "kernel",
+      "system": "lean",
+      "file": "formal/lean/CubeTutorial.lean",
+      "namespace": "CubeTutorial",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "label": "Lean (core)"
+    },
+    {
+      "id": "compute",
+      "kind": "computation",
+      "system": "python",
+      "module": "math_engine.proofs.cube_compute",
+      "args": [
+        "--up-to",
+        "10000"
+      ],
+      "expect_exit": 0,
+      "expect_stdout": [
+        "\"verdict\": \"claim_holds_generalization_refuted\""
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "id": "lean-wrong-modulus",
+      "kind": "mutation",
+      "system": "lean",
+      "file": "formal/lean/CubeTutorial.lean",
+      "find": "theorem six_dvd_cube_sub (n : Nat) : 6 ∣ n ^ 3 - n",
+      "replace": "theorem six_dvd_cube_sub (n : Nat) : 12 ∣ n ^ 3 - n",
+      "error_window": 8,
+      "why": "12 does not divide 2³ − 2 = 6; the proof must not go through. Lean reports the failure where the case analysis stops working, a few lines below the statement, hence the window of 8."
+    },
+    {
+      "id": "lean-wrong-witness",
+      "kind": "mutation",
+      "system": "lean",
+      "file": "formal/lean/CubeTutorial.lean",
+      "find": "theorem four_not_dvd : ¬ 4 ∣ 2 ^ 4 - 2",
+      "replace": "theorem four_not_dvd : ¬ 7 ∣ 2 ^ 4 - 2",
+      "why": "7 does divide 14, so the claim that it does not is false; the kernel must refuse it."
+    },
+    {
+      "id": "lean-prime-witness",
+      "kind": "mutation",
+      "system": "lean",
+      "file": "formal/lean/CubeTutorial.lean",
+      "find": "(h 4 2 (by decide))",
+      "replace": "(h 3 2 (by decide))",
+      "why": "k = 3 is prime and 3 divides 2³ − 2 = 6, so it is no counterexample; the refutation must not go through."
+    },
+    {
+      "id": "lean-binding-wrong-statement",
+      "kind": "binding",
+      "system": "lean",
+      "file": "formal/lean/CubeTutorial.lean",
+      "namespace": "CubeTutorial",
+      "decl": "six_dvd_cube_sub",
+      "statement": "∀ n : Nat, 12 ∣ n ^ 3 - n",
+      "why": "The identity check must refuse to attach the theorem to a stronger statement."
+    },
+    {
+      "id": "compute-claim-all-k",
+      "kind": "computation",
+      "system": "python",
+      "module": "math_engine.proofs.cube_compute",
+      "args": [
+        "--claim-all-k"
+      ],
+      "expect_exit": 1,
+      "expect_stdout": [
+        "claim fails: k = 4, n = 2"
+      ],
+      "why": "Assert the generalization: the computation must refuse it and name the counterexample."
+    }
+  ],
+  "toolchain_expected": {
+    "lean": "4.35.0"
+  },
+  "establishes": [
+    "6 divides n³ − n for every natural number n, kernel-checked in Lean.",
+    "The generalization 'k divides nᵏ − n for every k ≥ 1' is false: k = 4, n = 2 is a counterexample, kernel-checked and found independently by exact computation."
+  ],
+  "does_not_establish": [
+    "For which k the generalization does hold. The primes do (Fermat's little theorem); so do some composite k, the Carmichael numbers such as 561. None of this is checked here.",
+    "Anything beyond the tutorial: this investigation is a worked example for Part III, chapter 9, not one of the book's eight investigations, and no approval of its correspondence is sought."
+  ],
+  "sources": [
+    {
+      "text": "Fermat's little theorem and Carmichael numbers: any elementary number theory text",
+      "status": "cited, not checked"
+    }
+  ]
+}
